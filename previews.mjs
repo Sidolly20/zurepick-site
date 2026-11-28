@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { MK, MIN, MINOD, pick, won, settled, esc, hm, board, logoImg, emblemOf } from './render.js';
 import { teamKey, sameTeam } from './teams.js';
 import { matchModel, renderMatch } from './matchpage.mjs';
+import { potdCopy, shortDay } from './page-copy.mjs';
 
 // Only 30 big-club team pages are indexed (stable list, so pages never flip in and out of the index).
 // Every other team page stays crawlable but is noindex, follow and out of the sitemap.
@@ -277,14 +278,16 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     // record: every settled pick of the day, newest first, with the current winning run
     const done = updateHist(null).filter((x) => x.res), wn = done.filter((x) => x.res == 'won').length; let run = 0; for (const x of done) { if (x.res == 'won') run++; else break; }
     const rec = done.length ? `<a class="potd-rec" href="pick-of-the-day.html"><b>Banker record: ${wn} of ${done.length} won (${Math.round((wn / done.length) * 100)}%)</b><span>${run > 1 ? run + ' wins in a row · ' : ''}see every banker of the day →</span></a>` : '';
-    if (!it) return rec ? `<div class="potd-wrap"><div class="potd-none"><b>No banker yet</b><span>We name one only when a game has a 65%+ chance at odds of 1.30 or more. Check back tomorrow morning.</span></div>${rec}</div>` : '';
+    if (!it) return rec ? `<div class="potd-wrap"><div class="potd-none"><b>No banker yet</b><span>We name one only when a game has a 65%+ chance at odds of 1.30 or more, or a 60%+ chance at odds of 1.20 or more. Check back later today.</span></div>${rec}</div>` : '';
     const m = it.m;
     return `<div class="potd-wrap"><a class="potd-hero" href="${it.file}" data-id="${esc(m.id)}" data-i="${st.i}"><span class="pt">${label}</span><span class="pm"><b>${esc(m.h)}</b><i>vs</i><b>${esc(m.a)}</b></span><span class="pd">${esc(it.L.name)} · ${sd(m.d)} · ${hm(m.d)} WAT</span><span class="pp"><span class="pc"><strong>${st.c}%</strong><small>chance</small></span><span class="pk2"><small>Our pick</small>${MK.o.n[st.i]}</span><span class="po"><small>Odds</small>${Number(st.od).toFixed(2)}</span></span>${e ? `<span class="pe">${badge(e)}</span>` : ''}<span class="pgo">Read the preview</span></a>${rec}</div>`;
   };
   function potdArchive() {
     const hist = updateHist(null), done = hist.filter((e) => e.res), w = done.filter((e) => e.res == 'won').length;
-    page('pick-of-the-day.html', { title: 'Banker of the Day: Free Football Pick of the Day & Record', desc: `Our banker of the day, the football pick of the day, every day, with the result kept for good${done.length ? `: ${w} of ${done.length} won (${Math.round((w / done.length) * 100)}%)` : ''}. Every pick, win or lose.`, h1: 'Banker of the day: <em>pick of the day record</em>', lead: `Every morning we choose one pick with a strong chance and a fair price, and we keep the result forever, win or lose. ${done.length ? `So far ${w} of ${done.length} have won (${Math.round((w / done.length) * 100)}%).` : 'The record builds as days finish.'}`, crumb: 'Pick of the day', eyebrow: 'One pick a day · results kept for good', kp: [[done.length || '–', 'Picks settled'], [w, 'Won'], [done.length ? Math.round((w / done.length) * 100) + '%' : '–', 'Win rate']],
-      body: `<div class="prose"><h2>Every pick of the day</h2><ul class="pl">${hist.map((e) => `<li>${e.file && fs.existsSync(e.file) ? `<a href="${e.file}">${esc(e.h)} vs ${esc(e.a)}</a>` : `<span>${esc(e.h)} vs ${esc(e.a)}</span>`} <small>${full(e.date + 'T12:00:00Z')} · ${MK.o.n[e.i]} · ${e.c}% chance · odds ${Number(e.od).toFixed(2)} ${badge(e)}</small></li>`).join('') || '<li>No picks recorded yet.</li>'}</ul><h2>How the pick of the day is chosen</h2><p>Each morning we look at the day’s games that haven’t started and pick the 1X2 result the market rates highest, as long as the price is worth taking (odds of at least 1.30, and a chance of 65% or more). The pick is saved once and never changes, so the record can’t be edited after the fact. Read more in <a href="how-it-works.html">how it works</a>, or see the <a href="weekly-review.html">weekly review</a>.</p></div>` });
+    const avg = done.length ? (done.reduce((s, e) => s + Number(e.od), 0) / done.length).toFixed(2) : '';
+    const C = potdCopy({ w, n: done.length, avg, day: shortDay(D(Date.now(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })) });
+    page('pick-of-the-day.html', { copy: true, title: C.title, desc: C.desc, h1: C.h1, lead: C.lead, crumb: 'Pick of the day', eyebrow: C.eyebrow, faq: C.faq, kp: [[done.length || '–', 'Picks settled'], [w, 'Won'], [done.length ? Math.round((w / done.length) * 100) + '%' : '–', 'Win rate']],
+      body: `<div class="prose"><h2>Every banker so far</h2><ul class="pl">${hist.map((e) => `<li>${e.file && fs.existsSync(e.file) ? `<a href="${e.file}">${esc(e.h)} vs ${esc(e.a)}</a>` : `<span>${esc(e.h)} vs ${esc(e.a)}</span>`} <small>${full(e.date + 'T12:00:00Z')} · ${MK.o.n[e.i]} · ${e.c}% chance · odds ${Number(e.od).toFixed(2)} ${badge(e)}</small></li>`).join('') || '<li>No picks recorded yet.</li>'}</ul></div><div class="prose">${C.text}</div>` });
   }
   api.write = () => {
     const cut = dstr(-14);

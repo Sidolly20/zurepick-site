@@ -267,3 +267,115 @@ export function jackpotCopy({ slipHtml, windowLine }) {
     ],
   };
 }
+
+// ---------- Batch 3 ----------
+export function singleCopy({ day }) {
+  return {
+    copy: true,
+    title: `Single Bet Predictions Today, ${day}: One Game`,
+    desc: 'One football single for today and tomorrow, priced near 2.00. A shot of the day and a backup, from straight home and away wins. Free.',
+    h1: 'Single bet <em>prediction</em> for today',
+    eyebrow: 'One game · odds near 2.00',
+    lead: 'One game. One price near 2.00. Nothing else that can go wrong. Our shot of the day and a backup, ready before kick-off.',
+  };
+}
+export const SINGLE_VS_ACCA = `<h2>Single or accumulator?</h2><p>Two games at 71% each make a slip priced near 2.0, but both must land, so the combined chance is 50%. A single at 2.00 also sits near 50%. The chance is about the same. What changes is how you lose: the slip can die on either game, the single on just one. If a late goal in leg four is the pain you know, the single removes it. The <a href="how-accumulator-bets-work.html">accumulators guide</a> has the arithmetic.</p>`;
+export const SINGLE_FAQ = [
+  ['What is a single bet in football?', 'A bet on one outcome of one game, settled on its own. No other leg can affect it. If your pick wins, you are paid at its price.'],
+  ['How is the single shot picked?', 'For each game that has not started we take the home win and the away win, keep outcomes priced between 1.90 and 2.20 that are clearly ahead of the other side, and take the one with the highest chance. Goals markets only fill in when too few win picks exist. There is one outcome per game, and the backup comes from a different game.'],
+  ['Why is the chance only about 50%?', 'Because the price is about 2.00. Odds of 2.00 mean the market sees the outcome as roughly a coin flip, and the best price in that range is usually a 48 to 52% chance.'],
+  ['Can I get a single at 3 odds?', 'We keep the single shot near 2.00 on purpose. A single at 3.00 wins nearer one time in three. If you want 3 odds, the 3 odds slip spreads the risk across several shorter-priced games.'],
+  ['Can I stake more on the shot of the day?', 'Decide your stake before you open the page and keep it the same every day. A shot of the day is not a signal to bet bigger, and a loss is never a reason to chase with a larger one.'],
+];
+
+export function yesterdayCopy({ day }) {
+  return {
+    copy: true,
+    title: `Football Predictions Yesterday, ${day}: Results`,
+    desc: 'Yesterday’s football predictions with the final score and a tick or cross on every pick, market by market. See what landed.',
+    h1: 'Yesterday’s football <em>results</em>',
+    eyebrow: 'Settled picks',
+    lead: 'Yesterday’s picks, settled. Final score, tick or cross, market by market. See what landed before you read today.',
+    body: prose(
+      sec('How to read yesterday’s card', 'Each pick carries the final score and a mark. A tick means the pick won. A cross means it lost. Nothing is swapped after full time, so the card shows the call as it was made.')
+      + sec('One day proves very little', `A 70% pick still loses three times in ten, so a bad day is not a verdict and a good one is not proof. For the longer view, use the ${a('track-record.html', 'track record')} and the ${a('weekly-review.html', 'weekly review')}. Ready for today? Go to ${a('index.html', 'today’s predictions')}.`)),
+    faq: [
+      ['Where can I see yesterday’s football results?', 'Right here. Every game from yesterday is listed with its final score, and each pick is marked with a tick or a cross.'],
+      ['Do you change picks after the match?', 'No. The card shows the call as it was made. A pick is never swapped once the game has been played.'],
+      ['Why do some games show no tick or cross?', 'A game that was postponed or is still unsettled shows its status instead. It has no mark until there is a result.'],
+      ['Where can I see older days?', `Tap a day in the “Last 7 days” row on the home page, or open the ${a('archive.html', 'results archive')}.`],
+    ],
+  };
+}
+
+export function howCopy() {
+  return {
+    copy: true,
+    title: 'How ZurePick Works: Picks, Slips & the Banker',
+    desc: 'How a ZurePick tip is chosen, what the percentage means, and how the slips, the safest list and the banker of the day are built. Plain English.',
+    h1: 'How ZurePick <em>works</em>',
+    eyebrow: 'Pick, price, chance',
+    lead: 'Pick, price, chance. That is the whole card. Here is how each part gets there, and what it cannot tell you.',
+    body: prose(
+      sec('Read a card in ten seconds', 'Every card shows the game, our pick, the odds and a percentage chance. Tap the odds to drop a pick into your slip. After full time a tick or a cross appears, so you can see how it went.')
+      + sec('Where the percentage comes from', 'Bookmaker prices carry a built-in margin, so the raw odds overstate every outcome a little. We take that margin out and rescale each market back to 100%. What is left is the chance the market itself puts on each result, and that is the percentage you see. It is not a secret formula and it is not a promise. Fixtures, scores and odds are refreshed several times a day.')
+      + sec('Why some games have no tip', 'We only publish a pick when it clears a bar: 60% or more for match result, over/under 2.5 and both teams to score, and 75% or more for double chance and over 1.5. Over/under 3.5 needs 70%. Tips also need odds of at least 1.15. In our own tracked results, picks below the bar lost far more often, so we leave them out. The sample is small and the bar will be reviewed as the record grows.')
+      + sec('How the slips are built', `Each slip uses one day’s games that have not started, with one pick per match. We begin with our strictest chance bar and step it down only when the day is thin, and a slip that falls short of its target is marked “Best available”. See the ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} and ${a('10-odds-predictions.html', '10 odds')} pages.`)
+      + sec('The safest list and the banker', `The ${a('safest-football-tips-today.html', 'safest tips')} list is every pick rated 75% or more at odds of 1.15 or better, one per game. The banker is a single match result pick a day, chosen by its own rules on the ${a('pick-of-the-day.html', 'banker of the day')} page, where every one is kept with its result.`)
+      + sec('Games with no odds', 'For a few games with no bookmaker price, a team-record model built from each side’s earlier results can stand in. It has to clear the same bar, it is labelled so you can tell it apart, and it is never used to build slips.')
+      + sec('What the numbers cannot do', `The picks are estimates from market prices. They use no private information, and no pick is certain: a 70% pick still loses about three times in ten. See the ${a('track-record.html', 'track record')} for how each level has done. Think a result was graded wrongly? Tell us on the ${a('contact.html', 'contact page')}.`)),
+    faq: [
+      ['How does ZurePick choose its football predictions?', 'It reads the bookmakers’ prices, takes out their margin, and keeps the outcomes the market rates highest, but only when they clear a minimum chance and price. Games that do not clear it get no tip.'],
+      ['How should I read the chance next to a pick?', 'A 70% pick is one the market rates at about 70%, so it still loses roughly three times in ten. Treat it as a gauge of how one-sided a game looks.'],
+      ['Does ZurePick use inside information?', 'No. Picks come from market prices and earlier results. Nothing here comes from private tips, and no site can promise winners.'],
+      ['Why does my game show odds but no tip?', 'Odds alone do not make a tip. The pick also has to reach the minimum chance for its market, so close games are left without one.'],
+    ],
+  };
+}
+
+export function potdCopy({ w, n, avg, day }) {
+  const pct = n ? Math.round((w / n) * 100) : 0;
+  return {
+    copy: true,
+    title: `Banker of the Day, ${day}: Free Football Pick`,
+    desc: n
+      ? `One game, one call. Today’s banker of the day, how it is chosen and its record: ${w} of ${n} won (${pct}%). Free on ZurePick.`
+      : 'One game, one call. Today’s banker of the day, how it is chosen and its record as it builds. Free on ZurePick.',
+    h1: 'Banker of the day: <em>today’s pick and record</em>',
+    eyebrow: 'One game · one call',
+    lead: `One game. One call. The banker is the pick we put our name on today.${n ? ` Record so far: ${w} of ${n} won (${pct}%).` : ''}`,
+    text: sec('How the banker is chosen', 'We look at today’s games that have not kicked off and take the match result pick (home, draw or away) with the highest chance. It has to clear one of two bars. The first: a chance of 65% or more at odds of 1.30 or better. If no game clears it, the second: a chance of 60% or more at odds of 1.20 or better. If neither is met, there is no banker that day.',
+      'On some days the banker appears later, once more prices are in. Once it is named it is saved and does not change, so the record cannot be edited after the fact.')
+      + sec('What the record means', n
+        ? `${w} of ${n} settled bankers have won (${pct}%), at average odds of ${avg}. That is a small sample, so read it as a guide and not a verdict. We claim no profit from it: at short odds, one loss takes back several wins.`
+        : 'The record builds as days finish. With only a few settled bankers it would mean very little, so we say nothing about it until there is more to show.')
+      + sec('A banker is not a guarantee', `In betting talk a banker sounds like a sure thing. Here it only means our strongest call of the day, and a 70% pick still loses about three times in ten. Keep the stake small. Read ${a('what-is-a-banker-bet.html', 'what a banker bet really is')}, or see the ${a('safest-football-tips-today.html', 'safest tips')} for a longer list of high-chance picks.`),
+    faq: [
+      ['What is the banker of the day?', 'The one match result pick we rate highest each day, as long as it clears a minimum chance and price. It is a strong call, not a guarantee.'],
+      ['When is today’s banker named?', 'As soon as a game clears the bar, usually in the morning. If prices come late it can appear later, and some days there is none.'],
+      ['Can the banker change during the day?', 'No. Once it is named it is saved, and it is never swapped.'],
+      ['Does the banker win more often than other picks?', 'It is chosen for the highest chance on the day, but it still loses. The record above shows how it has done, and the sample is small.'],
+    ],
+  };
+}
+
+export function africanCopy() {
+  return {
+    copy: true,
+    title: 'African Football Predictions Today: NPFL, CAF & More',
+    desc: 'Free African football predictions today: NPFL, CAF Champions League, Botola Pro, Tunisia and more, with odds, win chance and every kick-off in WAT.',
+    h1: 'African football predictions &amp; tips <em>today</em>',
+    lead: 'From Lagos to Casablanca. The NPFL, CAF Champions League, Botola Pro and more, every kick-off in WAT, with odds and picks where the prices are out.',
+    text: sec('What this page covers', `One page for football across the continent: the Nigeria Premier Football League, the CAF Champions League and Confederation Cup, Botola Pro in Morocco, Tunisian Ligue 1, the Girabola in Angola, and games in Kenya, Ghana, Uganda, Tanzania and beyond when they are on the schedule. Every kick-off is in West Africa Time, so there is no sum to do in your head.`,
+      `Want one league on its own? Go to ${a('npfl-predictions.html', 'NPFL')}, ${a('caf-champions-league-predictions.html', 'CAF Champions League')}, ${a('botola-pro-predictions.html', 'Botola Pro')} or ${a('tunisian-ligue-1-predictions.html', 'Tunisian Ligue 1')}.`)
+      + sec('No price yet', 'Some competitions have full bookmaker odds and others have none yet, and those games show “odds not out yet”. We would rather leave a game without a tip than force one.')
+      + sec('Why African games ask for a lighter touch')
+      + list(['<b>Less information.</b> Fewer reporters and fewer published injuries mean prices can be less sharp, so your own knowledge of a team matters more.', '<b>Strong home advantage.</b> Travel, pitches and heat make away wins harder. Check the home and away record, not only the table.', '<b>Fixture changes.</b> Dates and times move more often, so check the kick-off on the card before you bet.', '<b>Smaller samples.</b> A few games can swing the numbers. Keep stakes small and treat any percentage as a guide.'])
+      + sec('Betting on African matches sensibly', `Set a budget, keep each stake to 1% to 2% of it and never chase a loss. Use ${a('football-predictions-nigeria-time-wat.html', 'our time guide')} to convert kick-offs and ${a('betting-tips-for-sportybet-bet9ja-msport-1xbet.html', 'the bookmaker guide')} to rebuild a slip in your app.`),
+    faq: [
+      ['Where can I find African football predictions today?', 'On this page. It lists today’s and the next two days of fixtures from African leagues and CAF competitions, with odds and win chance where bookmakers publish them.'],
+      ['Which African leagues does ZurePick cover?', 'The NPFL, CAF Champions League and Confederation Cup, Botola Pro, Tunisian Ligue 1, the Girabola, and other leagues that appear on the schedule, such as Kenya, Ghana, Uganda and Tanzania.'],
+      ['Is home advantage bigger in African football?', 'Often, because of travel, pitches and heat. Check each team’s home and away record instead of assuming.'],
+    ],
+  };
+}
