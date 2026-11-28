@@ -220,6 +220,51 @@ export function marketCopy(k, { day }) {
       ['Are there sure over 2.5 tips today?', 'No. A game that looks made for goals can still end 1-0. Every pick shows its win chance so you can judge it.'],
     ],
   };
+  if (k === 'o') return {
+    title: `1X2 Predictions Today, ${day}: Free Match Tips`,
+    desc: '1X2 predictions for today: home, draw and away picks rated 60% or more, with odds and win chance on every one. Free.',
+    h1: '1X2 predictions <em>today</em>',
+    lead: 'Home, draw or away. Today’s match result picks, each with its odds and win chance. Back the favourite you trust and leave the coin flips alone.',
+    text: sec('What 1X2 means', '1 is a home win, X is a draw and 2 is an away win. The result counts after 90 minutes plus stoppage time, so extra time and penalties do not change a pick.')
+      + sec('Why most picks are home or away', `A draw almost never reaches our 60% bar, so you will see far more home and away picks than draws. That reflects the market, not a bias on our side. To look at draws on their own, see ${a('draw-predictions.html', 'draw predictions')}.`)
+      + sec('When the favourite is not enough', `At odds of 1.20 you must win about five times in six just to break even. Short prices leave little room for error, so compare the price with the chance before you stake. For more room, look at ${a('home-win-predictions.html', 'home win')}, ${a('away-win-predictions.html', 'away win')} or ${a('double-chance-predictions.html', 'double chance')}.`),
+    faq: [
+      ['What does 1X2 mean in football betting?', '1 is a home win, X is a draw and 2 is an away win. It is the simplest market in football betting: pick the final result of the game.'],
+      ['Is 1X2 the same as match result?', 'Yes. Match result and 1X2 describe the same three outcomes. We use 1X2 as the market name.'],
+      ['Why are there so few draw picks?', 'A draw is rarely the market’s favourite, so it seldom clears our 60% bar. The draw page ranks the games where a draw is most plausible.'],
+      ['How high must a 1X2 pick rate to be listed?', 'At least 60% once the bookmaker’s margin is removed. Each pick also needs odds of at least 1.15.'],
+    ],
+  };
+  if (k === 'dc') return {
+    title: `Double Chance Predictions Today, ${day}: Free Tips`,
+    desc: 'Double chance predictions for today: 1X, X2 and 12 picks rated 75% or more, with odds and win chance. Two results covered. Free.',
+    h1: 'Double chance predictions <em>today</em>',
+    lead: 'Two results, one bet. Home or draw, draw or away, home or away. Today’s double chance picks, each rated 75% or more.',
+    text: sec('What double chance covers', '1X covers a home win or a draw. X2 covers a draw or an away win. 12 covers a home win or an away win, so only a draw loses. Pick the pair that matches your view of the game.')
+      + sec('Why the bar is 75%', 'Covering two results makes a win more likely, so only the strongest picks clear the bar, and the prices are short as a result. Prices marked with ~ are worked out from the 1X2 odds, because double chance prices are not always published.')
+      + sec('Do not call it safe', 'Five double chance picks in one slip still lose if one of them fails. Short prices multiply into a small return, so a cover is a way to play more carefully, not a way to win big. Keep stakes small.'),
+    faq: [
+      ['What is the difference between 1X and X2?', '1X covers a home win or a draw. X2 covers a draw or an away win. Both cover the draw, so they differ only in which side you back.'],
+      ['What does 12 mean?', 'Home or away. It wins on any result except a draw, so it suits a game where you expect a winner but cannot tell which side.'],
+      ['Is double chance the same as draw no bet?', 'No. Draw no bet refunds your stake if the game ends level. Double chance pays only if your pair of results lands.'],
+      ['Why is double chance priced so low?', 'Because it covers two of the three results, it is more likely to win, and the price reflects that. There is less to gain on each pick.'],
+    ],
+  };
+  if (k === 'o15') return {
+    title: `Over 1.5 Goals Predictions Today, ${day}: Free Tips`,
+    desc: 'Over 1.5 goals predictions for today: games where two goals or more look very likely, rated 75% or more, with odds and win chance. Free.',
+    h1: 'Over 1.5 goals predictions <em>today</em>',
+    lead: 'Two goals is all it takes. Today’s over 1.5 picks, each rated 75% or more with its odds and win chance.',
+    text: sec('What over 1.5 means', 'Two goals or more wins it. A 1-1 wins and so does a 2-0. A 1-0 loses, and so does a 0-0.')
+      + sec('Why it is an accumulator favourite', `Most football matches reach two goals, so this is one of the most-used legs in accumulators. Its prices are short, which is why the bar is higher here, at 75%. For how slips work, see ${a('how-accumulator-bets-work.html', 'how accumulator bets work')}.`)
+      + sec('The 1-0 problem', 'Stack many over 1.5 legs and one 1-0 sinks the whole slip. A short price pays a small return, so each leg has to land nearly every time. Check the combined chance before you build a slip.'),
+    faq: [
+      ['Does 1-1 count as over 1.5?', 'Yes. That is two goals, so the over wins.'],
+      ['Is over 1.5 the safest goals bet?', 'It lands more often than most goals lines, but it pays less. No goals line is certain, and a 1-0 or 0-0 result is a loss.'],
+      ['What odds does over 1.5 pay?', 'Usually short, often under 1.50. Check the price in your own betting app before you stake.'],
+      ['Can I build a slip from over 1.5 picks?', 'You can, but check the combined chance first. Several short legs can look safe and still lose to one low-scoring game.'],
+    ],
+  };
   return null;
 }
 
