@@ -80,9 +80,10 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
       const T = (n) => (['Home', 'Draw', 'Away'][n]);
       return l.length ? `<section class="mx-card rcw" id="radar"><div class="rch"><h2>Games worth a look</h2><span>Today and tomorrow · swipe</span></div><ul class="rcs">${l.map(({ it, p, g }, n) => `<li><a class="rc${n == 0 ? ' top' : ''}" href="${it.file}"><span class="rc-lg">${n == 0 ? '<em>Best pick</em>' : ''}${esc(it.L.name)} · ${sd(it.m.d)} · ${hm(it.m.d)}</span><span class="rc-tm"><b>${esc(it.m.h)}</b><i>vs</i><b>${esc(it.m.a)}</b></span>${g.tag ? `<span class="mx-tag">${esc(g.tag)}</span>` : ''}<span class="rc-bt"><span class="ring" style="--p:${p.c}"><b>${p.c}%</b></span><span class="rc-tip"><small>Our tip</small><strong>${T(p.i)}</strong><small>Odds ${p.od.toFixed(2)}</small></span><span class="rc-go" aria-hidden="true">→</span></span></a></li>`).join('')}</ul></section>` : '';
     },
+    banker() { const d = updateHist(null).filter((x) => x.res); return { n: d.length, w: d.filter((x) => x.res == 'won').length }; },
     recordStrip() {
       const ds = [...Array(7)].map((_, i) => dstr(-(7 - i))), cells = ds.map((d) => { const S = summary(rec(snaps[d] || [])); return `<a title="${S.w} of ${S.n} won" href="predictions-${d}.html" class="${S.n ? (S.r >= 60 ? 'dw' : 'dl') : 'dz'}"><small>${D(d + 'T12:00:00Z', { weekday: 'short', day: 'numeric' })}</small><b>${S.n ? S.r + '%' : '–'}</b></a>`; }).join('');
-      return `<section class="mx-card" id="record"><h2>Last 7 days, win or lose</h2><div class="mx-days">${cells}</div><p class="mut">Every published pick, with losses shown. <a href="weekly-review.html">Read the weekly review</a> or the <a href="track-record.html">track record</a>.</p></section>`;
+      return `<section class="mx-card" id="record"><h2>Last 7 days</h2><div class="mx-days">${cells}</div><p class="mut">Tap a day to see how it went. <a href="weekly-review.html">Read the weekly review</a> or the <a href="track-record.html">track record</a>.</p></section>`;
     },
     leagueTiles() {
       const t = LG.filter((L) => TABLES[L.slug]?.rows?.length);
@@ -106,7 +107,7 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     },
     featured() {
       const l = upcoming(items).filter((it) => it.d <= dstr(1)).map((it) => ({ it, p: pick(it.m, 'o') })).filter((x) => x.p && x.p.od && x.p.c >= MIN.o).sort((a, b) => b.p.c - a.p.c).slice(0, 8);
-      return l.length ? `<div class="prose"><h2>Match previews: today’s strongest picks</h2><ul class="pl">${l.map(({ it, p }) => `<li><a href="${it.file}">${esc(it.m.h)} vs ${esc(it.m.a)}</a> <small>${MK.o.n[p.i]} · ${p.c}% · ${sd(it.m.d)}</small></li>`).join('')}</ul></div>` : '';
+      return l.length ? `<div class="prose"><h2>Today’s strongest picks</h2><ul class="pl">${l.map(({ it, p }) => `<li><a href="${it.file}">${esc(it.m.h)} vs ${esc(it.m.a)}</a> <small>${MK.o.n[p.i]} · ${p.c}% · ${sd(it.m.d)}</small></li>`).join('')}</ul></div>` : '';
     },
   };
 

@@ -70,7 +70,7 @@ const tlink = (n) => { const h = teamHref(n); return h ? `<a class="tl" href="${
 export let PREVIEWS = {}; export const setPreviews = (p) => { PREVIEWS = p || {}; };
 const hue = (n) => { let h = 0; for (const c of teamKey(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 // Every team gets a badge: the real crest when we have one, otherwise a coloured monogram (same colour for the same team every time).
-const badge = (m, name) => { const id = name === m.h ? m.hid : name === m.a ? m.aid : null, c = CRESTS[teamKey(name)] || (id ? 'https://sports.bzzoiro.com/img/team/' + id + '/' : ''), H = hue(name); return c ? `<img class="bd" src="${esc(c)}" alt="" width="18" height="18" loading="lazy" referrerpolicy="no-referrer" onerror="var i=document.createElement('i');i.className='bd mn';i.style.setProperty('--h','${H}');i.textContent='${esc(mono(name))}';this.replaceWith(i)">` : `<i class="bd mn" style="--h:${H}">${esc(mono(name))}</i>`; };
+const badge = (m, name) => { const id = name === m.h ? m.hid : name === m.a ? m.aid : null, c = CRESTS[teamKey(name)] || (id ? 'https://sports.bzzoiro.com/img/team/' + id + '/' : ''), H = hue(name); return c ? `<img class="bd" src="${esc(c)}" alt="${esc(name)} badge" width="18" height="18" loading="lazy" referrerpolicy="no-referrer" onerror="var i=document.createElement('i');i.className='bd mn';i.style.setProperty('--h','${H}');i.textContent='${esc(mono(name))}';this.replaceWith(i)">` : `<i class="bd mn" style="--h:${H}">${esc(mono(name))}</i>`; };
 const dcFrom = (o) => [1 / (1 / o[0] + 1 / o[1]), 1 / (1 / o[0] + 1 / o[2]), 1 / (1 / o[1] + 1 / o[2])];
 // One short line under the pick while the game is live: how far the pick is from winning.
 function liveHint(m, k, pk, st) {
@@ -98,7 +98,7 @@ export function row(m, k, o = {}) {
   return `<article class="row ${st.k}${w}${pk ? '' : ' nopk'}" data-id="${m.id}"><time datetime="${esc(m.d)}" title="Kick-off, West Africa Time">${hm(m.d)}<small>WAT</small></time><div class="sb">${sb}</div>${PREVIEWS[m.id] ? `<a class="tm" href="${esc(PREVIEWS[m.id])}" title="Match preview and prediction">` : '<div class="tm">'}<b>${badge(m, m.h)}<span>${PREVIEWS[m.id] ? esc(m.h) : tlink(m.h)}</span></b><b>${badge(m, m.a)}<span>${PREVIEWS[m.id] ? esc(m.a) : tlink(m.a)}</span></b>${PREVIEWS[m.id] ? '</a>' : '</div>'}<div class="ods c${M.s.length}">${o.mix ? `<span class="mkt">${esc(M.l)}</span>` : ''}${bar}${hint ? `<p class="nt">${esc(hint)}</p>` : ''}</div></article>`;
 }
 const lgSrc = (m) => m.lo || CRESTS['lg:' + normName(m.cn) + ':' + normName(m.lg)] || CRESTS['lg::' + normName(m.lg)] || '';
-const lgLogo = (m) => { const s = lgSrc(m); return s ? `<img src="${esc(s)}" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''; };
+const lgLogo = (m) => { const s = lgSrc(m); return s ? `<img src="${esc(s)}" alt="${esc(m.lg)} logo" width="20" height="20" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''; };
 export function board(ms, k, o = {}) {
   let L = visible(ms, k, o); const mix = k == 'mix', rk = (m) => (mix ? bestPick(m)?.k || 'o' : k), cf = (m) => (mix ? bestPick(m)?.p.c : pick(m, k)?.c) || 0;
   if (o.max) L = L.slice().sort((a, b) => cf(b) - cf(a)).slice(0, o.max);

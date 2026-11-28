@@ -430,15 +430,15 @@ export function applyKeywordContent(file, o) {
   const k = KW[file], t = TITLES[file], r = REL[file];
   if (o.noindex || (!k && !t && !r)) return o;
   const out = { ...o };
-  if (k?.s) out.body = (o.body || '') + render(k.s);
+  if (k?.s && !o.copy) out.body = (o.body || '') + render(k.s);
   if (r) out.body = (out.body || o.body || '') + `<p class="rel"><b>Related reading:</b> ${r.map(([h, l]) => `<a href="${h}">${l}</a>`).join(' · ')}</p>`;
-  if (k?.faq) {
+  if (k?.faq && !o.copy) {
     const seen = new Set((o.faq || []).map(([q]) => String(q).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
     const extra = k.faq.filter(([q]) => !seen.has(String(q).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
     out.faq = [...(o.faq || []), ...extra];
   }
-  if (t?.title) out.title = typeof t.title === 'function' ? t.title(o.title || '', o.desc || '') : t.title;
-  if (t?.desc) out.desc = typeof t.desc === 'function' ? t.desc(o.title || '', o.desc || '') : t.desc;
+  if (t?.title && !o.copy) out.title = typeof t.title === 'function' ? t.title(o.title || '', o.desc || '') : t.title;
+  if (t?.desc && !o.copy) out.desc = typeof t.desc === 'function' ? t.desc(o.title || '', o.desc || '') : t.desc;
   return out;
 }
 
