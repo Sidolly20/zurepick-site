@@ -1,7 +1,7 @@
 // Builds the whole ZurePick website from data/*.json: history, every page (SEO pre-rendered), sitemap and robots.
 // Run after generate.mjs. Set SITE_URL when you move to your own domain.
 import fs from 'node:fs';
-import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
+import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, jackpotHtml, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
 import { teamKey } from './teams.js';
 const BUILD = Date.now().toString(36);
 const SITE = (process.env.SITE_URL || 'https://zurepick.com').replace(/\/$/, '');
@@ -102,7 +102,7 @@ import { MORE } from './guides-more.mjs';
 import { MORE2 } from './guides-intent.mjs';
 import { NEW_GUIDES, applyKeywordContent } from './keyword-content.mjs';
 import { SETTINGS } from './site-settings.mjs';
-import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy } from './page-copy.mjs';
+import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy, marketCopy, jackpotCopy } from './page-copy.mjs';
 import { buildNotes } from './notes.mjs';
 GUIDES.push(...MORE, ...MORE2, ...NEW_GUIDES);
 
@@ -117,7 +117,7 @@ const LEARN = {
   'over-2-5-goals-predictions.html': ['over-under-goals-betting-explained', 'over-3-5-goals-explained', 'how-to-read-football-odds', 'value-betting-explained'],
   'over-1-5-goals-predictions.html': ['over-under-goals-betting-explained', 'over-3-5-goals-explained', 'how-accumulator-bets-work', 'value-betting-explained'],
   'btts-predictions.html': ['what-is-btts-gg-bet', 'over-under-goals-betting-explained', 'over-3-5-goals-explained', 'value-betting-explained'],
-  '2-odds-predictions.html': ACCA_LEARN, '3-odds-predictions.html': ACCA_LEARN, '5-odds-predictions.html': ACCA_LEARN,
+  '2-odds-predictions.html': ACCA_LEARN, '3-odds-predictions.html': ACCA_LEARN, '5-odds-predictions.html': ACCA_LEARN, '10-odds-predictions.html': ACCA_LEARN,
   'single-shot-predictions.html': ['single-bet-vs-accumulator', 'value-betting-explained', 'what-is-draw-no-bet', 'are-sure-odds-real'],
   'pick-of-the-day.html': ['what-is-a-banker-bet', 'are-sure-odds-real', 'betting-bankroll-and-staking', 'value-betting-explained'],
   'draw-predictions.html': ['what-is-draw-no-bet', 'what-is-double-chance-bet', 'over-under-goals-betting-explained', 'are-sure-odds-real'],
@@ -176,7 +176,7 @@ const NAV = [['index.html', 'Today'], ['football-predictions-tomorrow.html', 'To
 const SEL_LINKS = [['home-win-predictions.html', 'Home Win Predictions'], ['away-win-predictions.html', 'Away Win Predictions'], ['1x-double-chance-predictions.html', '1X Predictions'], ['x2-double-chance-predictions.html', 'X2 Predictions'], ['under-2-5-goals-predictions.html', 'Under 2.5 Goals'], ['over-3-5-goals-predictions.html', 'Over 3.5 Goals'], ['under-3-5-goals-predictions.html', 'Under 3.5 Goals'], ['both-teams-not-to-score-predictions.html', 'BTTS No Predictions']];
 const FOOT = [
   ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Safest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'AI Betting Assistant']]],
-  ['Odds & tools', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['single-shot-predictions.html', 'Single bet prediction'], ['odds-converter.html', 'Odds converter'], ['accumulator-calculator.html', 'Accumulator calculator'], ['stake-size-calculator.html', 'Stake size calculator'], ['asian-handicap-calculator.html', 'Asian handicap calculator'], ['margin-remover-calculator.html', 'Margin remover'], ['kelly-staking-calculator.html', 'Kelly calculator'], ['tools.html', 'All odds tools']]],
+  ['Odds & tools', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['10-odds-predictions.html', '10 odds accumulator'], ['single-shot-predictions.html', 'Single bet prediction'], ['odds-converter.html', 'Odds converter'], ['accumulator-calculator.html', 'Accumulator calculator'], ['stake-size-calculator.html', 'Stake size calculator'], ['asian-handicap-calculator.html', 'Asian handicap calculator'], ['margin-remover-calculator.html', 'Margin remover'], ['kelly-staking-calculator.html', 'Kelly calculator'], ['tools.html', 'All odds tools']]],
   ['Guides & results', [['guides.html', 'Betting guides'], ['notebook.html', 'The Notebook'], ['how-to-read-football-odds.html', 'How to read odds'], ['football-betting-glossary.html', 'Betting glossary'], ['are-sure-odds-real.html', 'Are sure odds real?'], ['single-bet-vs-accumulator.html', 'Single vs accumulator'], ['over-3-5-goals-explained.html', 'Over/Under 3.5 explained'], ['pick-of-the-day.html', 'Pick of the day record'], ['weekly-review.html', 'Weekly review'], ['archive.html', 'Results archive'], ['track-record.html', 'Track record']]],
   ['Markets', [...Object.values(MKT).map((x) => [x[0], x[1]]), ['draw-predictions.html', 'Draw Predictions'], ...SEL_LINKS]],
   ['About', [['about.html', 'About ZurePick'], ['how-it-works.html', 'How it works'], ['contact.html', 'Contact us'], ['partner.html', 'Advertise & partner'], ['https://t.me/zurepicks', 'Telegram channel'], ['responsible-gambling.html', 'Responsible gambling'], ['privacy.html', 'Privacy policy'], ['terms.html', 'Terms of use'], ['disclaimer.html', 'Disclaimer']]],
@@ -190,7 +190,7 @@ const menuHtml = () => {
   const sec = ([t, re]) => { const l = mk.filter(([h]) => re.test(h) && !used.has(h)); l.forEach(([h]) => used.add(h)); return l.length ? `<section class="mms"><h3>${t}</h3><div class="mmc2">${l.map(([h, x]) => `<a href="${h}">${x.replace(/ Predictions$/, '').replace(/ Goals$/, ' goals')}</a>`).join('')}</div></section>` : ''; };
   const rest = mk.filter(([h]) => !used.has(h) && !G.some(([, re]) => re.test(h)));
   const pre = (t, l) => `<section class="mms"><h3>${t}</h3><div class="mmc2">${l.map(([h, x]) => `<a href="${h}">${x}</a>`).join('')}</div></section>`;
-  const SL = pre('Slips', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['single-shot-predictions.html', 'Single bet today']]);
+  const SL = pre('Slips', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['10-odds-predictions.html', '10 odds accumulator'], ['single-shot-predictions.html', 'Single bet today']]);
   const BS = pre('Popular today', [['index.html', 'All predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Safest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football']]);
   return `<div class="mmw bt"><p class="mmh"><b>Categories</b><span>Pick a market to see its tips</span></p>${SL}${BS}${G.map(sec).join('')}${rest.length ? `<section class="mms"><h3>More</h3><div class="mmc2">${rest.map(([h, x]) => `<a href="${h}">${x.replace(/ Predictions$/, '')}</a>`).join('')}</div></section>` : ''}</div>`;
 };
@@ -316,19 +316,13 @@ dayPage('football-predictions-yesterday.html', -1, 'Yesterday’s football <em>r
 }
 
 // Slip switcher shown on every slip page so nobody gets stuck on 2 odds
-const SLIPNAV = (cur) => `<nav class="slipsw" aria-label="Choose a slip">${[['2', '2 odds', '2-odds-predictions.html'], ['3', '3 odds', '3-odds-predictions.html'], ['5', '5 odds', '5-odds-predictions.html'], ['1', 'Single shot', 'single-shot-predictions.html']].map(([k, t, h]) => `<a href="${h}"${k == cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+const SLIPNAV = (cur) => `<nav class="slipsw" aria-label="Choose a slip">${[['2', '2 odds', '2-odds-predictions.html'], ['3', '3 odds', '3-odds-predictions.html'], ['5', '5 odds', '5-odds-predictions.html'], ['10', '10 odds', '10-odds-predictions.html'], ['1', 'Single shot', 'single-shot-predictions.html']].map(([k, t, h]) => `<a href="${h}"${k == cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
 // 2 / 3 / 5 odds pages
-for (const N of [2, 3, 5]) {
-  const O = ODDS[N], sec = (off, when) => `<h2 class="dh">${N} odds accumulator for ${off == 0 ? 'today' : 'tomorrow'} · ${nice(off)}</h2><div class="combos">${comboHtml(snapFor(off), Date.now(), { only: N, share: true, when })}</div>`;
-  const others = [2, 3, 5].filter((x) => x !== N).map((x) => `<a href="${x}-odds-predictions.html">${x} odds tips</a>`).join(', ');
-  if (N !== 5) { // 5 odds keeps its current text for now
-    const C = oddsCopy(N, { day: shortDay(short(0)) });
-    page(`${N}-odds-predictions.html`, { ...C, crumb: `${N} odds accumulator`,
-      body: `${SLIPNAV(N)}<div class="wk">${sec(0, 'Today’s')}${sec(1, 'Tomorrow’s')}</div><div class="prose">${C.text}${C.extra}</div>` });
-    continue;
-  }
-  page(`${N}-odds-predictions.html`, { title: `${N} Odds Accumulator for Today (${short(0).replace(/ 20\d\d$/, '')}): Free Football Tips`, desc: `${N} odds accumulator for today, ${short(0)}, and tomorrow: a ready-made slip from each day’s strongest picks, with total odds and combined chance. Free, no sign-up.`, h1: `${N} odds <em>accumulator</em> for today`, lead: `${O.h}. This is ${O.ang}: ${O.ex}. We build one ${N} odds slip for today and one for tomorrow, using only that day’s games, and show the combined chance so you can see the real price of the dream.`, crumb: `${N} odds accumulator`, eyebrow: `Free ${N} odds accumulator · rebuilt every 20 minutes`, faq: [...O.faq, ...faqCommon.slice(2, 4)],
-    body: `${SLIPNAV(N)}<div class="wk">${sec(0, 'Today’s')}${sec(1, 'Tomorrow’s')}</div><div class="prose"><h2>${O.h}</h2><p>${O.p1}</p><h2>How we build the ${N} odds slip</h2><p>We look at every game with a published price that day, keep the picks the market rates at 60% or more (75% for double chance and over 1.5), then test the combinations and keep the one that lands closest to ${N}.00 with the best combined chance. Fewer legs usually means a better chance, so we start small and add games only when we have to.</p><h2>Using it sensibly</h2><p>Stake an amount you could shrug off. Remember, ${O.pr}, which is why every slip shows its combined chance. Want a different mix? Ask the <a href="ai-betting-assistant.html">AI betting assistant</a> to shuffle one. More slips: ${others}. New to accumulators? Read <a href="how-accumulator-bets-work.html">how accumulator bets work</a>.</p></div>` });
+for (const N of [2, 3, 5, 10]) {
+  const sec = (off, when) => `<h2 class="dh">${N} odds accumulator for ${off == 0 ? 'today' : 'tomorrow'} · ${nice(off)}</h2><div class="combos">${comboHtml(snapFor(off), Date.now(), { only: N, share: true, when })}</div>`;
+  const C = oddsCopy(N, { day: shortDay(short(0)) });
+  page(`${N}-odds-predictions.html`, { ...C, crumb: `${N} odds accumulator`,
+    body: `${SLIPNAV(N)}<div class="wk">${sec(0, 'Today’s')}${sec(1, 'Tomorrow’s')}</div><div class="prose">${C.text}${C.extra}</div>` });
 }
 
 
@@ -378,7 +372,17 @@ const GSTATS = (() => {
   return { TRACKED: n.toLocaleString('en-GB'), O35: n ? Math.round((g4 / n) * 100) : 0, DRAWPCT: n ? Math.round((dr / n) * 100) : 0, AVGG: n ? (gs / n).toFixed(1) : '0', TOPSCORES: top.length > 1 ? top.slice(0, -1).join(', ') + ' and ' + top.at(-1) : 'not available yet' };
 })();
 const fill = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => GSTATS[k] ?? m);
-for (const g of GUIDES) page(`${g.slug}.html`, { article: true, title: g.title, desc: g.desc, h1: g.h, lead: g.lead, crumb: g.h, eyebrow: 'ZurePick guides · plain English', faq: g.faq?.map(([q, a]) => [fill(q), fill(a)]), body: `<div class="prose">${fill(g.body)}</div>` });
+// Jackpot page: a live Thursday-to-Sunday slip plus the planner. The old guide text is replaced; the URL and guide-index entry stay.
+{
+  const dow = (o) => new Date(dstr(o) + 'T12:00:00Z').getUTCDay(), offs = [0, 1, 2, 3, 4, 5, 6].filter((o) => [4, 5, 6, 0].includes(dow(o)));
+  const days = offs.filter((o) => snapFor(o).length), pool = days.flatMap((o) => snapFor(o));
+  const wd = (o) => nice(o).split(',')[0], windowLine = !days.length ? 'The slip builds from Thursday to Sunday games.' : days.length == 1 ? `Games on ${wd(days[0])}, built from the picks we rate for that day. Unstarted games only, one pick per game.` : `Games from ${wd(days[0])} to ${wd(days[days.length - 1])}, built from the picks we rate for those days. Unstarted games only, one pick per game.`;
+  const J = jackpotCopy({ slipHtml: jackpotHtml(pool, Date.now(), { share: true }), windowLine });
+  const i = GUIDES.findIndex((g) => g.slug === 'jackpot-predictions');
+  if (i >= 0) Object.assign(GUIDES[i], J); else { GUIDES.push({ slug: 'jackpot-predictions', ...J }); GUIDE_BY['jackpot-predictions'] = GUIDES[GUIDES.length - 1]; }
+  EVERGREEN.delete('jackpot-predictions.html'); // live content: dated by the build, not a fixed review date
+}
+for (const g of GUIDES) page(`${g.slug}.html`, { article: g.article !== false, copy: g.copy, title: g.title, desc: g.desc, h1: g.h, lead: g.lead, crumb: g.h, eyebrow: g.eyebrow || 'ZurePick guides · plain English', faq: g.faq?.map(([q, a]) => [fill(q), fill(a)]), body: `<div class="prose">${fill(g.body)}</div>` });
 page('guides.html', { title: 'Football Betting Guides: Odds, BTTS, Accumulators & More', desc: 'Short, honest football betting guides: how to read odds, what BTTS and double chance mean, how accumulators work, and how to stake sensibly.', h1: 'Football betting <em>guides</em>', lead: 'Short, honest explainers for people who’d rather understand the bet before they place it. No jargon, no “sure win” nonsense.', crumb: 'Guides', eyebrow: 'Read first, bet later', body: `<div class="grid">${GUIDES.map((g) => `<a href="${g.slug}.html">${g.h}<small>${g.blurb}</small></a>`).join('')}</div><div class="prose"><h2>How the league pages work</h2><p>Each league page lists the games from the last and next three days, with the bookmaker’s price, the chance it implies once the margin is removed, our tip where one clears the bar, and the result once the match is over. Where we have a table, you will also see standings, form and goal trends, so you can judge a pick before you use it.</p><h2>Which league should you follow?</h2><p>The big five (<a href="premier-league-predictions.html">Premier League</a>, <a href="la-liga-predictions.html">La Liga</a>, <a href="serie-a-predictions.html">Serie A</a>, <a href="bundesliga-predictions.html">Bundesliga</a> and <a href="ligue-1-predictions.html">Ligue 1</a>) have the deepest data and the sharpest prices. Smaller leagues, cup ties and international games can be harder to read because the bookmaker has less information too, so we are stricter about what we publish there. If you follow African football, start with the <a href="npfl-predictions.html">Nigeria Premier Football League</a>.</p><h2>Why some league pages look empty</h2><p>During international breaks, cup weeks and off-seasons a league may have no games in our window. That is normal. The page still shows recent results and fills back in as soon as fixtures are published. You can always see today’s full list on the <a href="index.html">home page</a>, or check the <a href="football-predictions-weekend.html">weekend predictions</a>.</p></div>` });
 
 // Contact
@@ -437,9 +441,11 @@ const mktExtra = (k, short_) => {
 // Markets
 for (const k in MKT) {
   const [file, name, short_, text] = MKT[k], r = rate(k);
-  page(file, { title: `${name} Today (${short(0)}): Free Tips & Odds`, desc: `${short_} predictions for ${short(0)} with odds and implied chance for every match. Free, updated through the day, results tracked.`, h1: `${name.replace(' Predictions', '')} predictions <em>today</em>`, lead: text, crumb: name, kp: [...kpFor(snapFor(0), k).slice(0, 2), [r.r == null ? '–' : r.r + '%', 'Favourite hit rate, 30 days']], board: { k, off: 0, ms: snapFor(0) }, top: false,
+  const MC = marketCopy(k, { day: shortDay(short(0)) });
+  const PO = { title: `${name} Today (${short(0)}): Free Tips & Odds`, desc: `${short_} predictions for ${short(0)} with odds and implied chance for every match. Free, updated through the day, results tracked.`, h1: `${name.replace(' Predictions', '')} predictions <em>today</em>`, lead: text, crumb: name, kp: [...kpFor(snapFor(0), k).slice(0, 2), [r.r == null ? '–' : r.r + '%', 'Favourite hit rate, 30 days']], board: { k, off: 0, ms: snapFor(0) }, top: false,
     body: `<div class="prose"><h2>How to read ${short_} picks (without squinting)</h2><p>${text}${k == 'dc' ? ' Prices marked with ~ are estimated from the 1X2 odds, because double chance prices aren’t always in our feed. The chance shown is calculated from the same odds.' : ''}</p><p>Tap any odds button to drop it into your slip. The glowing price is the market favourite. Once a game ends you’ll see a ✓ or ✗, because a tip you can’t check is just an opinion. The <a href="track-record.html">track record</a> has the full 30-day scorecard, and the <a href="ai-betting-assistant.html">AI picker</a> can turn today’s best picks into a 2 odds or 3 odds slip in one tap.</p></div>${mktExtra(k, short_)}`,
-    faq: [[`What is ${short_.toLowerCase()}?`, text], ...faqCommon.slice(1), [`How often does the ${short_.toLowerCase()} favourite win?`, r.r == null ? 'The record fills in as matches finish; see the track record page.' : `Over the last 30 days the favourite won ${r.w} of ${r.n} tracked matches (${r.r}%). That is a hit rate of the market favourite, not a promise for future games.`]] });
+    faq: [[`What is ${short_.toLowerCase()}?`, text], ...faqCommon.slice(1), [`How often does the ${short_.toLowerCase()} favourite win?`, r.r == null ? 'The record fills in as matches finish; see the track record page.' : `Over the last 30 days the favourite won ${r.w} of ${r.n} tracked matches (${r.r}%). That is a hit rate of the market favourite, not a promise for future games.`]] };
+  page(file, MC ? { ...PO, copy: true, title: MC.title, desc: MC.desc, h1: MC.h1, lead: MC.lead, body: `<div class="prose">${MC.text}</div>`, faq: MC.faq } : PO);
 }
 // ---- Selection pages: one outcome of a market (home win, 1X, under 3.5…), built from the same odds and the same quality bar ----
 const SEL = [

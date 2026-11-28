@@ -129,6 +129,8 @@ export function topCards(ms, n = 6) {
 
 // ---- Odds combos: slips whose odds multiply to about 2, 3 and 5. They are always filled: the search widens step by step when strong picks are scarce. ----
 export const COMBOS = [[2, 4], [3, 5], [5, 6]]; // [target odds, most games to start with]
+// Slip pages also build a 10 odds slip: fewer, bigger-priced legs (each pays at least 1.45) so it stays short.
+export const COMBOS_ALL = [...COMBOS, [10, 5, { minOd: 1.45 }]];
 const CAP = 1.45; // a slip may overshoot its target by at most 45%
 const LADDER = [70, 65, 60, 55, 50]; // lowest chance allowed for any single game, tried in this order
 function bestCombo(C, T, maxLegs) {
@@ -146,7 +148,7 @@ function bestCombo(C, T, maxLegs) {
   };
   go(0, 0, 1, 1, []); return best;
 }
-export function combos(ms, now = Date.now(), dedupe = false) {
+export function combos(ms, now = Date.now(), dedupe = false, list = COMBOS) {
   // every odds-based pick of every game that has not started
   const games = [];
   for (const m of ms) {
@@ -159,15 +161,15 @@ export function combos(ms, now = Date.now(), dedupe = false) {
   // half the safest games, half the highest-odds ones: only safe short-odds games could never add up to 5.0
   const mix = (P, size) => { const h = Math.ceil(size / 2), hi = [...P].sort((a, b) => b.od - a.od || b.p - a.p); return [...new Set([...P.slice(0, h), ...hi.slice(0, h)])].sort((a, b) => b.p - a.p || b.od - a.od); };
   const used = new Set(), out = [];
-  for (const [T, max] of COMBOS) {
+  for (const [T, max, cfg] of list) {
     let r = null, minC = 0;
     search: for (const c of LADDER) for (const bonus of [0, 1, 2]) for (const skip of [used, new Set()]) { // prefer new games, then allow repeats
-      const P = mix(pool(c, c >= 60 ? 1.15 : 1.08, skip), bonus ? 22 : 28); r = bestCombo(P, T, max + bonus);
+      const P = mix(pool(c, cfg?.minOd ?? (c >= 60 ? 1.15 : 1.08), skip), bonus ? 22 : 28); r = bestCombo(P, T, max + bonus);
       if (r) { minC = Math.min(...r.legs.map((x) => x.c)); break search; }
     }
     if (!r) { // last resort: stack the strongest picks until the target is reached (or all are used)
-      const P = pool(0, 1.04, new Set()); let od = 1, pr = 1; const legs = [];
-      for (const x of P) { if (od >= T || legs.length >= 10) break; legs.push(x); od *= x.od; pr *= x.p; }
+      const P = pool(0, cfg?.minOd ?? 1.04, new Set()); let od = 1, pr = 1; const legs = [];
+      for (const x of P) { if (od >= T || legs.length >= (cfg ? 8 : 10)) break; legs.push(x); od *= x.od; pr *= x.p; }
       if (legs.length) { r = { legs, od, pr }; minC = Math.min(...legs.map((x) => x.c)); }
     }
     if (r) r.legs.forEach((x) => used.add(x.m.id));
@@ -182,16 +184,47 @@ export function comboHtml(ms, now = Date.now(), opt = {}) {
   const n = (h.match(/class="cbx"/g) || []).length;
   return n && n < 3 ? h + '<p class="mut">Only this many different slips can be built from the games priced so far. More appear as odds are published, and fresh 2, 3 and 5 odds slips arrive every morning.</p>' : h;
 }
-function comboHtmlInner(ms, now = Date.now(), opt = {}) {
+function slipCard(c, opt = {}, now = Date.now()) {
   const day = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(t), today = day(now), tomorrow = day(now + 864e5);
-  const tag = (m) => { const d = day(Date.parse(m.d)); return d == today ? '' : d == tomorrow ? 'Tmrw' : new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(Date.parse(m.d)); };
-  return combos(ms, now, !opt.only).filter((c) => !opt.only || c.target === opt.only).map((c) => !c.legs.length
-    ? `<div class="cbx empty"><div class="ch"><span>${c.target} odds</span><b>–</b></div><p>${opt.when || 'Today’s'} slip is still being prepared. It appears as soon as enough games and odds are published, so check back soon.</p></div>`
-    : (() => {
+  const tag = (m) => { const d = day(Date.parse(m.d)); return c.tagAll ? new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(Date.parse(m.d)) : d == today ? '' : d == tomorrow ? 'Tmrw' : new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(Date.parse(m.d)); };
       const first = c.legs[0], last = c.legs[c.legs.length - 1], span = first && last ? (hm(first.m.d) == hm(last.m.d) ? hm(first.m.d) : hm(first.m.d) + ' – ' + hm(last.m.d)) : '';
       const note = c.chance >= 45 ? 'On the safer side for a slip this size.' : c.chance >= 25 ? 'A balanced slip: every extra game lowers the chance.' : 'A bold slip. It pays well but loses more often than it wins.';
-      return `<div class="cbx tk"><div class="tk-top"><span class="tk-tag">${c.short ? 'Best available' : c.target + '+ odds slip'}</span><span class="tk-k">${c.legs.length} games · ${span} WAT</span></div><div class="tk-main"><div class="tk-od"><small>Total odds</small><b>${c.od.toFixed(2)}</b></div><div class="tk-g"><small>Combined chance</small><b>${c.chance}%</b><i style="--w:${c.chance}%"></i></div></div><p class="tk-note">${note}${c.minC < 65 ? ' Includes picks from ' + c.minC + '%.' : ''}</p><button type="button" class="tg" aria-expanded="false"><span class="t1">See ${c.legs.length} games ▾</span><span class="t2">Hide games ▴</span></button><div class="tk-legs">${c.legs.map((x, n) => `<div class="cl"><time>${tag(x.m) ? `<small>${tag(x.m)}</small>` : ''}${hm(x.m.d)}</time><div class="cm2"><b>${esc(x.m.h)} v ${esc(x.m.a)}</b><small>${esc(x.m.lg)}</small></div><span class="tag">${esc(MK[x.k].n[x.i])}</span><span class="mono">${x.od.toFixed(2)}</span><i class="lb" style="--w:${x.c}%" title="${x.c}% chance"></i></div>`).join('')}</div><div class="tk-foot">${opt.share ? `<a class="cb" href="https://wa.me/?text=${encodeURIComponent(c.target + ' odds slip (' + c.od.toFixed(2) + ')\n' + c.legs.map((x) => x.m.h + ' v ' + x.m.a + ' – ' + MK[x.k].n[x.i] + ' @' + x.od.toFixed(2)).join('\n') + '\nhttps://zurepick.com/')}" target="_blank" rel="noopener">Share this slip on WhatsApp</a>` : `<button type="button" class="cb" data-t="${c.target}">Add ${c.legs.length} games to slip</button>`}</div></div>`;
-    })()).join('');
+      return `<div class="cbx tk"><div class="tk-top"><span class="tk-tag">${c.label || (c.short ? 'Best available' : c.target + '+ odds slip')}</span><span class="tk-k">${c.legs.length} games · ${c.spanText || span + ' WAT'}</span></div><div class="tk-main"><div class="tk-od"><small>Total odds</small><b>${c.od.toFixed(2)}</b></div><div class="tk-g"><small>Combined chance</small><b>${c.chanceText || c.chance + '%'}</b><i style="--w:${Math.max(c.chance, 1)}%"></i></div></div><p class="tk-note">${c.noteText || note}${c.minC < 65 ? ' Includes picks from ' + c.minC + '%.' : ''}</p><button type="button" class="tg" aria-expanded="false"><span class="t1">See ${c.legs.length} games ▾</span><span class="t2">Hide games ▴</span></button><div class="tk-legs">${c.legs.map((x, n) => `<div class="cl"><time>${tag(x.m) ? `<small>${tag(x.m)}</small>` : ''}${hm(x.m.d)}</time><div class="cm2"><b>${esc(x.m.h)} v ${esc(x.m.a)}</b><small>${esc(x.m.lg)}</small></div><span class="tag">${esc(MK[x.k].n[x.i])}</span><span class="mono">${x.od.toFixed(2)}</span><i class="lb" style="--w:${x.c}%" title="${x.c}% chance"></i></div>`).join('')}</div><div class="tk-foot">${opt.share ? `<a class="cb" href="https://wa.me/?text=${encodeURIComponent((c.shareName || c.target + ' odds slip') + ' (' + c.od.toFixed(2) + ')\n' + c.legs.map((x) => x.m.h + ' v ' + x.m.a + ' – ' + MK[x.k].n[x.i] + ' @' + x.od.toFixed(2)).join('\n') + '\nhttps://zurepick.com/')}" target="_blank" rel="noopener">Share this slip on WhatsApp</a>` : `<button type="button" class="cb" data-t="${c.target}">Add ${c.legs.length} games to slip</button>`}</div></div>`;
+}
+function comboHtmlInner(ms, now = Date.now(), opt = {}) {
+  return combos(ms, now, !opt.only, opt.only ? COMBOS_ALL : COMBOS).filter((c) => !opt.only || c.target === opt.only).map((c) => !c.legs.length
+    ? `<div class="cbx empty"><div class="ch"><span>${c.target} odds</span><b>–</b></div><p>${opt.when || 'Today’s'} slip is still being prepared. It appears as soon as enough games and odds are published, so check back soon.</p></div>`
+    : slipCard(c, opt, now)).join('');
+}
+
+// ---- Jackpot-style slip: 13 to 15 games across the Thursday-to-Sunday window, one pick per game, every market. ----
+// Pays at least 1.35 a leg so the slip is not padded with 1.10s. The chance bar steps down 70, 65, 60, 55, 50 until 13 games qualify.
+export const JACKPOT_MIN = 13, JACKPOT_SIZE = 15;
+export function jackpotSlip(ms, now = Date.now()) {
+  const games = [];
+  for (const m of ms) {
+    if (state(m, now).k != 'ns') continue;
+    const L = []; for (const k in MK) { const p = pick(m, k); if (p && !p.model && p.od >= 1.35) L.push({ m, k, i: p.i, od: p.od, c: p.c, p: p.c / 100 }); }
+    if (L.length) games.push(L);
+  }
+  for (const c of LADDER) {
+    const P = games.map((L) => L.filter((x) => x.c >= c).sort((a, b) => b.c - a.c || b.od - a.od)[0]).filter(Boolean).sort((a, b) => b.p - a.p || b.od - a.od);
+    if (P.length < JACKPOT_MIN) continue;
+    const legs = P.slice(0, JACKPOT_SIZE).sort((a, b) => Date.parse(a.m.d) - Date.parse(b.m.d));
+    return { legs, od: legs.reduce((t, x) => t * x.od, 1), pr: legs.reduce((t, x) => t * x.p, 1), minC: Math.min(...legs.map((x) => x.c)), pool: games.length };
+  }
+  return null;
+}
+const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+export function jackpotHtml(ms, now = Date.now(), opt = {}) {
+  const s = jackpotSlip(ms, now);
+  if (!s) return `<div class="empty combos-none">${opt.empty || 'This week’s slip is still filling up. It builds from Thursday to Sunday games once at least ' + JACKPOT_MIN + ' are priced, so check back from Thursday.'}</div>`;
+  const pct = s.pr * 100, one = Math.round(1 / s.pr);
+  const c = { target: 'jackpot', legs: s.legs, od: s.od, chance: Math.round(pct), minC: s.minC, short: false, tagAll: true,
+    label: 'Jackpot-style slip', shareName: 'Jackpot-style slip', spanText: 'Thu – Sun · WAT',
+    chanceText: pct < 2 ? '1 in ' + commas(one) : Math.round(pct) + '%',
+    noteText: 'Every game must win, so the chance is small. Play it as a ticket, not a plan.' };
+  return `<div class="combos">${slipCard(c, { share: opt.share !== false }, now)}</div>`;
 }
 
 // ---- Single shot: ONE game priced around 2.00, the outcome the market rates most likely inside that price band. ----

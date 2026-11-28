@@ -1,5 +1,5 @@
-// ZurePick page text for the home, tomorrow, weekend, 2 odds, 3 odds and safest tips pages.
-// To change wording on these six pages, edit the words here. Words inside ${ } fill in by themselves.
+// ZurePick page text for the home, tomorrow, weekend, 2, 3, 5 and 10 odds, safest tips, BTTS, over 2.5 and jackpot pages.
+// To change wording on these pages, edit the words here. Words inside ${ } fill in by themselves.
 const a = (href, text) => `<a href="${href}">${text}</a>`;
 const sec = (h, ...parts) => `<h2>${h}</h2>${parts.map((p) => `<p>${p}</p>`).join('')}`;
 const list = (items, tag = 'ul') => `<${tag} class="mk">${items.map((i) => `<li>${i}</li>`).join('')}</${tag}>`;
@@ -34,7 +34,7 @@ export function homeCopy({ day, banker, r60, r70 }) {
       + '<h2>Choose your kind of tip</h2>' + list([
         `Planning ahead: ${a('football-predictions-tomorrow.html', 'predictions tomorrow')} or ${a('football-predictions-weekend.html', 'this weekend')}`,
         `Higher-chance singles: ${a('safest-football-tips-today.html', 'safest football tips')}`,
-        `Accas: ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')} or ${a('5-odds-predictions.html', '5 odds')}`,
+        `Accas: ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} or ${a('10-odds-predictions.html', '10 odds')}`,
         `Goals: ${a('over-2-5-goals-predictions.html', 'over 2.5')} or ${a('btts-predictions.html', 'BTTS (GG)')}`,
         `Local games: ${a('npfl-predictions.html', 'Nigeria Premier Football League')}`])),
     faq: [
@@ -85,6 +85,44 @@ export function oddsCopy(N, { day }) {
       ['Can I place this slip on SportyBet, Bet9ja or 1xBet?', 'Add the same games and picks yourself in your betting app. Odds differ, so check the total before you confirm.'],
     ],
     extra: `<p>Step by step: ${a('how-to-add-our-slip-to-your-betting-app.html', 'how to add our slip to your betting app')}.</p>`,
+  };
+  if (N === 5) return {
+    copy: true,
+    title: `5 Odds Predictions Today, ${day}: Free Acca`,
+    desc: '5 odds predictions today: a ready-made acca built for a bigger payout. Today’s slip and tomorrow’s, with the combined chance shown. Free, no sign-up.',
+    h1: '5 odds predictions <em>today</em>',
+    lead: 'Big payout, big swing. The 5 odds acca is our long-range slip: more games, more risk, more reward. Today’s is ready and tomorrow’s is lined up behind it. Keep the stake small and enjoy the ride.',
+    eyebrow: 'Free 5 odds acca',
+    text: sec('How we build it', 'One day’s games. One pick per match. Nothing that has already kicked off. We aim for 5.00 and let the slip land a touch above it when that makes the strongest combination. We start with a handful of games and add more only when the card leaves us no choice. If a day cannot honestly reach 5.00, the slip says “Best available” and tells you so.')
+      + sec('What five legs really cost', 'Five picks at 75% each win together about 24% of the time. That is one in four. Add a sixth and it drops to about 18%. Every extra leg is another way to lose, and a bigger total never changes that.',
+        `Want a shorter price? The ${a('3-odds-predictions.html', '3 odds slip')} is easier to land. Want to swing even harder? Try the ${a('10-odds-predictions.html', '10 odds slip')}. Check your own total with the ${a('accumulator-calculator.html', 'accumulator calculator')}.`)
+      + '<h2>Play it sensibly</h2>' + list(['Set your stake before you look at the payout.', 'Keep it smaller than your 2 or 3 odds stake.', 'Never chase a lost slip with a bigger one.']),
+    faq: [
+      ['Can I get sure 5 odds every day?', 'No. If a 5 odds win were reliable, no bookmaker would offer that price. Treat anyone selling it as a red flag, and read are sure odds real? before you pay anyone.'],
+      ['How often does a 5 odds acca win?', 'Less often than it loses. Five picks at 75% win together about 24% of the time, and every slip shows its combined chance so you see the real price.'],
+      ['Why does the slip say “Best available”?', 'On thin days there are not enough strong picks to reach 5.00. We show the closest slip we can build instead of padding it with weak games.'],
+      ['How much should I stake on a 5 odds acca?', 'Only an amount you could lose without a problem. Most people stake less than on a 2 or 3 odds slip. The stake size calculator can help you set it.'],
+      ['Can I build my own 5 odds from your picks?', 'Yes. Take the strongest games from today’s predictions and add up the odds in the accumulator calculator.'],
+    ],
+    extra: `<p>Not sure which slip fits? Read ${a('how-accumulator-bets-work.html', 'how accumulator bets work')}.</p>`,
+  };
+  if (N === 10) return {
+    copy: true,
+    title: `10 Odds Predictions Today, ${day}: Free Acca`,
+    desc: '10 odds predictions today: a bold ready-made acca built from fewer, bigger-priced picks across every market. Today’s slip and tomorrow’s. Free.',
+    h1: '10 odds predictions <em>today</em>',
+    lead: 'Swing big. The 10 odds acca goes for the fat price with fewer games, so every pick pays more. Match results, goals, both teams to score: we pull from every market we cover. Today’s slip is ready and tomorrow’s is lined up behind it.',
+    eyebrow: 'Free 10 odds acca',
+    text: sec('How we build the 10 odds acca', 'We want 10.00 from as few games as we can, so every pick has to pay at least 1.45. Then we search every market we cover, one pick per match, from games that have not kicked off. That usually means five to seven games. We start with our strictest chance bar and lower it step by step, to 50% at the floor, only when the day leaves us no choice. A slip that still cannot reach 10.00 is marked “Best available”.')
+      + sec('The honest maths', 'Five picks at 62% each win together about 9% of the time. That is roughly one in eleven. Seven picks at 62% fall to about 3.5%. A 10 odds slip is a lottery ticket with a plan behind it, so stake what you would happily lose. When a slip includes lower-rated picks, the card tells you where its weakest one starts.',
+        `Prefer a calmer ticket? The ${a('5-odds-predictions.html', '5 odds slip')} and the ${a('3-odds-predictions.html', '3 odds slip')} need fewer things to go right. Total your own slip with the ${a('accumulator-calculator.html', 'accumulator calculator')}.`),
+    faq: [
+      ['How many games are in a 10 odds acca?', 'Usually five to seven. Bigger-priced picks mean fewer games are needed, and the card shows the exact count above the total odds.'],
+      ['Is there a sure 10 odds today?', 'No. If 10.00 were safe, nobody would offer it. Every slip shows its combined chance, and for 10 odds it usually sits in single figures or low double figures.'],
+      ['Why does the slip include picks rated 55% or lower?', 'Reaching 10.00 on the strongest picks alone is hard. When we step the bar down, the card says “Includes picks from” and names the lowest rating, so nothing is hidden.'],
+      ['What is a good stake for a 10 odds acca?', 'Small enough to lose without a problem. At exactly 10.00, a ₦500 stake returns ₦5,000 including your stake. Most people stake less than on a 3 odds slip.'],
+    ],
+    extra: '',
   };
   return {
     copy: true,
@@ -145,5 +183,87 @@ export function weekendCopy({ span }) {
       ['Should I put every weekend tip on one ticket?', 'No. Each added game makes the ticket less likely to win.'],
     ],
     extra: `<p>Last week’s results: ${a('weekly-review.html', 'weekly review')} and ${a('archive.html', 'results archive')}.</p>`,
+  };
+}
+
+// BTTS and over/under 2.5 market pages. Returns null for markets that keep their own text.
+export function marketCopy(k, { day }) {
+  if (k === 'bt') return {
+    title: `BTTS & GG Predictions Today, ${day}: Free Tips`,
+    desc: 'BTTS and GG predictions for today: games where both teams look likely to score, with odds and win chance on every pick. Free, no sign-up.',
+    h1: 'Both teams to score predictions <em>today</em>',
+    lead: 'Goals at both ends. These are today’s BTTS and GG picks, each with its odds and win chance. Pick your games, check the price and play with a plan.',
+    text: sec('BTTS and GG are the same bet', 'BTTS means both teams to score. GG means goal-goal, the name many African bettors use. It wins when each side scores at least once. A 1-1 wins. A 3-2 wins. A 3-0 loses.')
+      + sec('What “Not both” means', 'Most picks here are “Both score”. When the numbers say one side is likely to be shut out, you will see “Not both” instead. It wins on any clean sheet, 0-0 included.')
+      + sec('When BTTS works, and when it does not', 'It suits games where both teams score and both leak. It struggles when a strong favourite meets a weak attack, because one 3-0 sinks it. A missing striker or goalkeeper can change a game a lot, so look at team news before kick-off.',
+        `New to the market? Read ${a('what-is-btts-gg-bet.html', 'what BTTS and GG mean')}, or compare it with ${a('over-2-5-goals-predictions.html', 'over 2.5 goals')} and ${a('over-2-5-goals-vs-btts.html', 'over 2.5 vs BTTS')}. The ${a('track-record.html', 'track record')} shows how these picks have done.`),
+    faq: [
+      ['What does GG mean in football betting?', 'Goal-goal. Both teams score at least once. It is the same as BTTS Yes.'],
+      ['Are there sure GG tips today?', 'No. There are filtered picks with the percentage shown on every one, and that is all anyone can honestly offer.'],
+      ['What does “Not both” mean?', 'At least one team fails to score. It is the same as BTTS No, which some bettors call NG.'],
+      ['Is BTTS or over 2.5 better?', 'Neither. They overlap but they are not the same bet. A 3-0 wins over 2.5 and loses BTTS, and a 1-1 does the opposite.'],
+      ['How often do BTTS picks win?', 'It is a tougher market than the goals lines, so do not expect these picks to land like strong favourites. The live 30-day figure sits at the top of the page.'],
+    ],
+  };
+  if (k === 'ou') return {
+    title: `Over 2.5 Goals Predictions Today, ${day}: Free Tips`,
+    desc: 'Over 2.5 goals predictions for today: games where three goals or more look likely, plus the unders, with odds and win chance on every pick. Free.',
+    h1: 'Over 2.5 goals predictions <em>today</em>',
+    lead: 'Goals, please. These are the games we like for three or more, and the ones we expect to stay tight, each with its odds and win chance. Pick your goals, build your slip and play with a plan.',
+    text: sec('What over 2.5 means', 'Three goals or more wins the over. A 2-1 wins. A 3-0 wins. A 1-1 loses and so does a 0-0. The under is the mirror image: two goals or fewer. Both appear on this page, and every pick is labelled.')
+      + sec('When it makes sense', 'Open games, teams that score and leak. It struggles when two cautious sides meet, or when an early goal slows a game down.')
+      + sec('Over 2.5 or over 1.5?', `Over 1.5 needs only two goals, so it lands more often and pays less. See ${a('over-1-5-goals-predictions.html', 'over 1.5 predictions')}. Want only the unders? Open ${a('under-2-5-goals-predictions.html', 'under 2.5')}. The lines are explained in ${a('over-under-goals-betting-explained.html', 'over/under goals betting')}, and ${a('btts-predictions.html', 'BTTS')} is the other big goals market.`),
+    faq: [
+      ['Does 2-1 count as over 2.5?', 'Yes. That is three goals. A 1-1 draw is only two, so it loses.'],
+      ['Is over 2.5 safer than over 1.5?', 'No. Over 1.5 is easier to hit and pays less. Over 2.5 pays more and loses more.'],
+      ['Why do some picks say Under 2.5?', 'This page lists both sides of the line. When the numbers favour a low-scoring game, the pick is the under.'],
+      ['Are there sure over 2.5 tips today?', 'No. A game that looks made for goals can still end 1-0. Every pick shows its win chance so you can judge it.'],
+    ],
+  };
+  return null;
+}
+
+// Jackpot page. slipHtml is the live Thursday-to-Sunday slip block, windowLine says which days it covers.
+export function jackpotCopy({ slipHtml, windowLine }) {
+  const LAB = 'display:grid;gap:.3rem;font-weight:700;font-size:.85rem';
+  const planner = `<div class="calc" id="jpplan" style="display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">`
+    + `<label style="${LAB}">Games in the jackpot<select id="jpg"><option>13</option><option selected>15</option><option>17</option></select></label>`
+    + `<label style="${LAB}">Doubles (2 results)<input id="jpd" type="number" min="0" value="6" inputmode="numeric"></label>`
+    + `<label style="${LAB}">Triples (3 results)<input id="jpt" type="number" min="0" value="0" inputmode="numeric"></label>`
+    + `<label style="${LAB}">Price of one line<input id="jpp" type="number" min="0" value="100" inputmode="decimal"></label>`
+    + `<label style="${LAB}">Chance a single is right, %<input id="jps" type="number" min="1" max="99" value="55" inputmode="decimal"></label>`
+    + `<label style="${LAB}">Chance a double covers it, %<input id="jpc" type="number" min="1" max="99" value="78" inputmode="decimal"></label></div>`
+    + `<p id="jpo" role="status" aria-live="polite"></p>`
+    + `<script>(function(){var g=function(i){return document.getElementById(i)};function f(n){return String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g,",")}`
+    + `function run(){var n=+g("jpg").value,d=Math.max(0,Math.floor(+g("jpd").value||0)),t=Math.max(0,Math.floor(+g("jpt").value||0)),p=+g("jpp").value||0,s=(+g("jps").value||0)/100,c=(+g("jpc").value||0)/100,o=g("jpo");`
+    + `if(d+t>n){o.textContent="Doubles and triples cannot be more than the games in the jackpot.";return}`
+    + `var lines=Math.pow(2,d)*Math.pow(3,t),pr=Math.pow(s,n-d-t)*Math.pow(c,d);`
+    + `o.textContent="You are buying "+f(lines)+" lines for "+f(lines*p)+". The chance of a perfect slip is about "+(pr>0?"1 in "+f(1/pr):"nil")+".";}`
+    + `["jpg","jpd","jpt","jpp","jps","jpc"].forEach(function(i){g(i).addEventListener("input",run);g(i).addEventListener("change",run)});run()})()</script>`;
+  return {
+    copy: true, article: false, eyebrow: 'Thursday to Sunday · free planner',
+    title: 'Jackpot Predictions This Week: Free Slip & Planner',
+    desc: 'Jackpot predictions this week: a 13 to 15 game slip built from Thursday to Sunday games, plus a free planner for your lines, cost and chance. Free.',
+    h: 'Jackpot predictions: this week’s <em>slip</em>',
+    blurb: 'A live Thursday-to-Sunday jackpot-style slip and a free planner for lines, cost and chance.',
+    lead: 'Thursday to Sunday, one slip. We line up the games we rate for the weekend and show you the real price of getting every one right. Then plan your own lines with the planner below.',
+    body: sec('This week’s jackpot-style slip', windowLine) + slipHtml
+      + sec('What this slip is, and what it is not', 'It is our own long slip: one pick per game, taken from every market we cover, across Thursday to Sunday. It is not an operator’s jackpot list. Operators choose their own fixtures and we never see them in advance. If you play an operator jackpot, use the planner below with your own list.')
+      + '<h2>Free jackpot planner</h2><p>Set how many games the jackpot has, how many you will cover with two results (doubles) or three (triples), and what one line costs. The planner shows your lines, your bill and the honest chance of a perfect slip.</p>' + planner
+      + '<p>Cover more games and the cost doubles with every double, while the chance creeps up. That is the real trade-off in every jackpot.</p>'
+      + sec('How a jackpot works', 'A jackpot asks you to call the result of a fixed list of matches, usually 13 to 17, chosen by the operator. The top prize needs every game right. Formats, prices and prize rules differ and change, so read the operator’s own rules before you play.')
+      + '<h2>Fill your slip in five steps</h2>' + list([
+        `<b>Rate every game.</b> Use the win chances on the ${a('1x2-predictions.html', '1X2 page')} and the ${a('football-predictions-weekend.html', 'weekend page')}. A favourite above about 65% is a natural single.`,
+        `<b>Expect draws.</b> About one match in four ends level, so a 15 game jackpot usually has three or four. See ${a('draw-predictions.html', 'draw predictions')}.`,
+        `<b>Double the close ones.</b> Where no result stands out, cover two. ${a('double-chance-predictions.html', 'Double chance')} shows how likely each cover is.`,
+        '<b>Use triples sparingly.</b> A triple multiplies your cost by three.',
+        '<b>Fix your budget first.</b> Then see what it buys on the planner.'], 'ol')
+      + sec('What we do not do', `We do not publish operators’ jackpot lists, we do not sell “sure jackpot” tips and we do not take bets. If someone offers a fixed jackpot for a fee, read ${a('fixed-matches-and-sure-odds-scams.html', 'fixed matches and sure odds scams')} first. The basics are in ${a('jackpot-predictions-explained.html', 'jackpot predictions explained')}.`),
+    faq: [
+      ['Can anyone predict a jackpot?', 'No. You can rate every game, back the strongest favourites, cover the close ones and plan your spend. That is the best anyone can do, and anyone promising more is selling something.'],
+      ['How many draws should I expect?', 'About one match in four ends level, so three or four in a 15 game jackpot. A slip with no draws at all is optimistic.'],
+      ['How many lines will my slip cost?', 'Two to the power of your doubles, times three to the power of your triples. Six doubles is 64 lines. Multiply by the price of one line for the bill.'],
+      ['Does the slip match my operator’s jackpot?', 'No. Operators choose their own fixtures. Our slip is built from Thursday to Sunday games we price, so treat it as a guide to how we rate games, not a copy of your list.'],
+    ],
   };
 }
