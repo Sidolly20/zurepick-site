@@ -319,7 +319,7 @@ export function howCopy() {
     body: prose(
       sec('Read a card in ten seconds', 'Every card shows the game, our pick, the odds and a percentage chance. Tap the odds to drop a pick into your slip. After full time a tick or a cross appears, so you can see how it went.')
       + sec('Where the percentage comes from', 'Bookmaker prices carry a built-in margin, so the raw odds overstate every outcome a little. We take that margin out and rescale each market back to 100%. What is left is the chance the market itself puts on each result, and that is the percentage you see. It is not a secret formula and it is not a promise. Fixtures, scores and odds are refreshed several times a day.')
-      + sec('Why some games have no tip', 'We only publish a pick when it clears a bar: 60% or more for match result, over/under 2.5 and both teams to score, and 75% or more for double chance and over 1.5. Over/under 3.5 needs 70%. Tips also need odds of at least 1.15. In our own tracked results, picks below the bar lost far more often, so we leave them out. The sample is small and the bar will be reviewed as the record grows.')
+      + sec('Why some games have no tip', `We only publish a pick when it clears a bar: 60% or more for match result, over/under 2.5 and both teams to score, and 75% or more for double chance and over 1.5. Over/under 3.5 needs 70%. Tips also need odds of at least 1.15. In our own tracked results, picks below the bar lost far more often, so we leave them out. The sample is small and the bar will be reviewed as the record grows. The full rulebook is on ${a('how-we-pick.html', 'How we pick')}.`)
       + sec('How the slips are built', `Each slip uses one day’s games that have not started, with one pick per match. We begin with our strictest chance bar and step it down only when the day is thin, and a slip that falls short of its target is marked “Best available”. See the ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} and ${a('10-odds-predictions.html', '10 odds')} pages.`)
       + sec('The safest list and the banker', `The ${a('safest-football-tips-today.html', 'safest tips')} list is every pick rated 75% or more at odds of 1.15 or better, one per game. The banker is a single match result pick a day, chosen by its own rules on the ${a('pick-of-the-day.html', 'banker of the day')} page, where every one is kept with its result.`)
       + sec('Games with no odds', 'For a few games with no bookmaker price, a team-record model built from each side’s earlier results can stand in. It has to clear the same bar, it is labelled so you can tell it apart, and it is never used to build slips.')
@@ -344,8 +344,7 @@ export function potdCopy({ w, n, avg, day }) {
     h1: 'Banker of the day: <em>today’s pick and record</em>',
     eyebrow: 'One game · one call',
     lead: `One game. One call. The banker is the pick we put our name on today.${n ? ` Record so far: ${w} of ${n} won (${pct}%).` : ''}`,
-    text: sec('How the banker is chosen', 'We look at today’s games that have not kicked off and take the match result pick (home, draw or away) with the highest chance. It has to clear one of two bars. The first: a chance of 65% or more at odds of 1.30 or better. If no game clears it, the second: a chance of 60% or more at odds of 1.20 or better. If neither is met, there is no banker that day.',
-      'On some days the banker appears later, once more prices are in. Once it is named it is saved and does not change, so the record cannot be edited after the fact.')
+    text: sec('How the banker is chosen', 'We look at today’s games that have not kicked off and take the match result pick (home, draw or away) with the highest chance. It has to clear one of two bars. The first: a chance of 65% or more at odds of 1.30 or better. If no game clears it, the second: a chance of 60% or more at odds of 1.20 or better. If neither is met, there is no banker that day.', `On some days the banker appears later, once more prices are in. Once it is named it is saved and does not change, so the record cannot be edited after the fact. The full method is on ${a('how-we-pick.html', 'How we pick')}.`)
       + sec('What the record means', n
         ? `${w} of ${n} settled bankers have won (${pct}%), at average odds of ${avg}. That is a small sample, so read it as a guide and not a verdict. We claim no profit from it: at short odds, one loss takes back several wins.`
         : 'The record builds as days finish. With only a few settled bankers it would mean very little, so we say nothing about it until there is more to show.')
@@ -376,6 +375,49 @@ export function africanCopy() {
       ['Where can I find African football predictions today?', 'On this page. It lists today’s and the next two days of fixtures from African leagues and CAF competitions, with odds and win chance where bookmakers publish them.'],
       ['Which African leagues does ZurePick cover?', 'The NPFL, CAF Champions League and Confederation Cup, Botola Pro, Tunisian Ligue 1, the Girabola, and other leagues that appear on the schedule, such as Kenya, Ghana, Uganda and Tanzania.'],
       ['Is home advantage bigger in African football?', 'Often, because of travel, pitches and heat. Check each team’s home and away record instead of assuming.'],
+    ],
+  };
+}
+
+// ---------- Batch 4: How we pick ----------
+export function howWePickCopy({ bands, hi, banker }) {
+  const total = bands.reduce((s, b) => s + b.n, 0);
+  const [b0, b1] = bands;
+  const trend = total < 40 || b0.n < 20 || b1.n < 20
+    ? 'There are too few settled picks to say whether higher ratings win more often, so the table is shown as it stands.'
+    : b1.r > b0.r
+      ? 'Picks rated 70–79% have won more often than those rated 60–69%, which is the idea behind having a bar at all.'
+      : 'Higher ratings have not pulled clearly ahead yet, so the bars stay under review.';
+  const rows = bands.map((b) => `<tr><td>${b.l}</td><td>${b.n}</td><td>${b.w}</td><td><b>${b.r == null ? '–' : b.r + '%'}</b></td></tr>`).join('');
+  const table = `<div class="sc"><table><thead><tr><th>Chance shown</th><th>Picks</th><th>Won</th><th>Strike rate</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const bars = `<div class="sc"><table><thead><tr><th>Market</th><th>Minimum chance</th></tr></thead><tbody><tr><td>Match result (1X2)</td><td>60%</td></tr><tr><td>Over/under 2.5 goals</td><td>60%</td></tr><tr><td>Both teams to score</td><td>60%</td></tr><tr><td>Over/under 3.5 goals</td><td>70%</td></tr><tr><td>Double chance</td><td>75%</td></tr><tr><td>Over 1.5 goals</td><td>75%</td></tr></tbody></table></div>`;
+  const bpct = banker.n ? Math.round((banker.w / banker.n) * 100) : 0;
+  return {
+    copy: true,
+    title: 'How We Pick: The Method Behind Every ZurePick Tip',
+    desc: 'The method behind ZurePick’s football tips: a minimum chance, a minimum price, one pick per game, and the banker’s full record.',
+    h1: 'How we <em>pick</em>',
+    eyebrow: 'Chance bar · price bar · one pick per game',
+    lead: 'No secret formula. A tip has to clear a chance bar and a price bar, and the banker has to clear one more. Here is the method, and what it has produced so far.',
+    body: prose(sec('Three tests every tip must pass', 'First, the chance. Each market has a minimum, and a pick below it is not published:')
+      ) + bars + prose(
+      `<p>Second, the price: odds of at least 1.15. Third, one pick per game, and the game must not have started. Fail any test and the game gets no tip. Want the plain tour of a card first? Read ${a('how-it-works.html', 'how it works')}.</p>`
+      + sec('Why there is a bar at all', `Here are our last 30 days across match result, over/under 2.5 and both teams to score, grouped by the chance shown before kick-off.`)
+      ) + table + prose(
+      `<p>${trend} It is a small sample, and the bars will be reviewed as it grows. The full scorecard is on the ${a('track-record.html', 'track record')}.</p>`
+      + sec('The banker has a harder test', 'One match result pick a day. The first bar is a chance of 65% or more at odds of 1.30 or better. If nothing clears it, the second bar is 60% or more at odds of 1.20 or better. If neither is met, there is no banker that day. Once named, it is saved and never swapped.')
+      + sec('The banker’s record', banker.n
+        ? `${banker.w} of ${banker.n} settled bankers have won (${bpct}%). That is a small sample, so read it as a guide, and we claim no profit from it. Every banker is listed with its result on the ${a('pick-of-the-day.html', 'banker of the day')} page.`
+        : `The record builds as days finish, and every banker is listed with its result on the ${a('pick-of-the-day.html', 'banker of the day')} page.`)
+      + sec('How the slips use the same picks', `Slips draw on the same published picks: one day’s games, one pick per match. The chance bar starts at 70% and steps down towards 50% only when the day is thin, and a slip that falls short of its target is marked “Best available”. See the ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} and ${a('10-odds-predictions.html', '10 odds')} pages.`)
+      + sec('What we do not do', 'We do not use private information. We do not sell fixed matches, VIP groups or guaranteed wins, because none of them are real. No pick here is certain, and a 70% pick still loses about three times in ten.')),
+    faq: [
+      ['What is the minimum chance for a ZurePick tip?', 'It depends on the market: 60% for match result, over/under 2.5 and both teams to score, 70% for over/under 3.5, and 75% for double chance and over 1.5. Every tip also needs odds of at least 1.15.'],
+      ['How is the banker different from a normal tip?', 'A normal tip only has to clear its market’s chance bar. The banker is one match result pick a day with a higher bar on both chance and price, and a record kept in full.'],
+      ['How often do high-rated picks win?', hi.n >= 20
+        ? `Over the last 30 days, ${hi.w} of ${hi.n} picks rated 70% or more won (${hi.r}%), across match result, over/under 2.5 and both teams to score. Read that with care. It is a record, not a promise.`
+        : 'There are not enough settled picks rated 70% or more yet to give a fair rate. The track record page has the latest.'],
+      ['Do you change the bars to flatter the record?', 'The bars are written on this page for anyone to check, and we review them as the record grows. A pick that misses the bar is left out, not adjusted.'],
     ],
   };
 }
