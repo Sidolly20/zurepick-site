@@ -1,12 +1,15 @@
-// Manual picks from the admin (data/overrides.json). With no file, or no handpicked slips, nothing changes and the site builds as before.
+// Manual picks from the admin (data/overrides.json). With no file, or no handpicked day, the site builds exactly as before.
 import fs from 'node:fs';
-import { normalize, handpickCombo, isHandpick } from './overrides.mjs';
+import { normalize, handpickCombo, isHandpick, SLIP_TARGETS } from './overrides.mjs';
 const DATA_DIR = () => process.env.DATA_DIR || 'data';
+const TZ = () => process.env.TZ_NAME || 'Africa/Lagos';
 let cache = null;
 export function manual() {
   if (!cache) { try { cache = normalize(JSON.parse(fs.readFileSync(`${DATA_DIR()}/overrides.json`, 'utf8'))); } catch { cache = normalize(null); } }
   return cache;
 }
+export const dayKey = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ() }).format(t);
+const dayName = (key) => new Date(key + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Same price rule as the admin: the bookmaker's price with the margin removed.
@@ -16,14 +19,40 @@ export function legPrice(m, k, i) {
   return { od: arr[i], c: Math.round((1 / arr[i] / s) * 100) };
 }
 
-// Replaces each handpicked 2, 3 or 5 odds slip; the automatic ones stay as they are.
-export function applyManualCombos(list, ms, now, isOpen) {
-  const o = manual(); if (!Object.keys(o.slips).length) return list;
+// One slip card per day for each 2, 3 or 5 odds slip. A handpicked day shows the chosen games; any other day shows the automatic slip for that day.
+// Targets with no handpicked day keep the site's existing single slip.
+export function applyManualCombos(list, ms, now, { isOpen, combos, dayOf = (m) => dayKey(Date.parse(m.d)) }) {
+  const o = manual();
+  if (!SLIP_TARGETS.some((t) => Object.keys(o.slips[t] || {}).length)) return list;
   const open = ms.filter((m) => isOpen(m, now));
-  return list.map((c) => (isHandpick(o, c.target) ? handpickCombo(o, c.target, open, legPrice) : c));
+  const days = [...new Set(open.map(dayOf))].sort();
+  const out = [];
+  for (const T of SLIP_TARGETS) {
+    const cur = list.filter((c) => c.target === T);
+    if (!Object.keys(o.slips[T] || {}).length) { out.push(...cur); continue; }
+    const before = out.length;
+    for (const d of days) {
+      const dayMs = open.filter((m) => dayOf(m) === d);
+      const c = isHandpick(o, T, d) ? handpickCombo(o, T, d, dayMs, legPrice) : combos(dayMs, now, true).find((x) => x.target === T);
+      if (c && c.legs.length) out.push({ ...c, target: T, label: `${T}+ odds · ${dayName(d)}`, day: d });
+    }
+    if (out.length === before) out.push(...cur);
+  }
+  return out;
 }
 
-// Jackpot: the chosen games, each with its strongest pick (same idea as the automatic jackpot). auto = the automatic slip or null.
+// The site's notice bar, above the header on every page. Switches itself off after its "hide after" day.
+export function bannerHtml() {
+  const b = manual().banner;
+  if (!b || !b.on || !b.text) return '';
+  if (b.hideAfter && dayKey(Date.now()) > b.hideAfter) return '';
+  const [bg, fg] = { info: ['#16324a', '#dbeaff'], warn: ['#4a3a10', '#fff3c4'], promo: ['#1d6b3f', '#ffffff'] }[b.style] || ['#16324a', '#dbeaff'];
+  const link = b.link && /^https:\/\//.test(b.link) ? ` <a href="${esc(b.link)}" style="color:inherit;font-weight:700;text-decoration:underline">${esc(b.linkText || 'Read more')}</a>` : '';
+  const close = b.closable ? '<button type="button" aria-label="Close" onclick="this.parentNode.remove()" style="background:none;border:0;color:inherit;font-size:18px;cursor:pointer;margin-left:auto;padding:0 4px">×</button>' : '';
+  return `<div class="zp-banner" role="note" style="background:${bg};color:${fg};display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 14px;font:600 14px/1.35 system-ui,sans-serif;text-align:center"><span>${esc(b.text)}</span>${link}${close}</div>`;
+}
+
+// Jackpot: the chosen games, each with its strongest pick. auto = the automatic slip or null.
 export function applyManualJackpot(auto, ms, now, { isOpen, pick }) {
   const o = manual(); if (!o.jackpot?.handpick) return auto;
   const byId = new Map(ms.map((m) => [String(m.id), m])), legs = [];
@@ -38,15 +67,7 @@ export function applyManualJackpot(auto, ms, now, { isOpen, pick }) {
   return { legs, od: legs.reduce((t, x) => t * x.od, 1), pr: legs.reduce((t, x) => t * x.p, 1), minC: Math.min(...legs.map((x) => x.c)), pool: ms.length };
 }
 
-// The site's banner, shown above the header on every page when switched on.
-export function bannerHtml() {
-  const b = manual().banner; if (!b || !b.on || !b.text) return '';
-  const txt = esc(b.text), safe = /^https?:\/\//.test(b.link || '');
-  const inner = safe ? `<a href="${esc(b.link)}" style="color:inherit;font-weight:700;text-decoration:underline">${txt}</a>` : `<b>${txt}</b>`;
-  return `<div class="zp-banner" role="note" style="background:#1d6b3f;color:#fff;text-align:center;padding:8px 12px;font:600 14px/1.3 system-ui,sans-serif">${inner}</div>`;
-}
-
-// Writes the automatic jackpot's game ids, so the admin can show them. Written even when manual is on.
+// Writes the automatic jackpot's game ids, so the admin can show them.
 export function saveAutoJackpot(slip) {
   const ids = slip ? slip.legs.map((x) => String(x.m.id)) : [];
   fs.mkdirSync(DATA_DIR(), { recursive: true });
