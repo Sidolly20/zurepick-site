@@ -64,6 +64,7 @@ export function statsHtml(ms, hit, label = 'Picks today') {
   return `<div><b>${s.n || '–'}</b><span>${label}</span></div><div class="lv"><b>${s.live}</b><span>Live now</span></div>${hit && hit.n ? `<div class="ok"><b>${hit.r}%</b><span>Won · 30 days</span></div>` : `<div><b>${s.left}</b><span>Not started</span></div>`}`;
 }
 import { teamKey } from './teams.js';
+import { applyManualCombos, applyManualJackpot } from './manual.mjs';
 export let CRESTS = {}; export const setCrests = (c) => { CRESTS = c || {}; };
 export const teamHref = (n) => PREVIEWS['t:' + teamKey(n)] || '';
 const tlink = (n) => { const h = teamHref(n); return h ? `<a class="tl" href="${esc(h)}" title="${esc(n)} form and next match">${esc(n)}</a>` : esc(n); };
@@ -192,7 +193,7 @@ function slipCard(c, opt = {}, now = Date.now()) {
       return `<div class="cbx tk"><div class="tk-top"><span class="tk-tag">${c.label || (c.short ? 'Best available' : c.target + '+ odds slip')}</span><span class="tk-k">${c.legs.length} games · ${c.spanText || span + ' WAT'}</span></div><div class="tk-main"><div class="tk-od"><small>Total odds</small><b>${c.od.toFixed(2)}</b></div><div class="tk-g"><small>Combined chance</small><b>${c.chanceText || c.chance + '%'}</b><i style="--w:${Math.max(c.chance, 1)}%"></i></div></div><p class="tk-note">${c.noteText || note}${c.minC < 65 ? ' Includes picks from ' + c.minC + '%.' : ''}</p><button type="button" class="tg" aria-expanded="false"><span class="t1">See ${c.legs.length} games ▾</span><span class="t2">Hide games ▴</span></button><div class="tk-legs">${c.legs.map((x, n) => `<div class="cl"><time>${tag(x.m) ? `<small>${tag(x.m)}</small>` : ''}${hm(x.m.d)}</time><div class="cm2"><b>${esc(x.m.h)} v ${esc(x.m.a)}</b><small>${esc(x.m.lg)}</small></div><span class="tag">${esc(MK[x.k].n[x.i])}</span><span class="mono">${x.od.toFixed(2)}</span><i class="lb" style="--w:${x.c}%" title="${x.c}% chance"></i></div>`).join('')}</div><div class="tk-foot">${opt.share ? `<a class="cb" href="https://wa.me/?text=${encodeURIComponent((c.shareName || c.target + ' odds slip') + ' (' + c.od.toFixed(2) + ')\n' + c.legs.map((x) => x.m.h + ' v ' + x.m.a + ' – ' + MK[x.k].n[x.i] + ' @' + x.od.toFixed(2)).join('\n') + '\nhttps://zurepick.com/')}" target="_blank" rel="noopener">Share this slip on WhatsApp</a>` : `<button type="button" class="cb" data-t="${c.target}">Add ${c.legs.length} games to slip</button>`}</div></div>`;
 }
 function comboHtmlInner(ms, now = Date.now(), opt = {}) {
-  return combos(ms, now, !opt.only, opt.only ? COMBOS_ALL : COMBOS).filter((c) => !opt.only || c.target === opt.only).map((c) => !c.legs.length
+  return applyManualCombos(combos(ms, now, !opt.only, opt.only ? COMBOS_ALL : COMBOS), ms, now, (m, n) => state(m, n).k == 'ns').filter((c) => !opt.only || c.target === opt.only).map((c) => !c.legs.length
     ? `<div class="cbx empty"><div class="ch"><span>${c.target} odds</span><b>–</b></div><p>${opt.when || 'Today’s'} slip is still being prepared. It appears as soon as enough games and odds are published, so check back soon.</p></div>`
     : slipCard(c, opt, now)).join('');
 }
@@ -217,7 +218,7 @@ export function jackpotSlip(ms, now = Date.now()) {
 }
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 export function jackpotHtml(ms, now = Date.now(), opt = {}) {
-  const s = jackpotSlip(ms, now);
+  const s = applyManualJackpot(jackpotSlip(ms, now), ms, now, { isOpen: (m, n) => state(m, n).k == 'ns', pick });
   if (!s) return `<div class="empty combos-none">${opt.empty || 'This week’s slip is still filling up. It builds from Thursday to Sunday games once at least ' + JACKPOT_MIN + ' are priced, so check back from Thursday.'}</div>`;
   const pct = s.pr * 100, one = Math.round(1 / s.pr);
   const c = { target: 'jackpot', legs: s.legs, od: s.od, chance: Math.round(pct), minC: s.minC, short: false, tagAll: true,
