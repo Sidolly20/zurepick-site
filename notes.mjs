@@ -56,7 +56,7 @@ export function buildNotes({ page, HV, MIN, MK, dstr, ldj, SITE, esc, SETTINGS }
   ];
   for (const N of NOTES) {
     const file = N.slug + '.html';
-    page(file, { title: `${N.h} | The Notebook`, desc: N.desc, h1: N.h.replace(/^(.*?)(\w+)$/, '$1<em>$2</em>'), crumb: N.h, lead: N.desc, eyebrow: 'The Notebook',
+    page(file, { mod: N.date, title: `${N.h} | The Notebook`, desc: N.desc, h1: N.h.replace(/^(.*?)(\w+)$/, '$1<em>$2</em>'), crumb: N.h, lead: N.desc, eyebrow: 'The Notebook',
       body: `<div class="prose">${byline(N.date)}${N.body}</div>${art(`${SITE}/${file}`, by, N.h, N.desc, N.date)}` });
     pubs.push({ file, h: N.h, desc: N.desc, date: N.date });
   }

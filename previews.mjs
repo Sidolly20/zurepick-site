@@ -100,11 +100,11 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
         let b = null; for (const k of ['o', 'ou', 'o15', 'o35', 'bt']) { const p = pick(it.m, k); if (!p || p.model || !p.od || p.od < MINOD || p.c < SAFE) continue; if (!b || p.c > b.p.c) b = { k, p }; }
         return b && { it, k: b.k, p: b.p };
       }).filter(Boolean).sort((a, b) => b.p.c - a.p.c || b.p.od - a.p.od).slice(0, n);
-      if (!l.length) return o.empty ? '<p class="sf-none">No game clears our safest-tip bar yet. Bookmakers publish most prices a day or two before kick-off, so check back later today.</p>' : '';
+      if (!l.length) return o.empty ? '<p class="sf-none">No game clears our strongest-tip bar yet. Bookmakers publish most prices a day or two before kick-off, so check back later today.</p>' : '';
       const tip = (k, i) => (k == 'o' ? ['Home win', 'Draw', 'Away win'][i] : MK[k].n[i]);
       const card = ({ it, k, p }) => `<li><a class="sf" href="${it.file}"><span class="sf-st"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.6-3.2 8.3-8 9.8-4.8-1.5-8-5.2-8-9.8V5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.3 12.2l2.7 2.7 4.7-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${p.c}%</b><small>chance</small></span><span class="sf-mn"><small>${esc(it.L.name)} · ${sd(it.m.d)} · ${hm(it.m.d)}</small><b>${esc(it.m.h)} vs ${esc(it.m.a)}</b><span class="sf-tp"><strong>${esc(tip(k, p.i))}</strong><em>Odds ${p.od.toFixed(2)}</em></span></span></a></li>`;
       const h = o.h2 ? `<div class="sfh"><h2>${o.h2}</h2>${o.sub ? `<span>${o.sub}</span>` : ''}</div>` : '';
-      return `<section class="sfw" id="safest">${h}<ul class="sfs">${l.map(card).join('')}</ul>${o.more ? `<a class="sf-all" href="safest-football-tips-today.html">See all safest tips today</a>` : ''}</section>`;
+      return `<section class="sfw" id="safest">${h}<ul class="sfs">${l.map(card).join('')}</ul>${o.more ? `<a class="sf-all" href="safest-football-tips-today.html">See all strongest tips today</a>` : ''}</section>`;
     },
     featured() {
       const l = upcoming(items).filter((it) => it.d <= dstr(1)).map((it) => ({ it, p: pick(it.m, 'o') })).filter((x) => x.p && x.p.od && x.p.c >= MIN.o).sort((a, b) => b.p.c - a.p.c).slice(0, 8);

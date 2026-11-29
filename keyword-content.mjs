@@ -66,7 +66,7 @@ KW['football-predictions-yesterday.html'] = { s: [
 
 KW['safest-football-tips-today.html'] = { s: [
   ['Sure football predictions today: the honest version',
-   'People type “sure football predictions today” because they want certainty. Football does not offer it. What it does offer is a range: some outcomes are far more likely than others, and a careful filter can find them. Our safest-tips page applies a simple rule. A game is listed only when the bookmakers’ own prices, with the margin removed, imply a chance of 75% or better.',
+   'People type “sure football predictions today” because they want certainty. Football does not offer it. What it does offer is a range: some outcomes are far more likely than others, and a careful filter can find them. Our strongest tips page applies a simple rule. A game is listed only when the bookmakers’ own prices, with the margin removed, imply a chance of 75% or better.',
    'That is a strong pick, not a sure one. A 75% outcome fails one time in four. If you stack four of them in a slip, the whole slip lands only about 32% of the time. If a site tells you a pick is 100% sure, read <a href="are-sure-odds-real.html">are sure odds real?</a> before you send them any money.'],
   ['How to use safe tips sensibly',
    ['Use one or two as legs, not ten.', 'Short prices pay little: at odds of 1.30 you must be right about 77% of the time just to break even.', 'Check the date and the kick-off time. A tip for a game that already started is no use.', 'Never chase a loss with a bigger stake. See <a href="betting-bankroll-and-staking.html">bankroll and staking</a>.']]
@@ -153,21 +153,7 @@ KW['1x2-predictions.html'] = { s: [
   ['What is a straight win?', 'A bet on one team to win the match outright, with no draw protection. It is the same as a 1 or 2 pick in the 1X2 market.']
 ] };
 
-KW['home-win-predictions.html'] = { s: [
-  ['Sure straight win for today: reading a home win properly',
-   'The search “sure straight win for today” is really a search for a favourite at home. Our page lists those games when the home side clears a 60% chance after the margin is removed. That is a strong signal, but it is not a lock: a home favourite rated at 65% still drops points about one match in three.',
-   'Before you back a home win, check three things the price cannot fully tell you: who is missing from the starting eleven, whether the team has a heavy midweek game, and what the pitch and weather are like. If the odds are very short, the double chance version on the <a href="1x-double-chance-predictions.html">1X page</a> may suit better.']
-], faq: [
-  ['Is a home win a safe bet?', 'Home sides win more often than away sides, but the price already reflects that. A 65% home favourite still fails to win about one game in three.']
-] };
 
-KW['away-win-predictions.html'] = { s: [
-  ['Away win predictions today: when the visitor is genuinely better',
-   'Away wins are the harder sell. Home advantage is real, and bookmakers price it in. So when an away side is still the favourite after that advantage, it usually means the gap in quality is large. That is the situation this page looks for. A title-chasing team visiting a side near the bottom is the classic picture.',
-   'The risk is the draw and the second-string squad. Strong visitors often rotate in cup weeks, and away teams who lead tend to protect the lead. If you would rather not take the full risk, the <a href="x2-double-chance-predictions.html">X2 page</a> covers the draw as well.']
-], faq: [
-  ['Are away win predictions less reliable than home wins?', 'Away favourites are usually fewer and carry bigger prices because home advantage is built into the odds.']
-] };
 
 KW['draw-predictions.html'] = { s: [
   ['Draw predictions today: high odds, low hit rate',
@@ -186,21 +172,7 @@ KW['double-chance-predictions.html'] = { s: [
   ['What does double chance mean?', 'You win if either of two outcomes happens. 1X covers home win or draw, X2 covers away win or draw and 12 covers home win or away win.']
 ] };
 
-KW['1x-double-chance-predictions.html'] = { s: [
-  ['1X double chance predictions: home win or draw',
-   'The 1X bet wins if the home team wins or the match ends level. It is popular for strong home teams who do not always win but rarely lose. The price is short, so the page only lists games where the home side has a very high chance of avoiding defeat.',
-   'What to check before you back 1X: how many goals the home side concedes, whether the main striker or goalkeeper is out, and how the visitors score on the road. A home team on a bad run can lose three times in a row at short odds. If the home side is clearly stronger, compare 1X with a straight win on the <a href="home-win-predictions.html">home win page</a>.']
-], faq: [
-  ['What does 1X mean in betting?', '1X means home win or draw. Your bet loses only if the away team wins.']
-] };
 
-KW['x2-double-chance-predictions.html'] = { s: [
-  ['X2 double chance predictions: away win or draw',
-   'X2 wins if the away team wins or the match is drawn. It is a favourite with bettors who like a strong visitor but worry about home advantage. Because the home team is the only way to lose, the price is shorter than a straight away win.',
-   'Good X2 spots are games where the away team is much better, or where a home team is missing key players. Be careful with long travel, rotation after a midweek European night, and teams with strong home records. For a bigger price with more risk, look at the <a href="away-win-predictions.html">away win page</a>.']
-], faq: [
-  ['What does X2 mean in betting?', 'X2 means draw or away win. You lose only if the home team wins.']
-] };
 
 KW['over-1-5-goals-predictions.html'] = { s: [
   ['Over 1.5 goals predictions today: what it means and why people love it',
@@ -219,29 +191,8 @@ KW['over-2-5-goals-predictions.html'] = { s: [
   ['How many goals do you need for over 2.5?', 'Three or more. 2-1 wins and 1-1 loses.']
 ] };
 
-KW['under-2-5-goals-predictions.html'] = { s: [
-  ['Under 2.5 goals predictions today: the low-scoring angle',
-   'Under 2.5 wins with two goals or fewer, so 0-0, 1-0, 1-1 and 2-0 all count. It suits matches between cautious sides, tight derbies and games where one team is happy to defend. It is also the natural partner of a draw bet.',
-   'The risk is a single early goal. A 1-0 game can turn into 3-1 in ten minutes once the trailing team throws players forward. Check whether the stronger team is a fast starter and whether either side has a long list of absentees. For the other side of the line, see <a href="over-2-5-goals-predictions.html">Over 2.5 predictions</a>.']
-], faq: [
-  ['What does under 2.5 goals mean?', 'The match must finish with two goals or fewer in total.']
-] };
 
-KW['over-3-5-goals-predictions.html'] = { s: [
-  ['Over 3.5 goals predictions: the high-odds goals market',
-   'Over 3.5 needs four or more goals in the match, so the price is high and the hit rate is low. A 4-0 or a 3-1 wins; a 2-1 loses. We list games where the odds imply a realistic chance, usually two attacking teams who also concede a lot.',
-   'Because wins are rare, the right stake is small. Do not use Over 3.5 as a rescue bet after a loss. If you want to understand the line properly first, read <a href="over-3-5-goals-explained.html">Over 3.5 goals explained</a>.']
-], faq: [
-  ['How many goals do you need for over 3.5?', 'Four or more goals in the match.']
-] };
 
-KW['under-3-5-goals-predictions.html'] = { s: [
-  ['Under 3.5 goals safe tips: a steadier accumulator leg',
-   'Under 3.5 wins when the match has three goals or fewer. Because most games end with three or fewer, it is a favourite when people want a safer leg. The price is correspondingly short, so it only pays when you build it into an accumulator, which is also when the risk climbs.',
-   'The failure case is a goal-fest. One 3-2 loses the leg and the whole slip. Stay away from games with two leaky defences and a lot at stake, and do not stack too many Under 3.5 legs. The sums are easy to check on the <a href="accumulator-calculator.html">accumulator calculator</a>.']
-], faq: [
-  ['Is under 3.5 goals a safe bet?', 'It wins often, but it is priced that way. A single 3-2 or 4-1 loses it.']
-] };
 
 KW['btts-predictions.html'] = { s: [
   ['BTTS and GG predictions today: the same bet, two names',
@@ -252,13 +203,6 @@ KW['btts-predictions.html'] = { s: [
   ['What does NG mean?', 'NG means no goal for at least one team, the same as BTTS No.']
 ] };
 
-KW['both-teams-not-to-score-predictions.html'] = { s: [
-  ['BTTS No and GG No predictions: when a team fails to score',
-   'BTTS No, also written GG No or NG, wins when at least one team ends the match without a goal. That means a 1-0, a 2-0 and a 0-0 all win. It is a quieter niche than BTTS Yes and fewer people check it, which makes it worth a look if you like clean-sheet angles.',
-   'Typical spots are a strong home side against a weak attack, a team with a missing striker, or two defensive teams in a low-stakes game. The danger is a late consolation goal. For the opposite market, see <a href="btts-predictions.html">BTTS Yes</a>.']
-], faq: [
-  ['What is BTTS No?', 'A bet that at least one of the two teams fails to score.']
-] };
 
 // ============ LEAGUES ============
 const LGX = (file, h, p1, p2, q, a) => { KW[file] = { s: [[h, p1, p2]], faq: [[q, a]] }; };
@@ -463,8 +407,6 @@ Object.assign(TITLES, {
   '3-odds-predictions.html': { title: (t) => `3 Odds Daily Predictions Today ${dateIn(t)}: Free Slip`.replace('  ', ' '), desc: (t, d) => `Free 3 odds daily predictions for ${dFull(d)}: a ready-made slip from today’s strongest games, with total odds and the honest combined chance. No sign-up.` },
   '5-odds-predictions.html': { title: (t) => `5 Odds Accumulator Tips Today ${dateIn(t)}: Free Slip`.replace('  ', ' '), desc: (t, d) => `5 odds accumulator tips for ${dFull(d)}: a free ready-made long-shot slip, with total odds and how rarely five legs really land. No sign-up.` },
   'single-shot-predictions.html': { title: (t) => `Single Bet of the Day ${dateIn(t)}: Free Football Pick`.replace('  ', ' '), desc: (t, d) => `Single bet of the day for ${dFull(d)}: one football pick priced near 2.00 odds, chosen from home and away wins, with a backup. Free, results posted.` },
-  'home-win-predictions.html': { title: 'Home Win Predictions Today: Straight Win Tips & Odds' },
-  'away-win-predictions.html': { title: 'Away Win Predictions Today: Straight Win Tips & Odds' },
   'pick-of-the-day.html': { title: 'Banker of the Day & Bet of the Day: Free Football Pick' },
   'npfl-predictions.html': { title: 'NPFL Predictions Today: Nigeria Premier League Tips & Odds', desc: 'NPFL predictions today: Nigeria Premier Football League fixtures in WAT with odds, win chance and free tips. No sign-up, results tracked.' },
   'premier-league-predictions.html': { title: 'EPL Predictions Today: Premier League Tips, Odds & Table' },

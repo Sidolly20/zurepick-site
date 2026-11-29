@@ -33,7 +33,7 @@ export function homeCopy({ day, banker, r60, r70 }) {
         `${banker.n ? `<b>${banker.w} winners from the last ${banker.n} settled bankers.</b> ` : ''}${a('pick-of-the-day.html', 'See every banker')} or the ${a('track-record.html', 'full track record')}.`)
       + '<h2>Choose your kind of tip</h2>' + list([
         `Planning ahead: ${a('football-predictions-tomorrow.html', 'predictions tomorrow')} or ${a('football-predictions-weekend.html', 'this weekend')}`,
-        `Higher-chance singles: ${a('safest-football-tips-today.html', 'safest football tips')}`,
+        `Higher-chance singles: ${a('safest-football-tips-today.html', 'strongest football tips')}`,
         `Accas: ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} or ${a('10-odds-predictions.html', '10 odds')}`,
         `Goals: ${a('over-2-5-goals-predictions.html', 'over 2.5')} or ${a('btts-predictions.html', 'BTTS (GG)')}`,
         `Local games: ${a('npfl-predictions.html', 'Nigeria Premier Football League')}`])),
@@ -77,7 +77,7 @@ export function oddsCopy(N, { day }) {
     eyebrow: 'Free 2 odds slip',
     text: sec('How we put the 2 odds slip together', 'We start with the strongest games still to kick off, one pick per match, and build towards 2.00 or more. On a thin day we widen the net, and a slip that falls short is marked “Best available”. The number of games changes with the card, and the combined chance sits on the slip.')
       + sec('Be careful with a 2 odds rollover', 'A rollover stakes the whole return on the next day’s slip. At exactly 2.00, a stake of ₦500 becomes ₦16,000 after five straight wins. If each slip has a 45% chance, five in a row happens less than 2 times in 100. One loss takes everything.',
-        `More: ${a('how-accumulator-bets-work.html', 'how accumulators work')}, ${a('betting-bankroll-and-staking.html', 'staking and bankroll')}, or compare the ${a('3-odds-predictions.html', '3 odds slip')} and the ${a('safest-football-tips-today.html', 'safest tips')}.`),
+        `More: ${a('how-accumulator-bets-work.html', 'how accumulators work')}, ${a('betting-bankroll-and-staking.html', 'staking and bankroll')}, or compare the ${a('3-odds-predictions.html', '3 odds slip')} and the ${a('safest-football-tips-today.html', 'strongest tips')}.`),
     faq: [
       ['Is there a sure 2 odds today?', 'No. A 2.00 price means a loss is a very normal result.'],
       ['How many games are in the slip?', 'It depends on the day’s prices. The slip shows the count above the total odds.'],
@@ -147,9 +147,9 @@ export function oddsCopy(N, { day }) {
 export function safeCopy({ day }) {
   return {
     copy: true,
-    title: `Safest Football Tips Today, ${day} (75%+)`,
-    desc: 'Safest football tips today: our shortlist of the strongest favourites and goal picks, every one rated 75% or higher. Free on ZurePick.',
-    h1: 'Safest football tips <em>today</em>',
+    title: `Strongest Football Tips Today, ${day} (75%+)`,
+    desc: 'Strongest football tips today: our shortlist of the strongest favourites and goal picks, every one rated 75% or higher. Free on ZurePick.',
+    h1: 'Strongest football tips <em>today</em>',
     eyebrow: 'Rated 75% and above',
     lead: 'This is our top shelf. Only picks rated 75% and above make the list for today and tomorrow, with the strongest first.',
     text: sec('What makes the shortlist', 'A pick needs a 75% rating and odds of at least 1.15. We take match results and goal markets, one pick per game, and leave double chance out. If only a few games qualify, you get only a few. We never pad the list.')
@@ -157,8 +157,8 @@ export function safeCopy({ day }) {
         `For one daily choice, see the ${a('pick-of-the-day.html', 'banker of the day')} and its record. To combine picks, open the ${a('2-odds-predictions.html', '2 odds')} or ${a('3-odds-predictions.html', '3 odds')} slip. Seen a “fixed match” offer? Read ${a('fixed-matches-and-sure-odds-scams.html', 'how those scams work')}.`),
     faq: [
       ['Do you offer sure wins?', 'No. Nobody can know a result before it happens, and we won’t sell you that idea.'],
-      ['Is the safest tip also the best value?', 'Not always. A very likely result can still be priced too low to be worth backing.'],
-      ['What is the difference between a safe tip and the banker?', 'This list needs a 75% rating. The banker is a single match result pick chosen with a minimum price, so its chance is often lower.'],
+      ['Is the strongest tip also the best value?', 'Not always. A very likely result can still be priced too low to be worth backing.'],
+      ['What is the difference between a strongest tip and the banker?', 'This list needs a 75% rating. The banker is a single match result pick chosen with a minimum price, so its chance is often lower.'],
       ['Where can I check past results?', 'The track record page shows hit rates by market and by chance band.'],
     ],
     extra: `<p>Want to dig deeper? Read about ${a('value-betting-explained.html', 'value betting')}.</p>`,
@@ -356,17 +356,17 @@ export function yesterdayCopy({ day }) {
 export function howCopy() {
   return {
     copy: true,
-    title: 'How ZurePick Works: Picks, Slips & the Banker',
-    desc: 'How a ZurePick tip is chosen, what the percentage means, and how the slips, the safest list and the banker of the day are built. Plain English.',
+    title: 'How to Read ZurePick Tips: Cards, Odds & Win Chance',
+    desc: 'New to ZurePick? See how to read a tip card, what the win chance means, how to use the slips and where every result ends up.',
     h1: 'How ZurePick <em>works</em>',
     eyebrow: 'Pick, price, chance',
     lead: 'Pick, price, chance. That is the whole card. Here is how each part gets there, and what it cannot tell you.',
     body: prose(
       sec('Read a card in ten seconds', 'Every card shows the game, our pick, the odds and a percentage chance. Tap the odds to drop a pick into your slip. After full time a tick or a cross appears, so you can see how it went.')
       + sec('Where the percentage comes from', 'Bookmaker prices carry a built-in margin, so the raw odds overstate every outcome a little. We take that margin out and rescale each market back to 100%. What is left is the chance the market itself puts on each result, and that is the percentage you see. It is not a secret formula and it is not a promise. Fixtures, scores and odds are refreshed several times a day.')
-      + sec('Why some games have no tip', `We only publish a pick when it clears a bar: 60% or more for match result, over/under 2.5 and both teams to score, and 75% or more for double chance and over 1.5. Over/under 3.5 needs 70%. Tips also need odds of at least 1.15. In our own tracked results, picks below the bar lost far more often, so we leave them out. The sample is small and the bar will be reviewed as the record grows. The full rulebook is on ${a('how-we-pick.html', 'How we pick')}.`)
+      + sec('Why some games have no tip', `A pick has to clear a minimum chance and price, and many games do not. The exact bars, and why we use them, are on ${a('how-we-pick.html', 'How we pick')}.`)
       + sec('How the slips are built', `Each slip uses one day’s games that have not started, with one pick per match. We begin with our strictest chance bar and step it down only when the day is thin, and a slip that falls short of its target is marked “Best available”. See the ${a('2-odds-predictions.html', '2 odds')}, ${a('3-odds-predictions.html', '3 odds')}, ${a('5-odds-predictions.html', '5 odds')} and ${a('10-odds-predictions.html', '10 odds')} pages.`)
-      + sec('The safest list and the banker', `The ${a('safest-football-tips-today.html', 'safest tips')} list is every pick rated 75% or more at odds of 1.15 or better, one per game. The banker is a single match result pick a day, chosen by its own rules on the ${a('pick-of-the-day.html', 'banker of the day')} page, where every one is kept with its result.`)
+      + sec('The strongest list and the banker', `The ${a('safest-football-tips-today.html', 'strongest tips')} list is every pick rated 75% or more at odds of 1.15 or better, one per game. The banker is a single match result pick a day, chosen by its own rules on the ${a('pick-of-the-day.html', 'banker of the day')} page, where every one is kept with its result.`)
       + sec('Games with no odds', 'For a few games with no bookmaker price, a team-record model built from each side’s earlier results can stand in. It has to clear the same bar, it is labelled so you can tell it apart, and it is never used to build slips.')
       + sec('What the numbers cannot do', `The picks are estimates from market prices. They use no private information, and no pick is certain: a 70% pick still loses about three times in ten. See the ${a('track-record.html', 'track record')} for how each level has done. Think a result was graded wrongly? Tell us on the ${a('contact.html', 'contact page')}.`)),
     faq: [
@@ -393,7 +393,7 @@ export function potdCopy({ w, n, avg, day }) {
       + sec('What the record means', n
         ? `${w} of ${n} settled bankers have won (${pct}%), at average odds of ${avg}. That is a small sample, so read it as a guide and not a verdict. We claim no profit from it: at short odds, one loss takes back several wins.`
         : 'The record builds as days finish. With only a few settled bankers it would mean very little, so we say nothing about it until there is more to show.')
-      + sec('A banker is not a guarantee', `In betting talk a banker sounds like a sure thing. Here it only means our strongest call of the day, and a 70% pick still loses about three times in ten. Keep the stake small. Read ${a('what-is-a-banker-bet.html', 'what a banker bet really is')}, or see the ${a('safest-football-tips-today.html', 'safest tips')} for a longer list of high-chance picks.`),
+      + sec('A banker is not a guarantee', `In betting talk a banker sounds like a sure thing. Here it only means our strongest call of the day, and a 70% pick still loses about three times in ten. Keep the stake small. Read ${a('what-is-a-banker-bet.html', 'what a banker bet really is')}, or see the ${a('safest-football-tips-today.html', 'strongest tips')} for a longer list of high-chance picks.`),
     faq: [
       ['What is the banker of the day?', 'The one match result pick we rate highest each day, as long as it clears a minimum chance and price. It is a strong call, not a guarantee.'],
       ['When is today’s banker named?', 'As soon as a game clears the bar, usually in the morning. If prices come late it can appear later, and some days there is none.'],
