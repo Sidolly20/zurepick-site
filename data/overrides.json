@@ -1,0 +1,50 @@
+{
+  "v": 2,
+  "slips": {
+    "2": {
+      "2026-11-29": {
+        "handpick": true,
+        "legs": [
+          {
+            "id": "bsd:215579",
+            "k": "o15",
+            "i": 0
+          },
+          {
+            "id": "bsd:605730",
+            "k": "o15",
+            "i": 0
+          },
+          {
+            "id": "bsd:7360",
+            "k": "o15",
+            "i": 0
+          },
+          {
+            "id": "bsd:210177",
+            "k": "o",
+            "i": 0
+          },
+          {
+            "id": "bsd:216058",
+            "k": "o",
+            "i": 0
+          }
+        ]
+      }
+    },
+    "3": {},
+    "5": {}
+  },
+  "jackpot": null,
+  "banner": {
+    "on": false,
+    "text": "",
+    "link": "",
+    "linkText": "Read more",
+    "style": "info",
+    "hideAfter": "",
+    "closable": true
+  },
+  "updated": null
+}
