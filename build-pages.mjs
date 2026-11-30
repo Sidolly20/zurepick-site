@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, jackpotHtml, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
 import { bannerHtml } from './manual.mjs';
-import { jackpotRound } from './jackpot-round.mjs';
+import { jackpotRounds } from './jackpot-round.mjs';
 import { teamKey } from './teams.js';
 const BUILD = Date.now().toString(36);
 const SITE = (process.env.SITE_URL || 'https://zurepick.com').replace(/\/$/, '');
@@ -375,10 +375,10 @@ const GSTATS = (() => {
   return { TRACKED: n.toLocaleString('en-GB'), O35: n ? Math.round((g4 / n) * 100) : 0, DRAWPCT: n ? Math.round((dr / n) * 100) : 0, AVGG: n ? (gs / n).toFixed(1) : '0', TOPSCORES: top.length > 1 ? top.slice(0, -1).join(', ') + ' and ' + top.at(-1) : 'not available yet' };
 })();
 const fill = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => GSTATS[k] ?? m);
-// Jackpot page: one slip per round (Mon-Wed, Thu-Sun) with results, plus the planner. The old guide text is replaced; the URL and guide-index entry stay.
+// Jackpot page: a midweek (Mon-Wed) and a weekend (Thu-Sun) slip with results, plus the planner. The old guide text is replaced; the URL and guide-index entry stay.
 {
-  const { round, slip } = jackpotRound(snaps, Date.now());
-  const J = jackpotCopy({ slipHtml: jackpotHtml(slip, Date.now(), { share: true, round }), round, count: slip ? slip.legs.length : 0 });
+  const slips = jackpotRounds(snaps, Date.now()).map(({ round, slip }) => ({ round, count: slip ? slip.legs.length : 0, html: jackpotHtml(slip, Date.now(), { share: true, round }) }));
+  const J = jackpotCopy({ slips });
   const i = GUIDES.findIndex((g) => g.slug === 'jackpot-predictions');
   if (i >= 0) Object.assign(GUIDES[i], J); else { GUIDES.push({ slug: 'jackpot-predictions', ...J }); GUIDE_BY['jackpot-predictions'] = GUIDES[GUIDES.length - 1]; }
   EVERGREEN.delete('jackpot-predictions.html'); // live content: dated by the build, not a fixed review date

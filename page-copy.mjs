@@ -268,10 +268,11 @@ export function marketCopy(k, { day }) {
   return null;
 }
 
-// Jackpot page. slipHtml is the current round's slip; round says which days it covers.
-export function jackpotCopy({ slipHtml, round, count }) {
-  const kind = round.mid ? 'Midweek' : 'Weekend';
-  const windowLine = `${count ? count + ' games' : 'Games'} from ${round.label}, one pick per game. Once the first game kicks off, started games stay on the slip with their score and result until the next round replaces it.`;
+// Jackpot page. slips = [midweek, weekend], each with its round, game count and card.
+export function jackpotCopy({ slips }) {
+  const block = ({ round, count, html }) => sec(`${round.mid ? 'Midweek' : 'Weekend'} jackpot predictions: ${round.label}`, count
+    ? `${count} games, ${round.dates}, one pick per game. Games that have kicked off stay here with their score and result.`
+    : `Games from ${round.label}, one pick per game.`) + html;
   const LAB = 'display:grid;gap:.3rem;font-weight:700;font-size:.85rem';
   const planner = `<div class="calc" id="jpplan" style="display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">`
     + `<label style="${LAB}">Games in the jackpot<select id="jpg"><option>13</option><option selected>15</option><option>17</option></select></label>`
@@ -288,14 +289,14 @@ export function jackpotCopy({ slipHtml, round, count }) {
     + `o.textContent="You are buying "+f(lines)+" lines for "+f(lines*p)+". The chance of a perfect slip is about "+(pr>0?"1 in "+f(1/pr):"nil")+".";}`
     + `["jpg","jpd","jpt","jpp","jps","jpc"].forEach(function(i){g(i).addEventListener("input",run);g(i).addEventListener("change",run)});run()})()</script>`;
   return {
-    copy: true, article: false, eyebrow: `${round.label} · free planner`,
+    copy: true, article: false, eyebrow: 'Midweek & weekend · free planner',
     title: 'Jackpot Predictions: Midweek & Weekend Slip, Planner',
     desc: 'Midweek and weekend jackpot predictions: a Monday to Wednesday slip, then a Thursday to Sunday slip, with scores, results and a free planner.',
-    h: `${kind} jackpot predictions: <em>${round.span}</em>`,
+    h: 'Jackpot predictions: <em>midweek &amp; weekend</em>',
     blurb: 'Midweek and weekend jackpot-style slips with results, plus a free planner for lines, cost and chance.',
-    lead: 'Two rounds a week: Monday to Wednesday, then Thursday to Sunday. We line up the games we rate, show the real price of getting every one right, and mark each result as it comes in.',
-    body: sec(`This ${round.mid ? 'midweek' : 'weekend'} jackpot-style slip`, windowLine) + slipHtml
-      + sec('What this slip is, and what it is not', 'It is our own long slip: one pick per game, taken from every market we cover, across the days of the round. It is not an operator’s jackpot list. Operators choose their own fixtures and we never see them in advance. If you play an operator jackpot, use the planner below with your own list.')
+    lead: 'Two slips: Monday to Wednesday, and Thursday to Sunday. We line up the games we rate, show the real price of getting every one right, and mark each result as it comes in.',
+    body: slips.map(block).join('')
+      + sec('What these slips are, and what they are not', 'Each one is our own long slip: one pick per game, taken from every market we cover, across the days of its round. It is not an operator’s jackpot list. Operators choose their own fixtures and we never see them in advance. If you play an operator jackpot, use the planner below with your own list.')
       + '<h2>Free jackpot planner</h2><p>Set how many games the jackpot has, how many you will cover with two results (doubles) or three (triples), and what one line costs. The planner shows your lines, your bill and the honest chance of a perfect slip.</p>' + planner
       + '<p>Cover more games and the cost doubles with every double, while the chance creeps up. That is the real trade-off in every jackpot.</p>'
       + sec('How a jackpot works', 'A jackpot asks you to call the result of a fixed list of matches, usually 13 to 17, chosen by the operator. The top prize needs every game right. Formats, prices and prize rules differ and change, so read the operator’s own rules before you play.')
@@ -307,8 +308,8 @@ export function jackpotCopy({ slipHtml, round, count }) {
         '<b>Fix your budget first.</b> Then see what it buys on the planner.'], 'ol')
       + sec('What we do not do', `We do not publish operators’ jackpot lists, we do not sell “sure jackpot” tips and we do not take bets. If someone offers a fixed jackpot for a fee, read ${a('fixed-matches-and-sure-odds-scams.html', 'fixed matches and sure odds scams')} first. The basics are in ${a('jackpot-predictions-explained.html', 'jackpot predictions explained')}.`),
     faq: [
-      ['When does the jackpot slip change?', 'Twice a week. The midweek slip covers Monday to Wednesday and the weekend slip covers Thursday to Sunday. The new one takes over from about 6am Lagos time on Monday and Thursday.'],
-      ['Do finished games stay on the slip?', 'Yes. Each game that has been played shows its score and whether our pick won or lost, until the next round replaces the slip.'],
+      ['When do the jackpot slips change?', 'Each slip changes once a week. When its round is over, it keeps its results until enough games are priced for the next one, which usually happens a few days before the round starts.'],
+      ['Do finished games stay on the slip?', 'Yes. Each game that has been played shows its score and whether our pick won or lost, until the next slip for those days replaces it.'],
       ['Can anyone predict a jackpot?', 'No. You can rate every game, back the strongest favourites, cover the close ones and plan your spend. That is the best anyone can do, and anyone promising more is selling something.'],
       ['How many draws should I expect?', 'About one match in four ends level, so three or four in a 15 game jackpot. A slip with no draws at all is optimistic.'],
       ['How many lines will my slip cost?', 'Two to the power of your doubles, times three to the power of your triples. Six doubles is 64 lines. Multiply by the price of one line for the bill.'],
