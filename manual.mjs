@@ -52,22 +52,21 @@ export function bannerHtml() {
   return `<div class="zp-banner" role="note" style="background:${bg};color:${fg};display:flex;gap:10px;align-items:center;justify-content:center;padding:9px 14px;font:600 14px/1.35 system-ui,sans-serif;text-align:center"><span>${esc(b.text)}</span>${link}${close}</div>`;
 }
 
-// Jackpot: the chosen games, each with its strongest pick. auto = the automatic slip or null.
-export function applyManualJackpot(auto, ms, now, { isOpen, pick }) {
-  const o = manual(); if (!o.jackpot?.handpick) return auto;
-  const byId = new Map(ms.map((m) => [String(m.id), m])), legs = [];
-  for (const id of o.jackpot.ids) {
-    const m = byId.get(id); if (!m || !isOpen(m, now)) continue;
+// Jackpot: the strongest pick for each handpicked game that has not started. null = nothing handpicked for these games.
+export function manualJackpotLegs(ms, now, { isOpen, pick }) {
+  const o = manual(); if (!o.jackpot?.handpick) return null;
+  const byId = new Map(ms.map((m) => [String(m.id), m])), chosen = o.jackpot.ids.map((id) => byId.get(id)).filter(Boolean), legs = [];
+  if (!chosen.length) return null; // the list belongs to another round: use the automatic slip
+  for (const m of chosen) {
+    if (!isOpen(m, now)) continue;
     let best = null;
     for (const k of ['o', 'dc', 'ou', 'o15', 'bt']) { const p = pick(m, k); if (p && !p.model && p.od) if (!best || p.c > best.c || (p.c === best.c && p.od > best.od)) best = { m, k, i: p.i, od: p.od, c: p.c, p: p.c / 100 }; }
     if (best) legs.push(best);
   }
-  if (!legs.length) return null;
-  legs.sort((a, b) => Date.parse(a.m.d) - Date.parse(b.m.d));
-  return { legs, od: legs.reduce((t, x) => t * x.od, 1), pr: legs.reduce((t, x) => t * x.p, 1), minC: Math.min(...legs.map((x) => x.c)), pool: ms.length };
+  return legs;
 }
 
-// Writes the automatic jackpot's game ids, so the admin can show them.
+// Writes the current jackpot's game ids, so the admin can show them.
 export function saveAutoJackpot(slip) {
   const ids = slip ? slip.legs.map((x) => String(x.m.id)) : [];
   fs.mkdirSync(DATA_DIR(), { recursive: true });

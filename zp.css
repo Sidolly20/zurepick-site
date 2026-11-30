@@ -1289,3 +1289,4 @@ header .w>.bt{order:2;margin:0 0 0 .6rem!important}
 header .w>.tgbtn{position:absolute!important;right:14px;top:50%;transform:translateY(-50%);margin:0!important;z-index:2}
 @media(min-width:1180px){header .w>.tgbtn{right:18px}}
 h1 .lgo.ph::before{content:attr(data-t)}
+.cbx .cl time small{display:block}

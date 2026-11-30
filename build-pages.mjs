@@ -1,8 +1,9 @@
 // Builds the whole ZurePick website from data/*.json: history, every page (SEO pre-rendered), sitemap and robots.
 // Run after generate.mjs. Set SITE_URL when you move to your own domain.
 import fs from 'node:fs';
-import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, jackpotHtml, jackpotSlip, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
-import { bannerHtml, saveAutoJackpot } from './manual.mjs';
+import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, jackpotHtml, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
+import { bannerHtml } from './manual.mjs';
+import { jackpotRound } from './jackpot-round.mjs';
 import { teamKey } from './teams.js';
 const BUILD = Date.now().toString(36);
 const SITE = (process.env.SITE_URL || 'https://zurepick.com').replace(/\/$/, '');
@@ -374,13 +375,10 @@ const GSTATS = (() => {
   return { TRACKED: n.toLocaleString('en-GB'), O35: n ? Math.round((g4 / n) * 100) : 0, DRAWPCT: n ? Math.round((dr / n) * 100) : 0, AVGG: n ? (gs / n).toFixed(1) : '0', TOPSCORES: top.length > 1 ? top.slice(0, -1).join(', ') + ' and ' + top.at(-1) : 'not available yet' };
 })();
 const fill = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => GSTATS[k] ?? m);
-// Jackpot page: a live Thursday-to-Sunday slip plus the planner. The old guide text is replaced; the URL and guide-index entry stay.
+// Jackpot page: one slip per round (Mon-Wed, Thu-Sun) with results, plus the planner. The old guide text is replaced; the URL and guide-index entry stay.
 {
-  const dow = (o) => new Date(dstr(o) + 'T12:00:00Z').getUTCDay(), offs = [0, 1, 2, 3, 4, 5, 6].filter((o) => [4, 5, 6, 0].includes(dow(o)));
-  const days = offs.filter((o) => snapFor(o).length), pool = days.flatMap((o) => snapFor(o));
-  const wd = (o) => nice(o).split(',')[0], windowLine = !days.length ? 'The slip builds from Thursday to Sunday games.' : days.length == 1 ? `Games on ${wd(days[0])}, built from the picks we rate for that day. Unstarted games only, one pick per game.` : `Games from ${wd(days[0])} to ${wd(days[days.length - 1])}, built from the picks we rate for those days. Unstarted games only, one pick per game.`;
-  saveAutoJackpot(jackpotSlip(pool, Date.now()));
-  const J = jackpotCopy({ slipHtml: jackpotHtml(pool, Date.now(), { share: true }), windowLine });
+  const { round, slip } = jackpotRound(snaps, Date.now());
+  const J = jackpotCopy({ slipHtml: jackpotHtml(slip, Date.now(), { share: true, round }), round, count: slip ? slip.legs.length : 0 });
   const i = GUIDES.findIndex((g) => g.slug === 'jackpot-predictions');
   if (i >= 0) Object.assign(GUIDES[i], J); else { GUIDES.push({ slug: 'jackpot-predictions', ...J }); GUIDE_BY['jackpot-predictions'] = GUIDES[GUIDES.length - 1]; }
   EVERGREEN.delete('jackpot-predictions.html'); // live content: dated by the build, not a fixed review date
