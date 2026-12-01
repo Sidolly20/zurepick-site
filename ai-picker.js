@@ -6,6 +6,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dk = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(t);
 const lab = (date) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(Date.parse(date + 'T12:00:00Z'));
+const whereOf = (m) => { const lg = String(m.lg || '').trim(), cn = String(m.cn || '').trim(); return !cn || lg.toLowerCase().includes(cn.toLowerCase()) ? lg : `${lg} · ${cn}`; };
+const kickOf = (iso) => `${new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso))} · ${hm(iso)}`;
 const hm = (i) => new Date(i).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
 const DATE = { today: dk(Date.now()), tomorrow: dk(Date.now() + 864e5) };
 const store = {
@@ -166,10 +168,24 @@ const title = (s) => (s.target === 1 ? 'Single shot' : s.target ? s.target + ' o
 const totalOf = (s) => (s.target === 1 ? s.legs[0].od : E.product(s.legs));
 const chanceOf = (s) => (s.target === 1 ? s.legs[0].c / 100 : E.chance(s.legs));
 const pct = (p) => (p * 100 < 1 ? 'under 1%' : Math.round(p * 100) + '%');
-const text = (s) => [`ZurePick ${title(s)} · ${dayWord(s.date)} ${lab(s.date)}`, ...s.legs.map((g, i) => `${s.target === 1 ? (i ? 'Backup: ' : 'Shot: ') : ''}${g.m.h} v ${g.m.a}: ${g.lb} @${g.od.toFixed(2)}`), s.target === 1 ? '' : `Total odds ${totalOf(s).toFixed(2)}`, '18+. Not a guarantee.'].filter(Boolean).join('\n');
+const text = (s) => [`ZurePick ${title(s)} · ${dayWord(s.date)} ${lab(s.date)}`, ...s.legs.map((g, i) => `${s.target === 1 ? (i ? 'Backup: ' : 'Shot: ') : ''}${g.m.h} v ${g.m.a}: ${g.lb} @${g.od.toFixed(2)} (${whereOf(g.m)}, ${kickOf(g.m.d)} Lagos)`), s.target === 1 ? '' : `Total odds ${totalOf(s).toFixed(2)}`, '18+. Not a guarantee.'].filter(Boolean).join('\n');
 const shareUrl = (s) => URL_ + '#s=' + btoa(JSON.stringify([s.target, s.date, s.legs.map((g) => [E.gid(g), g.k, g.i, g.od, Math.round(g.c)])])).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const canEdit = (s) => s.target !== 1 && !s.shared && (s.date === DATE[state.day]);
 
+const MIXC = { win: '#3ddc97', dc: '#5ab8ff', goals: '#ffb84d', btts: '#c58bff' };
+function timelineHtml(list) {
+  if (list.length < 2) return '';
+  const mins = list.map((g) => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(g.m.d)); return +p[0].value * 60 + +p[2].value; });
+  const lo = Math.max(0, Math.min(...mins) - 40), hi = Math.min(1440, Math.max(...mins) + 40), span = Math.max(60, hi - lo);
+  const h = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  return `<div class="zx-tl" aria-label="Kick-off times"><div class="zx-tl-line">${list.map((g, i) => `<i style="left:${(((mins[i] - lo) / span) * 100).toFixed(1)}%;--i:${i}" title="${esc(g.m.h)} v ${esc(g.m.a)} ${hm(g.m.d)}"></i>`).join('')}</div><span>${h(lo)}</span><span>Kick-offs, Lagos time</span><span>${h(hi)}</span></div>`;
+}
+function dnaHtml(list) {
+  if (list.length < 2) return '';
+  const c = {}; list.forEach((g) => { const k = E.groupOf(g.k); c[k] = (c[k] || 0) + 1; });
+  const names = Object.fromEntries(E.MARKETS), lgs = new Set(list.map((g) => g.m.lg)).size;
+  return `<div class="zx-dna"><div class="zx-dna-bar" role="img" aria-label="Mix of markets">${Object.entries(c).map(([k, n], i) => `<i style="flex:${n};background:${MIXC[k]};--i:${i}"></i>`).join('')}</div><p>${Object.entries(c).map(([k, n]) => `<span><u style="background:${MIXC[k]}"></u>${names[k]} ${n}</span>`).join('')}<span>${lgs} league${lgs === 1 ? '' : 's'}</span></p></div>`;
+}
 function renderSlip({ print = false, old = null } = {}) {
   const s = state.slip, out = $('zxOut');
   if (!s) { out.innerHTML = `<div class="zx-empty"><b>No slip yet</b><span>Choose your odds to build one.</span><button type="button" class="zx-btn zx-solid" data-go="odds">Choose odds</button></div>`; return; }
@@ -179,11 +195,12 @@ function renderSlip({ print = false, old = null } = {}) {
     const c = Math.round(g.c), id = E.gid(g), isLocked = state.locked.some((x) => E.gid(x) === id), page = preview(g.m);
     const name = `${esc(g.m.h)} v ${esc(g.m.a)}`;
     const flip = old && !old.has(id + g.k + g.i);
-    return `<li class="zx-leg${flip ? ' zx-flip' : ''}" style="--d:${Math.min(i * 70, 630)}ms"${edit ? ` data-swipe="${esc(id)}"` : ''}><div class="zx-lm">${s.target === 1 ? `<em>${i ? 'Backup' : 'Single shot'}</em>` : ''}<b>${page ? `<a href="${page}">${name}</a>` : name}</b><small>${esc(g.m.lg)} · ${hm(g.m.d)}</small><span>${esc(g.lb)}</span></div><strong>${g.od.toFixed(2)}</strong><div class="zx-bar" aria-hidden="true"><i style="width:${c}%"></i></div><div class="zx-lf"><small>${c}% chance</small>${edit ? `<span><button type="button" data-lock="${esc(id)}" aria-pressed="${isLocked}">${isLocked ? 'Kept' : 'Keep'}</button><button type="button" data-swap="${esc(id)}">Swap</button><button type="button" data-drop="${esc(id)}">Remove</button></span>` : ''}</div></li>`;
+    return `<li class="zx-leg${flip ? ' zx-flip' : ''}" style="--d:${Math.min(i * 70, 630)}ms"${edit ? ` data-swipe="${esc(id)}"` : ''}><div class="zx-lm">${s.target === 1 ? `<em>${i ? 'Backup' : 'Single shot'}</em>` : ''}<b>${page ? `<a href="${page}">${name}</a>` : name}</b><small class="zx-where"><span>${esc(whereOf(g.m))}</span><time datetime="${esc(g.m.d)}">${kickOf(g.m.d)}</time></small><span>${esc(g.lb)}</span></div><strong>${g.od.toFixed(2)}</strong><div class="zx-bar" aria-hidden="true"><i style="width:${c}%"></i></div><div class="zx-lf"><small>${c}% chance</small>${edit ? `<span><button type="button" data-lock="${esc(id)}" aria-pressed="${isLocked}">${isLocked ? 'Kept' : 'Keep'}</button><button type="button" data-swap="${esc(id)}">Swap</button><button type="button" data-drop="${esc(id)}">Remove</button></span>` : ''}</div></li>`;
   }).join('');
   out.innerHTML = `<article class="zx-ticket${print ? ' zx-print' : ''}" aria-label="${esc(title(s))}">
     <header><small>${dayWord(s.date)} · ${lab(s.date)}${s.shared ? ' · shared with you' : ''}</small><h2>${title(s)}</h2></header>
     <ol>${rows}</ol>
+    ${timelineHtml(list)}${dnaHtml(list)}
     <div class="zx-sum"><div><small>${s.target === 1 ? 'Shot odds' : 'Total odds'}</small><b>${total.toFixed(2)}</b></div><div class="zx-chance"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="zx-arc" cx="18" cy="18" r="15.9" style="stroke-dasharray:${(ch * 100).toFixed(1)} 100"/></svg><span><small>Chance</small><b>${pct(ch)}</b></span></div></div>
     ${edit ? '<p class="zx-hint">Swipe a game sideways to remove it.</p>' : ''}
     <p class="zx-info">${ch < 0.5 ? `About 1 in ${inN(ch)} like this wins. ` : ''}${esc(s.info || '')}</p>
@@ -240,30 +257,39 @@ async function copy(value, done) {
 
 /* ---------- picture of the slip ---------- */
 function drawSlip(s) {
-  const W = 1080, rowH = 150, H = 520 + s.legs.length * rowH, c = document.createElement('canvas');
+  const W = 1080, rowH = 190, top = 400, H = top + s.legs.length * rowH + 330, c = document.createElement('canvas');
   c.width = W; c.height = H;
   const x = c.getContext('2d'), font = (size, weight = 600) => `${weight} ${size}px "Plus Jakarta Sans", system-ui, sans-serif`;
   const fit = (str, max) => { if (x.measureText(str).width <= max) return str; while (str && x.measureText(str + '…').width > max) str = str.slice(0, -1); return str + '…'; };
   const write = (str, px, py, size, color, weight, max = W - 140, align = 'left') => { x.font = font(size, weight); x.fillStyle = color; x.textAlign = align; x.fillText(fit(str, max), px, py); };
+  const rr = (px, py, w, h, r) => { x.beginPath(); x.roundRect(px, py, w, h, r); };
   const list = s.target === 1 ? s.legs : [...s.legs].sort((a, b) => Date.parse(a.m.d) - Date.parse(b.m.d));
-  x.fillStyle = '#0b1410'; x.fillRect(0, 0, W, H);
-  x.fillStyle = '#3ddc97'; x.fillRect(0, 0, W, 14);
-  write('ZurePick', 70, 110, 52, '#ffffff', 800);
-  write(title(s), 70, 196, 64, '#3ddc97', 800);
-  write(lab(s.date) + ' · Lagos time', 70, 248, 32, '#9fb3a8', 600);
-  let y = 300;
-  for (const g of list) {
-    x.fillStyle = '#14211b'; x.fillRect(50, y, W - 100, rowH - 18);
-    write(`${g.m.h} v ${g.m.a}`, 80, y + 52, 36, '#ffffff', 700, 760);
-    write(`${g.lb} · ${hm(g.m.d)}`, 80, y + 100, 30, '#9fb3a8', 600, 760);
-    write(g.od.toFixed(2), W - 80, y + 80, 50, '#3ddc97', 800, 180, 'right');
+  const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#06140e'); bg.addColorStop(.55, '#0a1f17'); bg.addColorStop(1, '#0b1020');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  for (const [cx, cy, col] of [[W, 80, 'rgba(61,220,151,.30)'], [0, H * .55, 'rgba(90,184,255,.18)']]) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, 620); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  rr(60, 60, 84, 84, 26); const lg = x.createLinearGradient(60, 60, 144, 144); lg.addColorStop(0, '#3ddc97'); lg.addColorStop(1, '#5ab8ff'); x.fillStyle = lg; x.fill();
+  write('Z', 102, 118, 56, '#04110b', 800, 80, 'center');
+  write('ZurePick', 170, 118, 46, '#ffffff', 800);
+  write(lab(s.date) + ' · Lagos time', W - 70, 112, 28, '#9fb3a8', 600, 420, 'right');
+  write(title(s), 70, 250, 78, '#ffffff', 800);
+  write(`${s.legs.length} game${s.legs.length === 1 ? '' : 's'} · odds ${totalOf(s).toFixed(2)} · chance ${pct(chanceOf(s))}`, 70, 318, 34, '#3ddc97', 700);
+  let y = top;
+  list.forEach((g) => {
+    rr(50, y, W - 100, rowH - 22, 30); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill(); x.strokeStyle = 'rgba(255,255,255,.10)'; x.lineWidth = 2; x.stroke();
+    rr(50, y + 26, 10, rowH - 74, 5); x.fillStyle = MIXC[E.groupOf(g.k)]; x.fill();
+    write(`${g.m.h} v ${g.m.a}`, 92, y + 56, 38, '#ffffff', 800, 650);
+    write(g.lb, 92, y + 102, 31, '#3ddc97', 700, 650);
+    write(`${whereOf(g.m)}  ·  ${kickOf(g.m.d)}`.toUpperCase(), 92, y + 146, 23, '#9fb3a8', 700, 700);
+    write(g.od.toFixed(2), W - 90, y + 92, 58, '#ffffff', 800, 220, 'right');
     y += rowH;
-  }
-  write(s.target === 1 ? 'Shot odds' : 'Total odds', 70, y + 44, 30, '#9fb3a8', 600);
-  write(totalOf(s).toFixed(2), 70, y + 108, 68, '#ffffff', 800);
-  write('Chance', W - 70, y + 44, 30, '#9fb3a8', 600, 300, 'right');
-  write(pct(chanceOf(s)), W - 70, y + 108, 68, '#ffffff', 800, 300, 'right');
-  write('zurepick.com · 18+ · Not a guarantee. Bet responsibly.', W / 2, H - 40, 28, '#9fb3a8', 600, W - 80, 'center');
+  });
+  y += 18;
+  x.setLineDash([10, 12]); x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 3; x.beginPath(); x.moveTo(60, y); x.lineTo(W - 60, y); x.stroke(); x.setLineDash([]);
+  write(s.target === 1 ? 'SHOT ODDS' : 'TOTAL ODDS', 70, y + 66, 28, '#9fb3a8', 700);
+  write(totalOf(s).toFixed(2), 70, y + 160, 96, '#ffffff', 800, 440);
+  write('CHANCE', W - 70, y + 66, 28, '#9fb3a8', 700, 300, 'right');
+  write(pct(chanceOf(s)), W - 70, y + 160, 96, '#3ddc97', 800, 440, 'right');
+  write('zurepick.com · 18+ · Chances are estimates, not guarantees. Bet responsibly.', W / 2, H - 50, 26, '#9fb3a8', 600, W - 80, 'center');
   return c;
 }
 async function picture() {
@@ -287,7 +313,7 @@ function save() {
   if (state.saved.some((x) => x.key === key)) return toast('Already saved in My slips');
   state.saved.unshift({
     key, id: Date.now(), target: s.target, date: s.date, stake: state.stake,
-    legs: s.legs.map((g) => ({ id: E.gid(g), h: g.m.h, a: g.m.a, d: g.m.d, k: g.k, i: g.i, od: g.od, lb: g.lb })),
+    legs: s.legs.map((g) => ({ id: E.gid(g), h: g.m.h, a: g.m.a, d: g.m.d, lg: g.m.lg || '', cn: g.m.cn || '', k: g.k, i: g.i, od: g.od, lb: g.lb })),
   });
   state.saved = state.saved.slice(0, 30);
   const kept = store.set('zp_slips', state.saved);
@@ -340,7 +366,7 @@ async function renderSaved() {
     if (status === 'won') won++; if (status === 'lost') lost++;
     const odds = s.target === 1 ? s.legs[0].od : rows.reduce((t, r) => t * (r.g === 'void' ? 1 : r.l.od), 1);
     return `<article class="zx-saved"><header><div><b>${title(s)}</b><small>${lab(s.date)} · ${odds.toFixed(2)} odds${s.stake > 0 ? ` · stake ${money(s.stake)}${status === 'won' ? `, return ${money(s.stake * odds)}` : ''}` : ''}</small></div><span class="zx-st ${status}">${WORD[status]}</span></header>
-      <ul>${rows.map((r) => `<li><span><b>${esc(r.l.h)} v ${esc(r.l.a)}</b>${esc(r.l.lb)} @ ${r.l.od.toFixed(2)}</span><em>${esc(r.score)}</em><i class="zx-st ${r.g}">${WORD[r.g]}</i></li>`).join('')}</ul>
+      <ul>${rows.map((r) => `<li><span><b>${esc(r.l.h)} v ${esc(r.l.a)}</b>${esc(r.l.lb)} @ ${r.l.od.toFixed(2)}${r.l.lg ? `<small class="zx-where"><span>${esc(whereOf(r.l))}</span><time>${kickOf(r.l.d)}</time></small>` : ''}</span><em>${esc(r.score)}</em><i class="zx-st ${r.g}">${WORD[r.g]}</i></li>`).join('')}</ul>
       <button type="button" data-del="${s.id}">Remove</button></article>`;
   });
   // celebrate a win once, the first time it is seen
@@ -372,6 +398,7 @@ function display(v) {
   if (!changed) return;
   app.querySelectorAll('.zx-view').forEach((el) => { el.hidden = el.dataset.view !== v; el.classList.remove('zx-left', 'zx-right'); if (el.dataset.view === v && !wasShut) el.classList.add(dir); });
   $('zxTitle').textContent = TITLES[v];
+  { const t = v === 'markets' || v === 'slip' ? 'odds' : v; app.querySelector('.zx-tabs').style.setProperty('--ti', ['odds', 'games', 'mine'].indexOf(t)); }
   $('zxBack').hidden = depth() < 2;
   $('zxDays').hidden = v === 'slip' || v === 'mine';
   app.querySelectorAll('[data-tab]').forEach((b) => pressed(b, b.dataset.tab === (v === 'markets' || v === 'slip' ? 'odds' : v)));
