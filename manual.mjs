@@ -1,10 +1,14 @@
 // Manual picks from the admin (data/overrides.json). With no file, or no handpicked day, the site builds exactly as before.
-import fs from 'node:fs';
 import { normalize, handpickCombo, isHandpick, SLIP_TARGETS } from './overrides.mjs';
-const DATA_DIR = () => process.env.DATA_DIR || 'data';
-const TZ = () => process.env.TZ_NAME || 'Africa/Lagos';
+// This file also loads in the visitor's browser (render.js uses it), so it must not "import" Node tools.
+const NODE = globalThis.process;
+const fs = NODE?.getBuiltinModule?.('node:fs') || null; // null in the browser
+if (NODE?.versions?.node && !fs) throw new Error('Node 22.3 or newer is needed to read the manual picks.');
+const DATA_DIR = () => NODE?.env?.DATA_DIR || 'data';
+const TZ = () => NODE?.env?.TZ_NAME || 'Africa/Lagos';
 let cache = null;
 export function manual() {
+  if (!cache && !fs) return normalize(null);
   if (!cache) { try { cache = normalize(JSON.parse(fs.readFileSync(`${DATA_DIR()}/overrides.json`, 'utf8'))); } catch { cache = normalize(null); } }
   return cache;
 }

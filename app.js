@@ -48,14 +48,22 @@ if (B) {
   const dayK = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(t), forDay = (p, off) => p.filter((m) => dayK(Date.parse(m.d)) === dayK(Date.now() + off * 864e5));
   function paintSingle() { const g = $('#single-list'); if (!g || !S.pool) return; const h = singleHtml(forDay(S.pool, +(g.dataset.off || 0)), Date.now(), { when: +(g.dataset.off || 0) === 1 ? 'Tomorrow’s' : 'Today’s' }); if (h !== S.lastSg) { S.lastSg = h; g.innerHTML = h; } }
   function paintTop() { paintSingle(); const t = $('#top'); if (!t || !S.pool) return; const h = comboHtml(forDay(S.pool, +(t.dataset.off || 0))); if (h !== S.lastTop) { const was = [...t.querySelectorAll('.cbx')].map((c) => c.classList.contains('open')); S.lastTop = h; t.innerHTML = h; t.querySelectorAll('.cbx').forEach((c, i) => { if (was[i]) { c.classList.add('open'); c.querySelector('.tg')?.setAttribute('aria-expanded', 'true'); } }); } }
+  // League pages are built with today, the coming days and the 12 latest results. A refresh must keep those older results.
+  let OLD = []; try { OLD = JSON.parse($('#lgpast')?.textContent || '[]'); } catch {}
+  function leaguePool(ahead, past) {
+    const seen = new Set(), once = (m) => MATCH(m) && !seen.has(m.id) && seen.add(m.id);
+    const a = ahead.filter(once); return [...a, ...[...past, ...OLD].filter((m) => settled(m) && once(m)).slice(0, 12)];
+  }
+  // Never let the live server replace newer games with older ones: ignore it when it is over 30 minutes behind the saved file.
+  const stamp = (j) => Date.parse(j?.liveUpdated || j?.updated) || 0, behind = (live, saved) => stamp(live) > 0 && saved - stamp(live) > 18e5;
   async function loadPool() {
-    let all = [];
-    for (const d of (LMODE ? [-3, -2, -1, 0, 1, 2, 3] : [0, 1, 2]).map(day)) {
-      let ms = []; try { const r = await fetch('data/' + d + '.json', { cache: 'no-store' }); if (r.ok) ms = (await r.json()).matches || []; } catch {}
-      if (API) { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); const r = await fetch(API + '/api/matches?date=' + d, { signal: c.signal, cache: 'no-store' }); clearTimeout(t); if (r.ok) { const j = await r.json(); if (Array.isArray(j.matches) && j.matches.length) ms = j.matches; } } catch {} }
-      all = all.concat(ms);
+    let all = [], past = [];
+    for (const d of (LMODE ? [-1, 0, 1, 2, 3] : [0, 1, 2]).map(day)) {
+      let ms = [], saved = 0; try { const r = await fetch('data/' + d + '.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ms = j.matches || []; saved = stamp(j); } } catch {}
+      if (API) { try { const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); const r = await fetch(API + '/api/matches?date=' + d, { signal: c.signal, cache: 'no-store' }); clearTimeout(t); if (r.ok) { const j = await r.json(); if (Array.isArray(j.matches) && j.matches.length && !behind(j, saved)) ms = j.matches; } } catch {} }
+      if (LMODE && d < day(0)) past = past.concat(ms); else all = all.concat(ms);
     }
-    if (all.length) { S.pool = all; paintTop(); if (LMODE) paintLeague('Recent results and the next three days · updated ' + fmt(new Date().toISOString())); }
+    if (all.length || past.length) { S.pool = LMODE ? leaguePool(all, past) : all; paintTop(); if (LMODE) paintLeague('Recent results and the next three days · updated ' + fmt(new Date().toISOString())); }
   }
   function mark() {
     document.querySelectorAll('.oc').forEach((b) => b.classList.toggle('sel', slip.some((s) => s.id == b.dataset.id && s.k == (b.dataset.k || S.k) && s.i == b.dataset.i)));
@@ -79,7 +87,7 @@ if (B) {
     try {
       const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
       const r = await fetch(API + '/api/matches?date=' + date, { signal: c.signal, cache: 'no-store' }); clearTimeout(t);
-      if (r.ok) { const j = await r.json(); if (tok == S.tok && Array.isArray(j.matches) && j.matches.length) { got = true; S.at = Date.parse(j.liveUpdated || j.updated) || Date.now(); const pm = new Map(S.data.filter((m) => m.pm).map((m) => [m.id, m.pm])); S.data = j.matches.map((m) => (!m.o && !m.pm && pm.has(m.id) ? { ...m, pm: pm.get(m.id) } : m)); paint('Live API · updated ' + fmt(j.liveUpdated || j.updated)); } }
+      if (r.ok) { const j = await r.json(); if (tok == S.tok && Array.isArray(j.matches) && j.matches.length && !behind(j, S.at || 0)) { got = true; S.at = Date.parse(j.liveUpdated || j.updated) || Date.now(); const pm = new Map(S.data.filter((m) => m.pm).map((m) => [m.id, m.pm])); S.data = j.matches.map((m) => (!m.o && !m.pm && pm.has(m.id) ? { ...m, pm: pm.get(m.id) } : m)); paint('Live API · updated ' + fmt(j.liveUpdated || j.updated)); } }
     } catch {}
     if (!got && quiet) { let snap = null; try { const r = await fetch('data/' + date + '.json', { cache: 'no-store' }); if (r.ok) snap = await r.json(); } catch {} if (snap && tok == S.tok && Date.parse(snap.liveUpdated || snap.updated) > (S.at || 0)) { S.data = snap.matches || []; S.at = Date.parse(snap.liveUpdated || snap.updated); paint('Snapshot · updated ' + fmt(snap.liveUpdated || snap.updated)); } }
   }
@@ -92,7 +100,7 @@ if (B) {
   B.addEventListener('click', (e) => { if (!e.target.closest('[data-all]')) return; S.min = 'all'; const sel = $('#min'); if (sel) sel.value = 'all'; paint(); });
   B.onclick = (e) => {
     const b = e.target.closest('.oc'); if (!b) return;
-    const m = (LMODE ? S.pool || [] : S.data).find((x) => x.id == b.dataset.id), i = +b.dataset.i, at = slip.findIndex((s) => s.id == m.id);
+    const m = (LMODE ? S.pool || [] : S.data).find((x) => x.id == b.dataset.id), i = +b.dataset.i; if (!m) return; const at = slip.findIndex((s) => s.id == m.id);
     const same = at >= 0 && slip[at].k == (b.dataset.k || S.k) && slip[at].i == i;
     if (at >= 0) slip.splice(at, 1);
     if (!same) slip.push({ id: m.id, h: m.h, a: m.a, k: b.dataset.k || S.k, i, od: +b.dataset.od, n: MK[b.dataset.k || S.k].n[i] });
