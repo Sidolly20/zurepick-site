@@ -1,0 +1,7 @@
+ZurePick Pick Lab - upload steps
+1. Unzip. You should see 5 files: pick-lab.html, lab.js, lab.css, ai-assistant.src.html, build-pages.mjs
+2. GitHub -> Sidolly20/zurepick-site -> Add file -> Upload files -> select all 5 -> Commit changes.
+   (ai-assistant.src.html and build-pages.mjs replace the old ones. Each has one small addition: a link banner and a sitemap line.)
+3. Actions -> "Update match data" -> Run workflow. Wait for the green tick.
+4. Open zurepick.com/pick-lab.html (give it a few minutes). The AI Picker page now shows a "Pick Lab" banner.
+No new settings, keys or packages are needed. The Lab only reads files your site already has.

@@ -705,6 +705,7 @@ const today = dstr(0);
   fs.writeFileSync('ai-betting-assistant.html', fs.readFileSync('ai-betting-assistant.html', 'utf8').replace('href="manifest.webmanifest"', 'href="ai-app.webmanifest"'));
 }
 if (!PAGES.includes('ai-betting-assistant.html')) PAGES.push('ai-betting-assistant.html');
+if (!PAGES.includes('pick-lab.html')) PAGES.push('pick-lab.html');
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && !/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p)).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', PAGES.length, 'pages; history', HV.length, 'matches');
