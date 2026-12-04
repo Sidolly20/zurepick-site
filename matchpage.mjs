@@ -3,6 +3,9 @@
 // the pre-match call against what happened. Everything is plain HTML so Google can index it.
 import { MK, MIN, pick, won, settled, esc } from './render.js';
 import { teamKey } from './teams.js';
+import { renderGoalModel } from './goal-model.mjs';
+import { renderEvidence } from './match-evidence.mjs';
+import { renderMatchContext } from './match-context.mjs';
 
 const hash = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const V = (arr, s) => arr[s % arr.length];
@@ -70,6 +73,28 @@ export function matchModel(c) {
 
 // ---------------- modules ----------------
 const ringStyle = (v) => `--v:${v}`;
+function recentFormProfile(team, games) {
+  const rows = (games || []).slice(0, 5).map((x) => {
+    const score = String(x.s || '').match(/^(\d+)\s*[–-]\s*(\d+)$/);
+    if (!score) return null;
+    const home = Number(score[1]), away = Number(score[2]);
+    const gf = x.ha === 'H' ? home : away;
+    const ga = x.ha === 'H' ? away : home;
+    return { ...x, gf, ga, points: x.r === 'W' ? 3 : x.r === 'D' ? 1 : 0 };
+  }).filter(Boolean);
+  if (rows.length < 3) return null;
+  const wins = rows.filter((x) => x.r === 'W').length;
+  const draws = rows.filter((x) => x.r === 'D').length;
+  const losses = rows.length - wins - draws;
+  const gf = rows.reduce((n, x) => n + x.gf, 0);
+  const ga = rows.reduce((n, x) => n + x.ga, 0);
+  const points = rows.reduce((n, x) => n + x.points, 0);
+  const cleanSheets = rows.filter((x) => x.ga === 0).length;
+  const scored = rows.filter((x) => x.gf > 0).length;
+  const over25 = rows.filter((x) => x.gf + x.ga >= 3).length;
+  return { team, rows, n: rows.length, wins, draws, losses, gf, ga, points, cleanSheets, scored, over25, ppg: points / rows.length };
+}
+
 export function renderMatch(c) {
   const { m, L, hr, ar, H, SITE, file, D } = c, h = m.h, a = m.a, M = c.M, st = c.state; // st: pre | live | post
   const t = D.t, ps = c.ps, p1 = pick(m, 'o');
@@ -85,6 +110,15 @@ export function renderMatch(c) {
     return `<section class="mx-card" id="table"><h2>${esc(h)} and ${esc(a)} side by side</h2><div class="sc"><table class="cmp"><thead><tr><th>${esc(h)}</th><th></th><th>${esc(a)}</th></tr></thead><tbody>${R.map(([l, hv, av, low, ht, at]) => `<tr>${cell(hv, av, low, ht)}<td class="lb">${l}</td>${cell(av, hv, low, at)}</tr>`).join('')}</tbody></table></div>${M.eh != null ? `<p>Blending how often each side scores with how often the other concedes gives roughly <b>${f1(M.eh)}</b> goals for ${esc(h)} and <b>${f1(M.ea)}</b> for ${esc(a)}, about ${f1(M.eh + M.ea)} in total.</p>` : ''}<p class="mut">${c.tableNote}</p></section>`;
   })() : '';
   mod.form = `<section class="mx-card" id="form"><h2>Recent form</h2>${form(h, c.formH)}${form(a, c.formA)}<p class="mut">Latest result on the right. Form comes from finished games in our daily records${c.fbH ? ' and the league’s own form guide' : ''}.</p></section>`;
+  const fhProfile = recentFormProfile(h, c.formH), faProfile = recentFormProfile(a, c.formA);
+  mod.formComparison = fhProfile && faProfile ? `<section class="mx-card" id="form-comparison"><h2>What the last ${Math.min(fhProfile.n, faProfile.n)} tracked games say</h2><p>This comparison uses each club’s most recent completed results available before this fixture. It is a compact form check, not a forecast: points, goals and clean sheets describe the recent sample only.</p><div class="sc"><table class="cmp"><thead><tr><th>Measure</th><th>${esc(h)}</th><th>${esc(a)}</th></tr></thead><tbody>${[
+    ['Recent record', `${fhProfile.wins}-${fhProfile.draws}-${fhProfile.losses}`, `${faProfile.wins}-${faProfile.draws}-${faProfile.losses}`],
+    ['Points per game', fhProfile.ppg.toFixed(2), faProfile.ppg.toFixed(2)],
+    ['Goals for / against', `${fhProfile.gf}/${fhProfile.ga}`, `${faProfile.gf}/${faProfile.ga}`],
+    ['Scored in', `${fhProfile.scored}/${fhProfile.n}`, `${faProfile.scored}/${faProfile.n}`],
+    ['Clean sheets', `${fhProfile.cleanSheets}/${fhProfile.n}`, `${faProfile.cleanSheets}/${faProfile.n}`],
+    ['Games with 3+ goals', `${fhProfile.over25}/${fhProfile.n}`, `${faProfile.over25}/${faProfile.n}`],
+  ].map(([label, hv, av]) => `<tr><td>${label}</td><td>${hv}</td><td>${av}</td></tr>`).join('')}</tbody></table></div><p>${fhProfile.ppg > faProfile.ppg ? `${esc(h)} collected more points per game in this sample (${fhProfile.ppg.toFixed(2)} against ${faProfile.ppg.toFixed(2)}).` : faProfile.ppg > fhProfile.ppg ? `${esc(a)} collected more points per game in this sample (${faProfile.ppg.toFixed(2)} against ${fhProfile.ppg.toFixed(2)}).` : `Both clubs averaged the same points per game in this sample (${fhProfile.ppg.toFixed(2)}).`} ${fhProfile.gf - fhProfile.ga > faProfile.gf - faProfile.ga ? `${esc(h)} also had the stronger goal difference across those games.` : faProfile.gf - faProfile.ga > fhProfile.gf - fhProfile.ga ? `${esc(a)} also had the stronger goal difference across those games.` : 'Their goal differences were level across those games.'}</p><p class="mut">Sample sizes: ${fhProfile.n} for ${esc(h)} and ${faProfile.n} for ${esc(a)}. Results are drawn from ZurePick’s stored match records; missing games are not treated as defeats.</p></section>` : '';
   mod.h2h = H ? `<section class="mx-card" id="h2h"><h2>Head-to-head</h2><div class="mx-h2h"><div><b>${H.hw}</b><span>${esc(h)}</span></div><div><b>${H.dr}</b><span>Draws</span></div><div><b>${H.aw}</b><span>${esc(a)}</span></div></div><p>Last ${H.n} meetings: ${f1(H.avg)} goals a game on average, ${H.o25} with three or more, ${H.bt} with both sides scoring.</p><ul class="fl">${H.rows.slice(0, 5).map((r) => `<li>${esc(r.hn)} ${r.hs}–${r.as} ${esc(r.an)} <small>(${r.d.split('-').reverse().join('/')})</small></li>`).join('')}</ul><p class="mut">Head-to-head data from football-data.org.</p></section>` : '';
   mod.goals = M.o25 != null || M.bt != null ? `<section class="mx-card" id="goals"><h2>Goals</h2><div class="mx-gauges">${[['Over 1.5', M.o15], ['Over 2.5', M.o25], ['Both score', M.bt]].filter(([, v]) => v != null).map(([l, v]) => `<div class="mx-g"><i style="${ringStyle(v)}"><b>${v}%</b></i><span>${l}</span></div>`).join('')}</div>${M.eh != null ? `<p>Season numbers suggest about ${f1(M.eh + M.ea)} goals. ${M.eh + M.ea >= 2.8 ? 'That leans towards a game with goals.' : M.eh + M.ea <= 2.2 ? 'That leans towards a tight game.' : 'That is a middling total.'}</p>` : ''}</section>` : '';
   // what would change the call: the 1X2 odds at which our pick stops clearing the bar
@@ -103,7 +137,7 @@ export function renderMatch(c) {
     const checks = [{ l: `${M.fav == 'a draw' ? 'Draw' : M.fav + ' to win'}`, p: M.fc, hit: res == M.fi, note: `Result: ${W}` }];
     if (M.o25 != null) checks.push({ l: 'Over 2.5 goals', p: M.o25, hit: tot > 2.5, note: `${tot} goal${tot == 1 ? '' : 's'}`, side: M.o25 >= 50 });
     if (M.bt != null) checks.push({ l: 'Both teams score', p: M.bt, hit: g1 > 0 && g2 > 0, note: g1 > 0 && g2 > 0 ? 'Both scored' : 'A clean sheet', side: M.bt >= 50 });
-    if (M.o15 != null) checks.push({ l: 'Over 1.5 goals', p: M.o15, hit: tot > 1.5, note: `${tot} goals` });
+    if (M.o15 != null) checks.push({ l: 'Over 1.5 goals', p: M.o15, hit: tot > 1.5, side: M.o15 >= 50, note: `${tot} goals` });
     const right = (x) => (x.side === false ? !x.hit : x.hit); // when the market leaned against it, "right" means it did not happen
     const nr = checks.filter(right).length;
     const upset = M.fc >= 55 && res != M.fi;
@@ -111,18 +145,18 @@ export function renderMatch(c) {
     const lessons = [upset ? `An upset: ${esc(M.fav)} were rated ${M.fc}% and did not win. At that level roughly one game in ${Math.round(100 / (100 - M.fc))} goes the other way, and this was one.` : res == M.fi && M.fc >= 55 ? `The favourite did the job: ${esc(M.fav)} were the ${M.fc}% call and delivered.` : res == 1 ? `A draw, the result the market priced at ${M.pd}%.` : `A close call that went ${esc(W)}.`,
       expTot != null ? `Season numbers pointed to about ${f1(expTot)} goals; the game produced ${tot}${Math.abs(tot - expTot) >= 1.5 ? ', so the goals model was well off this time' : ', roughly in line'}.` : '',
       M.sh.u >= 4 || M.sa.u >= 4 || M.sh.l >= 3 || M.sa.l >= 3 ? `Form was a talking point going in (${M.sh.u >= 4 ? esc(h) + ' unbeaten in ' + M.sh.u : M.sa.u >= 4 ? esc(a) + ' unbeaten in ' + M.sa.u : M.sh.l >= 3 ? esc(h) + ' beaten ' + M.sh.l + ' in a row' : esc(a) + ' beaten ' + M.sa.l + ' in a row'}). ${(M.sh.u >= 4 && g1 >= g2) || (M.sa.u >= 4 && g2 >= g1) || (M.sh.l >= 3 && g1 < g2) || (M.sa.l >= 3 && g2 < g1) ? 'The run carried on.' : 'The run did not carry on.'}` : ''].filter(Boolean);
-    report = `<section class="mx-card mx-report" id="report"><h2>Match report: what the preview got right and wrong</h2><p>${esc(h)} ${g1}–${g2} ${esc(a)}. Here is how each pre-match call fared against the result.</p><ul class="mx-chk">${checks.map((x) => `<li class="${right(x) ? 'y' : 'n'}"><b>${right(x) ? '✓' : '✗'}</b><span>${x.l} <small>${x.p}% pre-match</small></span><em>${x.note}</em></li>`).join('')}</ul><p><b>${nr} of ${checks.length}</b> pre-match calls landed.</p><p>${lessons.join(' ')}</p><p class="mut">Reports use our own data (score, odds, table). We do not have scorers or xG, so we do not guess at how the goals came.</p></section>`;
+    report = `<section class="mx-card mx-report" id="report"><h2>Match report: stored market signals and result</h2><p>${esc(h)} ${g1}–${g2} ${esc(a)}. Here is how the stored market signals compare with the result; publication before kickoff is not independently verified.</p><ul class="mx-chk">${checks.map((x) => `<li class="${right(x) ? 'y' : 'n'}"><b>${right(x) ? '✓' : '✗'}</b><span>${x.l} <small>${x.p}% stored estimate</small></span><em>${x.note}</em></li>`).join('')}</ul><p><b>${nr} of ${checks.length}</b> stored market signals aligned.</p><p>${lessons.join(' ')}</p><p class="mut">Reports use our own data (score, odds, table). We do not have scorers or xG, so we do not guess at how the goals came.</p></section>`;
   }
   const live = st == 'live' ? `<p class="mx-live"><span></span>Latest score we have: <b>${m.sc && m.sc[0] != null ? m.sc[0] + '–' + m.sc[1] : 'not available'}</b>. Live scores are on the <a href="index.html">Today</a> page.</p>` : '';
-  const story = `<section class="mx-card mx-story" id="story"><h2>${st == 'post' ? 'What we said before kick-off' : 'The story of this game'}</h2>${(M.angle.story.filter(Boolean).length > 1 && st != 'post' ? M.angle.story.filter(Boolean).slice(1) : M.angle.story.filter(Boolean)).map((x) => `<p>${x.replace(/\s+/g, ' ').trim()}</p>`).join('')}${M.also.length ? `<p class="mx-also"><b>Also worth knowing:</b> ${M.also.map((x) => esc(x.tag)).join(' · ')}.</p>` : ''}</section>`;
+  const story = `<section class="mx-card mx-story" id="story"><h2>${st == 'post' ? 'Reconstructed match context' : 'The story of this game'}</h2>${(M.angle.story.filter(Boolean).length > 1 && st != 'post' ? M.angle.story.filter(Boolean).slice(1) : M.angle.story.filter(Boolean)).map((x) => `<p>${x.replace(/\s+/g, ' ').trim()}</p>`).join('')}${M.also.length ? `<p class="mx-also"><b>Also worth knowing:</b> ${M.also.map((x) => esc(x.tag)).join(' · ')}.</p>` : ''}</section>`;
   // module order depends on the angle
-  const ORD = { summit: ['table', 'h2h', 'form', 'prob', 'goals'], sixpointer: ['table', 'form', 'goals', 'prob', 'h2h'], marketvstable: ['prob', 'table', 'form', 'h2h', 'goals'], goals: ['goals', 'prob', 'h2h', 'table', 'form'], 'h2h-goals': ['h2h', 'goals', 'prob', 'table', 'form'], tight: ['goals', 'table', 'form', 'prob', 'h2h'], 'h2h-owner': ['h2h', 'prob', 'form', 'table', 'goals'], 'h2h-draws': ['h2h', 'prob', 'form', 'table', 'goals'], coinflip: ['prob', 'h2h', 'form', 'table', 'goals'], draw: ['prob', 'form', 'h2h', 'table', 'goals'], banker: ['prob', 'table', 'form', 'h2h', 'goals'], attackdefence: ['table', 'goals', 'form', 'prob', 'h2h'] };
-  const order = ORD[M.angle.id] || (M.angle.id.startsWith('streak') || M.angle.id.startsWith('unbeaten') || M.angle.id.startsWith('slump') ? ['form', 'table', 'prob', 'h2h', 'goals'] : ['prob', 'table', 'form', 'h2h', 'goals']);
-  const ID = { prob: 'odds', table: 'table', form: 'form', h2h: 'h2h', goals: 'goals' }, LB = { prob: 'Odds', table: 'Table', form: 'Form', h2h: 'H2H', goals: 'Goals' };
+  const ORD = { summit: ['table', 'h2h', 'form', 'formComparison', 'prob', 'goals'], sixpointer: ['table', 'form', 'formComparison', 'goals', 'prob', 'h2h'], marketvstable: ['prob', 'table', 'form', 'formComparison', 'h2h', 'goals'], goals: ['goals', 'prob', 'h2h', 'table', 'form', 'formComparison'], 'h2h-goals': ['h2h', 'goals', 'prob', 'table', 'form', 'formComparison'], tight: ['goals', 'table', 'form', 'formComparison', 'prob', 'h2h'], 'h2h-owner': ['h2h', 'prob', 'form', 'formComparison', 'table', 'goals'], 'h2h-draws': ['h2h', 'prob', 'form', 'formComparison', 'table', 'goals'], coinflip: ['prob', 'h2h', 'form', 'formComparison', 'table', 'goals'], draw: ['prob', 'form', 'formComparison', 'h2h', 'table', 'goals'], banker: ['prob', 'table', 'form', 'formComparison', 'h2h', 'goals'], attackdefence: ['table', 'goals', 'form', 'formComparison', 'prob', 'h2h'] };
+  const order = ORD[M.angle.id] || (M.angle.id.startsWith('streak') || M.angle.id.startsWith('unbeaten') || M.angle.id.startsWith('slump') ? ['form', 'formComparison', 'table', 'prob', 'h2h', 'goals'] : ['prob', 'table', 'form', 'formComparison', 'h2h', 'goals']);
+  const ID = { prob: 'odds', table: 'table', form: 'form', formComparison: 'form-comparison', h2h: 'h2h', goals: 'goals' }, LB = { prob: 'Odds', table: 'Table', form: 'Form', formComparison: 'Form comparison', h2h: 'H2H', goals: 'Goals' };
   const jump = [['verdict', 'Call'], ...(st == 'post' ? [['report', 'Report']] : []), ['story', 'Story'], ...order.filter((k) => mod[k]).map((k) => [ID[k], LB[k]])];
   const nav = `<nav class="mx-jump" aria-label="Jump to">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>`;
   const share = `<section class="mx-card"><h2>Share this ${st == 'post' ? 'report' : 'preview'}</h2><p><a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(h + ' vs ' + a + (st == 'post' ? ' ' + m.sc[0] + '-' + m.sc[1] : ' prediction') + ' ' + SITE + '/' + file)}" target="_blank" rel="noopener">WhatsApp</a> <a class="btn alt" href="https://t.me/share/url?url=${encodeURIComponent(SITE + '/' + file)}" target="_blank" rel="noopener">Telegram</a></p></section>`;
   const more = `<section class="mx-card"><h2>More on this game</h2><p>${L.slug ? `All <a href="${L.slug}-predictions.html">${esc(L.name)} predictions</a> · ` : ''}${c.tlink(h)} · ${c.tlink(a)} · <a href="ai-betting-assistant.html">AI slip builder</a> · <a href="how-to-read-football-odds.html">How to read the odds</a></p></section>`;
-  const body = `<div class="mx">${verdict}${steps}${live}${nav}${st == 'post' ? report : ''}${story}${st == 'post' ? '' : picksList}${order.map((k) => mod[k]).join('')}${st == 'post' ? picksList : mod.change}${share}${more}</div>`;
+  const body = `<div class="mx">${verdict}${steps}${live}${nav}${st == 'post' ? report : ''}${story}${st == 'post' ? '' : picksList}${order.map((k) => mod[k]).join('')}${st == 'post' ? picksList : mod.change}${c.evidenceIndex ? renderEvidence(m,c.evidenceIndex) : ''}${c.scoreModelIndex ? renderGoalModel(m,c.scoreModelIndex) : ''}${renderMatchContext(c)}${share}${more}</div>`;
   return body;
 }

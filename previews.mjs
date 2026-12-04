@@ -50,7 +50,34 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
   const tests = LG.map((L) => [L, leagueTest(L)]), leagueOf = (m) => tests.find(([, t]) => t(m))?.[0];
   const rowOf = (L, team) => { const k = teamKey(team); return k ? TABLES[L.slug]?.rows?.find((r) => teamKey(r.team) == k || teamKey(r.full || '') == k) || null : null; };
   const done = Object.entries(snaps).flatMap(([d, ms]) => ms.filter(settled).map((m) => ({ ...m, day: d }))).sort((a, b) => Date.parse(b.d) - Date.parse(a.d));
-  const formOf = (team, before = Infinity) => { const k = teamKey(team), out = []; for (const m of done) { if (Date.parse(m.d) >= before) continue; const hk = teamKey(m.h) == k, ak = teamKey(m.a) == k; if (!hk && !ak) continue; const [g, c] = hk ? m.sc : [m.sc[1], m.sc[0]]; out.push({ r: g > c ? 'W' : g < c ? 'L' : 'D', s: m.sc[0] + '–' + m.sc[1], opp: hk ? m.a : m.h, ha: hk ? 'H' : 'A', d: m.d }); if (out.length >= 5) break; } return out; };
+  // Use the combined verified results store as well as daily snapshots. Older completed
+  // games can exist in results.json without a matching recent daily snapshot; omitting
+  // them made historical match previews look as if a team had no recent form.
+  const formRecords = new Map();
+  for (const r of RESV) {
+    if (!Array.isArray(r) || r.length < 5 || !/^\d{4}-\d{2}-\d{2}$/.test(String(r[0])) || !Number.isFinite(Number(r[3])) || !Number.isFinite(Number(r[4]))) continue;
+    const key = `${r[0]}|${teamKey(r[1])}|${teamKey(r[2])}`;
+    formRecords.set(key, { date: r[0], h: r[1], a: r[2], sc: [Number(r[3]), Number(r[4])], precise: false });
+  }
+  for (const m of done) {
+    const date = String(m.d).slice(0, 10), key = `${date}|${teamKey(m.h)}|${teamKey(m.a)}`;
+    formRecords.set(key, { date, d: m.d, h: m.h, a: m.a, sc: m.sc, precise: true });
+  }
+  const completedForForm = [...formRecords.values()].sort((a, b) => (b.d || b.date).localeCompare(a.d || a.date));
+  const formOf = (team, before = Infinity) => {
+    const k = teamKey(team), out = [], beforeDate = Number.isFinite(before) ? new Date(before).toISOString().slice(0, 10) : '9999-99-99';
+    for (const m of completedForForm) {
+      // Date-only historical records are excluded on the fixture date to avoid using
+      // an event whose kick-off ordering cannot be established. Timestamped snapshots
+      // retain the stricter exact-time comparison.
+      if (m.precise ? Date.parse(m.d) >= before : m.date >= beforeDate) continue;
+      const hk = teamKey(m.h) === k, ak = teamKey(m.a) === k; if (!hk && !ak) continue;
+      const [g, c] = hk ? m.sc : [m.sc[1], m.sc[0]];
+      out.push({ r: g > c ? 'W' : g < c ? 'L' : 'D', s: m.sc[0] + '–' + m.sc[1], opp: hk ? m.a : m.h, ha: hk ? 'H' : 'A', d: m.d || `${m.date}T12:00:00Z` });
+      if (out.length >= 5) break;
+    }
+    return out;
+  };
   const formHtml = (team, before) => { const f = formOf(team, before); return `<li><b>${esc(team)}:</b> ${f.length ? f.map((x) => `<span class="fm ${x.r}">${x.r}</span> ${x.s} ${x.ha == 'H' ? 'v' : 'at'} ${esc(x.opp)} (${sd(x.d)})`).join(' · ') : 'no finished games tracked yet'}</li>`; };
 
   const picksOf = (m) => KEYS.map((k) => [k, pick(m, k)]).filter(([k, p]) => p && p.od && p.c >= MIN[k]);
@@ -66,6 +93,24 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
       const file = `prediction-${slug(m.h)}-vs-${slug(m.a)}-${d}.html`; if (matchFile[m.id]) continue;
       const it = { m, L, d, file, idx }; items.push(it); matchFile[m.id] = file; if (L0) (byLeague[L0.slug] ??= []).push(it);
     }
+  }
+  // Rebuild the explicitly approved historical match-report allow-list even when a
+  // fixture falls outside the rolling preview window. Otherwise the generator would
+  // preserve an older HTML file and silently leave approved pages without current
+  // source-template improvements. Only registered files are added; this does not
+  // expand the general match-page generation window or indexation policy.
+  const generatedMatchFiles = new Set(items.map((x) => x.file));
+  for (const approved of MATCH_INDEXATION_REGISTER.pages) {
+    if (generatedMatchFiles.has(approved.file)) continue;
+    const date = approved.file.match(/-(\d{4}-\d{2}-\d{2})\.html$/)?.[1];
+    if (!date) continue;
+    const match = (snaps[date] || []).find((m) => `prediction-${slug(m.h)}-vs-${slug(m.a)}-${date}.html` === approved.file && settled(m));
+    if (!match || !okOdds(match.o)) continue;
+    const L0 = leagueOf(match);
+    if (!L0 || `${L0.slug}-predictions.html` !== approved.leaguePage) continue;
+    const it = { m: match, L: L0, d: date, file: approved.file, idx: true };
+    items.push(it); generatedMatchFiles.add(approved.file); matchFile[match.id] = approved.file;
+    (byLeague[L0.slug] ??= []).push(it);
   }
   const teamFile = {};
   for (const L of LG) for (const r of TABLES[L.slug]?.rows || []) { const k = teamKey(r.team); if (!k || teamFile[k]) continue; teamFile[k] = { file: `team-${slug(r.team)}.html`, L, r }; }

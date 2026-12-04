@@ -615,6 +615,12 @@ function leagueWriteup(L, t, fx) {
   if (r.length >= 2) {
     const [a, c, d] = r, gap = a.pts - c.pts, atk = [...r].sort((x, y) => y.gf - x.gf)[0], def = [...r].sort((x, y) => x.ga - y.ga)[0];
     p.push(`<p>${esc(a.team)} lead the ${name}${L.cup ? ' league phase' : ''} on ${a.pts} points from ${a.p} games${gap > 0 ? `, ${gap} point${gap == 1 ? '' : 's'} ahead of ${esc(c.team)}` : `, level on points with ${esc(c.team)}`} (${c.pts} points).${d ? ` ${esc(d.team)} are third on ${d.pts}.` : ''} ${esc(atk.team)} have scored the most goals (${atk.gf}) and ${esc(def.team)} have conceded the fewest (${def.ga}).</p>`);
+    const rate = (x, key) => Number(x[key] || 0) / Math.max(1, Number(x.p || 0));
+    const attackRate = [...r].sort((x, y) => rate(y, 'gf') - rate(x, 'gf'))[0];
+    const defenceRate = [...r].sort((x, y) => rate(x, 'ga') - rate(y, 'ga'))[0];
+    const fifth = r[Math.min(4, r.length - 1)], topFiveGap = a.pts - fifth.pts;
+    const tableSignals = `<h2>What the current ${name} table tells us</h2><p>${esc(attackRate.team)} have the strongest scoring rate among the listed clubs at ${rate(attackRate, 'gf').toFixed(2)} goals per game (${attackRate.gf} in ${attackRate.p}). ${esc(defenceRate.team)} have the lowest goals-conceded rate at ${rate(defenceRate, 'ga').toFixed(2)} per game (${defenceRate.ga} in ${defenceRate.p}). ${r.length >= 5 ? `The top five span ${topFiveGap} points from first to fifth, which gives a snapshot of how tightly packed the upper part of this table is.` : `The current table contains ${r.length} listed clubs, so this comparison is limited to the available rows.`}</p>`;
+    p.push(tableSignals);
   }
   p.push(`<p>${noOdds ? noOddsClosing : closings[pickVariant(L.slug + 'close' + dstr(0), closings.length)]}</p>`);
   return `<div class="prose"><h2>${name} predictions and betting tips</h2>${p.join('')}</div>`;
@@ -625,7 +631,35 @@ const RESL = Object.values(RES), ALLAVG = RESL.length ? RESL.reduce((t, r) => t 
 function leagueGoals(L, t) {
   const rows = t?.rows || [], set = new Set(rows.flatMap((r) => [teamKey(r.team), teamKey(r.full || '')]).filter(Boolean)), name = esc(L.name);
   const ms = RESL.filter((r) => set.has(teamKey(r[1])) && set.has(teamKey(r[2])));
-  const n = ms.length; if (n < 20) return { html: '', faq: [], n };
+  const n = ms.length;
+  if (n < 5) return { html: '', faq: [], n };
+
+  const dates = ms.map((r) => r[0]).filter(Boolean).sort();
+  const sampleWindow = dates.length ? `${dates[0]} to ${dates[dates.length - 1]}` : 'dates unavailable';
+  const recentByTeam = rows.map((teamRow) => {
+    const key = teamKey(teamRow.team);
+    const games = ms.filter((r) => teamKey(r[1]) === key || teamKey(r[2]) === key)
+      .sort((a, b) => b[0].localeCompare(a[0])).slice(0, 5).map((r) => {
+        const home = teamKey(r[1]) === key, gf = home ? r[3] : r[4], ga = home ? r[4] : r[3];
+        return { date: r[0], opponent: home ? r[2] : r[1], venue: home ? 'H' : 'A', gf, ga, result: gf > ga ? 'W' : gf < ga ? 'L' : 'D', points: gf > ga ? 3 : gf === ga ? 1 : 0 };
+      });
+    if (games.length < 3) return null;
+    const w = games.filter((g) => g.result === 'W').length, d = games.filter((g) => g.result === 'D').length, l = games.length - w - d;
+    const points = games.reduce((sum, g) => sum + g.points, 0), gf = games.reduce((sum, g) => sum + g.gf, 0), ga = games.reduce((sum, g) => sum + g.ga, 0);
+    return { team: teamRow.team, position: teamRow.pos, games, w, d, l, points, gf, ga, ppg: points / games.length };
+  }).filter(Boolean);
+  const recentLeaders = [...recentByTeam].sort((a, b) => b.ppg - a.ppg || (b.gf - b.ga) - (a.gf - a.ga)).slice(0, 8);
+  const recentFormHtml = recentLeaders.length ? `<h2>Recent league form: last tracked games</h2><p>This compares each listed club’s most recent completed results in our records, rather than relying on the season table alone. It uses up to five league results per team; shorter samples are labelled by their actual game count.</p><div class="sc"><table><thead><tr><th>Club</th><th>Recent W-D-L</th><th>Points</th><th>Goals</th><th>Points/game</th></tr></thead><tbody>${recentLeaders.map((x) => `<tr><td>${esc(x.team)} <small>#${x.position}</small></td><td>${x.w}-${x.d}-${x.l}</td><td>${x.points}/${x.games.length * 3}</td><td>${x.gf}-${x.ga}</td><td>${x.ppg.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><p>${esc(recentLeaders[0].team)} leads this recent-form comparison with ${recentLeaders[0].points} points from ${recentLeaders[0].games.length} tracked games. This is a short-run snapshot, not a forecast of the next fixture.</p>` : '';
+  const recentResults = [...ms].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 8);
+  const recentResultsHtml = recentResults.length ? `<h2>Latest results in our ${name} sample</h2><div class="sc"><table><thead><tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th></tr></thead><tbody>${recentResults.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${r[3]}–${r[4]}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>` : '';
+
+  // Smaller competitions still get useful, clearly bounded recent-result information.
+  // Do not publish unstable league-wide percentages until the sample reaches 20 games.
+  if (n < 20) {
+    const html = `<div class="prose"><h2>${name}: recent tracked results</h2><p>Our records contain ${n} completed matches involving clubs in the current ${name} table, covering ${sampleWindow}. This is enough to show the latest results and a short form comparison where at least three games are available, but not enough for our league-wide goal and market-rate summary. We withhold those percentages until the sample reaches 20 matches.</p>${recentFormHtml}${recentResultsHtml}<p class="mut">This is a partial results sample, not a complete official league record. Missing results are not counted as losses.</p></div>`;
+    return { html, faq: [], n };
+  }
+
   const c = (f) => ms.filter(f).length, P = (x) => Math.round((x / n) * 100), tg = ms.reduce((a, r) => a + r[3] + r[4], 0), avg = tg / n;
   const hw = c((r) => r[3] > r[4]), dr = c((r) => r[3] == r[4]), aw = n - hw - dr, o15 = c((r) => r[3] + r[4] >= 2), o25 = c((r) => r[3] + r[4] >= 3), o35 = c((r) => r[3] + r[4] >= 4), bt = c((r) => r[3] > 0 && r[4] > 0), z = c((r) => r[3] + r[4] == 0);
   const hg = ms.reduce((a, r) => a + r[3], 0) / n, ag = ms.reduce((a, r) => a + r[4], 0) / n;
@@ -638,7 +672,7 @@ function leagueGoals(L, t) {
   if (P(bt) >= 55) mk.push(`Both teams scored in ${P(bt)}% of games, so BTTS “Yes” has suited this league.`); else if (P(bt) <= 45) mk.push(`Both teams scored in just ${P(bt)}% of games, so one-sided scorelines are common and BTTS “No” deserves a look.`); else mk.push(`BTTS landed in ${P(bt)}% of games, close to an even call.`);
   const homeNote = P(hw) >= 47 ? `Home advantage is strong: home teams won ${P(hw)}% of games.` : P(hw) <= 38 ? `Home advantage is weak here: home teams won only ${P(hw)}% of games, with away sides taking ${P(aw)}%.` : `Home teams won ${P(hw)}% of games, which is about what you’d expect.`;
   const lowN = n < 60 ? ` The sample is still small, so treat every percentage as an early guide.` : '';
-  const html = `<div class="prose"><h2>${name} goals and results profile</h2><p>We hold ${n} ${name} results between clubs in the current table. They produced ${tg} goals, an average of ${avg.toFixed(2)} per game. ${rel}</p><div class="sc"><table><thead><tr><th>Stat</th><th>${name}</th></tr></thead><tbody><tr><td>Over 1.5 goals</td><td>${P(o15)}%</td></tr><tr><td>Over 2.5 goals</td><td>${P(o25)}%</td></tr><tr><td>Over 3.5 goals</td><td>${P(o35)}%</td></tr><tr><td>Both teams to score</td><td>${P(bt)}%</td></tr><tr><td>Home win / draw / away win</td><td>${P(hw)}% / ${P(dr)}% / ${P(aw)}%</td></tr><tr><td>Goalless draws</td><td>${z}</td></tr></tbody></table></div><h2>Which markets fit ${name}?</h2><p>${mk.join(' ')}${lowN}</p><h2>Home advantage and the draw</h2><p>${homeNote} Draws ended ${P(dr)}% of games. Home sides scored ${hg.toFixed(2)} a game and away sides ${ag.toFixed(2)}. ${P(dr) >= 28 ? `With that many draws, double chance and draw no bet are worth comparing with the plain 1X2 price.` : `Draws are not especially common, so the 1X2 market is rarely a lottery on the middle result.`}</p><h2>Extremes from the games we hold</h2><p>The highest-scoring game was ${esc(top[1])} ${top[3]}–${top[4]} ${esc(top[2])} (${top[0]}), and the biggest margin came in ${esc(big[1])} ${big[3]}–${big[4]} ${esc(big[2])} (${big[0]}). ${z ? `${z} game${z == 1 ? '' : 's'} finished 0–0.` : 'None finished 0–0.'}</p><p class="mut">Want the same idea for another league or a market? See the <a href="over-under-goals-betting-explained.html">over/under goals guide</a> and the <a href="how-it-works.html">methodology</a>.</p></div>`;
+  const html = `<div class="prose"><h2>${name} goals and results profile</h2><p>We hold ${n} ${name} results between clubs in the current table, covering ${sampleWindow}. They produced ${tg} goals, an average of ${avg.toFixed(2)} per game. ${rel} These are the results available in our records, not a claim of a complete official league database.</p>${recentFormHtml}${recentResultsHtml}<div class="sc"><table><thead><tr><th>Stat</th><th>${name}</th></tr></thead><tbody><tr><td>Over 1.5 goals</td><td>${P(o15)}%</td></tr><tr><td>Over 2.5 goals</td><td>${P(o25)}%</td></tr><tr><td>Over 3.5 goals</td><td>${P(o35)}%</td></tr><tr><td>Both teams to score</td><td>${P(bt)}%</td></tr><tr><td>Home win / draw / away win</td><td>${P(hw)}% / ${P(dr)}% / ${P(aw)}%</td></tr><tr><td>Goalless draws</td><td>${z}</td></tr></tbody></table></div><h2>Which markets fit ${name}?</h2><p>${mk.join(' ')}${lowN}</p><h2>Home advantage and the draw</h2><p>${homeNote} Draws ended ${P(dr)}% of games. Home sides scored ${hg.toFixed(2)} a game and away sides ${ag.toFixed(2)}. ${P(dr) >= 28 ? `With that many draws, double chance and draw no bet are worth comparing with the plain 1X2 price.` : `Draws are not especially common, so the 1X2 market is rarely a lottery on the middle result.`}</p><h2>Extremes from the games we hold</h2><p>The highest-scoring game was ${esc(top[1])} ${top[3]}–${top[4]} ${esc(top[2])} (${top[0]}), and the biggest margin came in ${esc(big[1])} ${big[3]}–${big[4]} ${esc(big[2])} (${big[0]}). ${z ? `${z} game${z == 1 ? '' : 's'} finished 0–0.` : 'None finished 0–0.'}</p><p class="mut">Want the same idea for another league or a market? See the <a href="over-under-goals-betting-explained.html">over/under goals guide</a> and the <a href="how-it-works.html">methodology</a>.</p></div>`;
   const faq = [[`How many goals are scored in the ${L.name}?`, `${avg.toFixed(2)} per game across the ${n} results we hold. Over 2.5 landed ${P(o25)}% of the time.`], [`Does BTTS land often in the ${L.name}?`, `Both teams scored in ${P(bt)}% of the ${n} games we track.`], [`How much does home advantage matter in the ${L.name}?`, `Home teams won ${P(hw)}%, draws were ${P(dr)}% and away teams won ${P(aw)}% of the games we hold.`]];
   return { html, faq, n };
 }
