@@ -9,6 +9,9 @@ import { bannerHtml } from './manual.mjs';
 import { jackpotRounds } from './jackpot-round.mjs';
 import { teamKey } from './teams.js';
 import { evaluateFixtureQuality, applyConfidenceGate } from './data-quality-gate.mjs';
+import { loadApprovedMatchPages, applyApprovedMatchIndexation } from './match-indexation-governance.mjs';
+const MATCH_INDEXATION_REGISTER = loadApprovedMatchPages(process.cwd());
+const APPROVED_MATCH_PAGES = new Set(MATCH_INDEXATION_REGISTER.pages.map((x) => x.file));
 const BUILD = resolveAssetVersion(process.cwd());
 const SITE = (process.env.SITE_URL || 'https://zurepick.com').replace(/\/$/, '');
 const dstr = (o) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(Date.now() + o * 864e5));
@@ -297,7 +300,7 @@ ${file == 'index.html' ? (PV.potdHero?.() || '') : ''}${o.pre || ''}${topHtml}${
 <nav class="tabbar" aria-label="Quick navigation">${[['index.html','Today','◉'],['live.html','Live','●'],['2-odds-predictions.html','Slips','✦'],['ai-betting-assistant.html','AI','◈'],['leagues.html','Leagues','▦'],['guides.html','Guides','☰']].map(([h,t,i])=>`<a href="${h}"${(h==file||(t=='Slips'&&/^(\d-odds|single-shot)/.test(file)))?' aria-current="page"':''}><i>${i}</i><span>${t}</span></a>`).join('')}</nav>
 <script>document.addEventListener('click',function(e){document.querySelectorAll('details.bt[open],details.mm[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>
 ${o.scripts || ''}<script type="module" src="ticker.js?v=${BUILD}"></script>${b ? '<script src="api-config.js"></script><script type="module" src="app.js?v=' + BUILD + '"></script>' : ''}${o.cta ? `<script>(()=>{const e=document.getElementById('aiType');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const P=['Build me a 3 odds slip for tomorrow','2 odds, today’s games only','Shuffle me something bolder','Is there a safe-ish 5 odds today?'];let i=0,j=0,d=0;(function t(){const s=P[i];j+=d?-1:1;e.textContent=s.slice(0,j);let w=d?24:46;if(!d&&j===s.length){d=1;w=1500}else if(d&&j===0){d=0;i=(i+1)%P.length;w=380}setTimeout(t,w)})()})();</script>` : ''}</body></html>`;
-  fs.writeFileSync(file, html.replace(/href="index\.html"/g, 'href="./"')); if (!o.noindex && !/^prediction-/.test(file)) PAGES.push(file);
+  fs.writeFileSync(file, html.replace(/href="index\.html"/g, 'href="./"')); if (!o.noindex && (!/^prediction-/.test(file) || APPROVED_MATCH_PAGES.has(file))) PAGES.push(file);
 }
 
 let PV = { linksFor: () => '', featured: () => '', write() {} };
@@ -443,6 +446,13 @@ page('football-betting-glossary.html', { title: 'Football Betting Glossary: 20+ 
   faq: [['What does BTTS mean in betting?', 'Both teams to score. It wins when each side scores at least once.'], ['What are decimal odds?', 'The total return per 1 staked, stake included. Odds of 2.00 return 2.']] });
 // Previews, team pages, archive, weekly review
 PV.write();
+
+// Promote only reviewed, completed match reports that still pass the strict quality gate.
+// All other prediction pages remain noindex and are excluded from the sitemap.
+const matchIndexationReport = applyApprovedMatchIndexation(process.cwd(), { today: dstr(0), origin: SITE });
+const INDEXED_MATCH_PAGES = new Set(matchIndexationReport.indexed.map((x) => x.file));
+for (const item of matchIndexationReport.indexed) if (!PAGES.includes(item.file)) PAGES.push(item.file);
+console.log(`Match indexation pilot: ${matchIndexationReport.indexedCount} indexed, ${matchIndexationReport.withheldCount} withheld.`);
 
 // Longer, market-specific writing for each market page (unique per market, with live 30-day numbers added from our own results).
 const MKTX = {
@@ -726,6 +736,6 @@ if (!PAGES.includes('ai-betting-assistant.html')) PAGES.push('ai-betting-assista
 for (const file of ['pick-lab.html']) {
   if (fs.existsSync(file) && isIndexableSelfCanonicalHtml(fs.readFileSync(file, 'utf8'), file, SITE) && !PAGES.includes(file)) PAGES.push(file);
 }
-fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && !/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p)).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && (!/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p) || INDEXED_MATCH_PAGES.has(p))).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', PAGES.length, 'pages; history', HV.length, 'matches');

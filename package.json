@@ -78,8 +78,9 @@
     "test:phase-VI-D": "npm run test:serp-intelligence && npm run audit:serp-intelligence",
     "audit:search-performance": "node search-performance.mjs",
     "test:search-performance": "node --test test-search-performance.mjs",
-    "test:phase-VI-E": "npm run test:search-performance",
-    "test:phase-VI-DE": "npm run test:serp-intelligence && npm run test:search-performance && npm run test:release-corrections",
-    "test:release-corrections": "node --test test-release-corrections.mjs"
+    "test:phase-VI-E": "npm run test:search-performance && npm run test:match-indexation",
+    "test:phase-VI-DE": "npm run test:serp-intelligence && npm run test:search-performance && npm run test:match-indexation && npm run test:release-corrections",
+    "test:release-corrections": "node --test test-release-corrections.mjs",
+    "test:match-indexation": "node --test test-match-indexation-governance.mjs"
   }
 }

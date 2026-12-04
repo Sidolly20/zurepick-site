@@ -59,6 +59,8 @@ jobs:
       - run: npm run audit:feed-reliability
       - run: npm run audit:data-quality
       - run: npm run audit:seo
+      - run: npm run audit:crawl-indexing
+      - run: npm run audit:page-quality
       # Keep the recovered SERP, Search Console and release-governance checks in the scheduled publishing gate.
       - run: npm run test:phase-VI-DE
       - run: npm run audit:organic-growth

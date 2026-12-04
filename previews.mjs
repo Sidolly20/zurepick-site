@@ -1,20 +1,28 @@
+import {atomicJsonText,readJson} from './storage.mjs';
 // Match previews, team pages, results archive and weekly review: all built from the site's own data (odds, tables, tracked results).
 import fs from 'node:fs';
 import { MK, MIN, MINOD, pick, won, settled, esc, hm, board, logoImg, emblemOf } from './render.js';
 import { teamKey, sameTeam } from './teams.js';
 import { matchModel, renderMatch } from './matchpage.mjs';
+import { goalIndex } from './goal-model.mjs';
+import { buildEvidenceIndex } from './match-evidence.mjs';
 import { potdCopy, shortDay } from './page-copy.mjs';
+import { buildTeamResultIndex, renderTeamIntelligence } from './team-intelligence.mjs';
+import { loadApprovedMatchPages, assessMatchPage } from './match-indexation-governance.mjs';
+
+const MATCH_INDEXATION_REGISTER = loadApprovedMatchPages(process.cwd());
+const APPROVED_MATCH_PAGES = new Set(MATCH_INDEXATION_REGISTER.pages.map((x) => x.file));
 
 // Only 30 big-club team pages are indexed (stable list, so pages never flip in and out of the index).
 // Every other team page stays crawlable but is noindex, follow and out of the sitemap.
 export const TOP_TEAM_PAGES = new Set(['team-arsenal.html', 'team-aston-villa.html', 'team-chelsea.html', 'team-liverpool.html', 'team-man-city.html', 'team-man-united.html', 'team-tottenham.html', 'team-everton.html', 'team-real-madrid.html', 'team-sevilla-fc.html', 'team-valencia.html', 'team-athletic.html', 'team-dortmund.html', 'team-leverkusen.html', 'team-rb-leipzig.html', 'team-stuttgart.html', 'team-inter.html', 'team-juventus.html', 'team-milan.html', 'team-napoli.html', 'team-roma.html', 'team-atalanta.html', 'team-lazio.html', 'team-psg.html', 'team-monaco.html', 'team-ajax.html', 'team-psv.html', 'team-porto.html', 'team-galatasaray.html', 'team-fenerbahce.html']);
-// Individual match pages (prediction-*.html) and dated archive pages (predictions-DATE, weekly-review-DATE, week-in-review-DATE)
-// are temporary: they must never be indexed.
-// The build only rewrites recent days, so every older match page is normalised to noindex, follow here.
+// Individual match pages default to noindex. Only completed reports on the reviewed allow-list
+// can retain indexability; dated archive pages remain noindex. The build preserves this allow-list.
 // robots.txt must keep allowing these pages, otherwise Googlebot cannot crawl them and never sees the noindex.
 for (const f of fs.readdirSync('.')) {
   if (!/^(prediction-.*|predictions-\d{4}-\d\d-\d\d|weekly-review-\d{4}-\d\d-\d\d|week-in-review-\d{4}-\d\d-\d\d)\.html$/.test(f) && !(/^team-.*\.html$/.test(f) && !TOP_TEAM_PAGES.has(f))) continue;
   const s = fs.readFileSync(f, 'utf8');
+  if (/^prediction-/.test(f) && APPROVED_MATCH_PAGES.has(f)) continue;
   const t = s.replace(/<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">');
   if (t !== s) fs.writeFileSync(f, t);
 }
@@ -31,6 +39,9 @@ const KEYS = ['o', 'dc', 'ou', 'o15', 'o35', 'bt'];
 
 export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SITE, RES = {} }) {
   const RESV = Object.values(RES);
+  const teamResultIndex = buildTeamResultIndex(RES);
+  const evidenceIndex = buildEvidenceIndex(RES);
+  const scoreModelIndex = goalIndex(RES);
   const today = dstr(0);
   let H2H = {}; try { H2H = JSON.parse(fs.readFileSync('data/h2h.json', 'utf8')); } catch {}
   const h2hFor = (h, a, before = '9999') => { const e = H2H[[teamKey(h), teamKey(a)].sort().join('|')] || Object.values(H2H).find((x) => (sameTeam(x.names[0], h) && sameTeam(x.names[1], a)) || (sameTeam(x.names[0], a) && sameTeam(x.names[1], h))); if (!e || !e.list?.length) return null; const rows = e.list.filter((r) => r[0] < before).map(([d, hn, an, hs, as]) => { const homeIsH = sameTeam(hn, h); return { d, hn, an, hs, as, g: homeIsH ? hs : as, c: homeIsH ? as : hs }; }); if (!rows.length) return null; return { rows, n: rows.length, hw: rows.filter((r) => r.g > r.c).length, aw: rows.filter((r) => r.g < r.c).length, dr: rows.filter((r) => r.g == r.c).length, avg: rows.reduce((s, r) => s + r.hs + r.as, 0) / rows.length, o25: rows.filter((r) => r.hs + r.as >= 3).length, bt: rows.filter((r) => r.hs > 0 && r.as > 0).length }; };
@@ -68,7 +79,16 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
 
   const api = {
     map: matchFile,
-    linksFor(L) { const l = upcoming(byLeague[L.slug] || []).slice(0, 12); return l.length ? `<div class="prose"><h2>${esc(L.name)} match previews</h2><ul class="pl">${l.map(link).join('')}</ul></div>` : ''; },
+    linksFor(L) {
+      const l = upcoming(byLeague[L.slug] || []).slice(0, 12);
+      const reports = MATCH_INDEXATION_REGISTER.pages.filter((x) => {
+        if (x.leaguePage !== `${L.slug}-predictions.html` || !fs.existsSync(x.file) || !fs.existsSync(x.leaguePage)) return false;
+        return assessMatchPage(fs.readFileSync(x.file, 'utf8'), x.file, { today, leaguePageHtml: fs.readFileSync(x.leaguePage, 'utf8') }).eligible;
+      }).slice(0, 4);
+      const previewBlock = l.length ? `<h2>${esc(L.name)} match previews</h2><ul class="pl">${l.map(link).join('')}</ul>` : '';
+      const reportBlock = reports.length ? `<h2>Recent completed ${esc(L.name)} match reports</h2><ul class="pl">${reports.map((x) => `<li><a href="${x.file}">${esc(x.title)}</a> <small>${esc(x.date)}</small></li>`).join('')}</ul>` : '';
+      return previewBlock || reportBlock ? `<div class="prose">${previewBlock}${reportBlock}</div>` : '';
+    },
     // ---- homepage modules ----
     pulse() {
       const ms = snaps[today] || [], tips = ms.filter((m) => KEYS.some((k) => { const q = pick(m, k); return q && !q.model && q.c >= MIN[k]; })).length;
@@ -113,7 +133,7 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
   };
 
   // pre-kick-off table snapshots, so a finished game's report shows the table as it stood BEFORE the match
-  const PMF = 'data/prematch.json'; let PM = {}; try { PM = JSON.parse(fs.readFileSync(PMF, 'utf8')); } catch {}
+  const PMF = 'data/prematch.json'; let PM = readJson(PMF, {});
   let FORMJ = {}; try { FORMJ = JSON.parse(fs.readFileSync('data/form.json', 'utf8')).teams || {}; } catch {}
   const FK = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w && !['fc', 'cf', 'sc', 'ac', 'afc', 'the', 'club', 'de', 'sk', 'fk', 'cd', 'ud', 'ca', 'fa'].includes(w)).sort().join(' ');
   const snapRow = (r) => ({ pos: r.pos, pts: r.pts, p: r.p, w: r.w, d: r.d, l: r.l, gf: r.gf, ga: r.ga, gd: r.gd });
@@ -133,10 +153,10 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     let formH = formOf(h, before), formA = formOf(a, before), guided = false;
     if (state == 'pre') { if (formH.length < 3 && guide(h).length >= 3) { formH = guide(h); guided = true; } if (formA.length < 3 && guide(a).length >= 3) { formA = guide(a); guided = true; } }
     const H = h2hFor(h, a, m.d.slice(0, 10)), ps = picksOf(m);
-    const c = { m, L, hr, ar, H, file, SITE, D: { t }, state, ps, formH, formA, fbH: guided ? 'g' : '', fbA: '', tableNote, tableSize: PM[key]?.n || size, tlink };
+    const c = { m, L, hr, ar, H, file, SITE, D: { t }, state, ps, formH, formA, fbH: guided ? 'g' : '', fbA: '', tableNote, tableSize: PM[key]?.n || size, tlink, evidenceIndex, scoreModelIndex };
     const M = matchModel(c); c.M = M;
     const rich = [hr && ar, H, formH.length >= 3 && formA.length >= 3, M.o25 != null].filter(Boolean).length;
-    const index = false; // match pages are never indexed (noindex, follow) and never listed in sitemap.xml
+    const index = isSet && APPROVED_MATCH_PAGES.has(file); // only completed reports on the reviewed allow-list can be indexed
     const body = renderMatch(c), ag = M.angle, p1 = pick(m, 'o');
     TAGS[file] = { tag: ag.id == 'standard' ? '' : ag.tag, fc: M.fc, fav: M.fav, state };
     const ptxt = ps.length ? `${MK[ps[0][0]].n[ps[0][1].i]} (${ps[0][1].c}%)` : 'no pick clears our quality bar';
@@ -197,7 +217,7 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     const lgAvg = (() => { const g = RESV.reduce((t, x) => t + x[3] + x[4], 0); return RESV.length ? g / RESV.length : 0; })(), deep = teamDeep(team, r, L, nxt, s, lgAvg);
     const next = nxt.length ? `<ul class="pl">${nxt.slice(0, 4).map((it) => { const p = pick(it.m, 'o'); return `<li><a href="${it.file}">${esc(it.m.h)} vs ${esc(it.m.a)}</a> <small>${sd(it.m.d)}, ${hm(it.m.d)}${p && p.od && p.c >= MIN.o ? ` · tip: ${MK.o.n[p.i]} (${p.c}%)` : ''}</small></li>`; }).join('')}</ul>` : '<p>No upcoming game with published odds yet. Check back as bookmakers release prices.</p>';
     page(file, { title: `${team} Prediction: Form, Next Match & Tips`, desc: `${team} predictions: ${ord(r.pos)} in the ${L.name} on ${r.pts} points, recent form, next match odds and free tips. Updated every few minutes.`, h1: `${esc(team)} <em>predictions</em> and form`, lead: `${esc(mood)}: ${ord(r.pos)} on ${r.pts} points from ${r.p} games, with ${r.w} win${r.w == 1 ? '' : 's'}, ${r.d} draw${r.d == 1 ? '' : 's'} and ${r.l} defeat${r.l == 1 ? '' : 's'}. Here’s the next game, the recent form we’ve tracked and what the odds say.`, crumb: team, eyebrow: `${esc(L.name)} · ${esc(TABLES[L.slug].season || '')}`, kp: [[ord(r.pos), 'League position'], [r.pts, 'Points'], [sgn(r.gd), 'Goal difference']],
-      body: `<div class="prose"><h2>Next matches</h2>${next}<h2>Season record</h2><div class="sc"><table><thead><tr><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Pts/game</th></tr></thead><tbody><tr><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td>${sgn(r.gd)}</td><td><b>${r.pts}</b></td><td>${ppg}</td></tr></tbody></table></div><p>That’s ${gpg} goals scored and ${cpg} conceded per game${r.gf / r.p >= 2 ? ', so goals are rarely far away when they play' : r.ga / r.p <= 0.9 ? ', which points to a side that’s hard to break down' : ''}.</p><h2>Recent form we’ve tracked</h2><ul class="fl">${formHtml(team)}</ul>${deep.html}<p>See the full <a href="${L.slug}-predictions.html">${esc(L.name)} table and predictions</a>, or build a slip with the <a href="ai-betting-assistant.html">AI picker</a>.</p></div>`,
+      body: `<div class="prose"><h2>Next matches</h2>${next}<h2>Season record</h2><div class="sc"><table><thead><tr><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Pts/game</th></tr></thead><tbody><tr><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td>${sgn(r.gd)}</td><td><b>${r.pts}</b></td><td>${ppg}</td></tr></tbody></table></div><p>That’s ${gpg} goals scored and ${cpg} conceded per game${r.gf / r.p >= 2 ? ', so goals are rarely far away when they play' : r.ga / r.p <= 0.9 ? ', which points to a side that’s hard to break down' : ''}.</p><h2>Recent form we’ve tracked</h2><ul class="fl">${formHtml(team)}</ul>${deep.html}${renderTeamIntelligence(teamResultIndex, team, today)}<p>See the full <a href="${L.slug}-predictions.html">${esc(L.name)} table and predictions</a>, or build a slip with the <a href="ai-betting-assistant.html">AI picker</a>.</p></div>`,
       faq: [[`Where are ${team} in the ${L.name} table?`, `${team} are ${ord(r.pos)} on ${r.pts} points from ${r.p} games.`], [`When do ${team} play next?`, nxt.length ? `${nxt[0].m.h} vs ${nxt[0].m.a} on ${wd(nxt[0].m.d)} at ${hm(nxt[0].m.d)} WAT.` : 'There is no upcoming game with published odds yet. Check back soon.'], ...deep.faq],
       noindex: deep.n < 6 || !TOP_TEAM_PAGES.has(file),
       ld: [{ '@type': 'SportsTeam', name: team, sport: 'Football' }] });
@@ -237,26 +257,26 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
 
   // ---- pick of the day: today's card, plus a permanent record so results stay visible after midnight ----
   const HF = 'data/potd-history.json';
-  const loadHist = () => { try { return JSON.parse(fs.readFileSync(HF, 'utf8')); } catch { return []; } };
+  const loadHist = () => readJson(HF, []);
   const potdFile = (id) => matchFile[id] || '';
   function updateHist(extra) {
     const hist = loadHist();
     for (const st of extra ? [extra] : []) if (st && st.id && st.date && !hist.some((e) => e.date == st.date)) { const m = (snaps[st.date] || []).find((x) => x.id == st.id); if (m) hist.push({ date: st.date, id: st.id, i: st.i, c: st.c, od: st.od, h: m.h, a: m.a, lg: m.lg || '', d: m.d, file: potdFile(st.id) }); }
     for (const e of hist) { const m = (snaps[e.date] || []).find((x) => x.id == e.id); if (m && settled(m)) { e.sc = m.sc; e.res = won(m, 'o', { i: e.i }) ? 'won' : 'lost'; } if (!e.file && potdFile(e.id)) e.file = potdFile(e.id); }
     hist.sort((x, y) => y.date.localeCompare(x.date));
-    try { fs.writeFileSync(HF, JSON.stringify(hist.slice(0, 400))); } catch {}
+    atomicJsonText(HF, JSON.stringify(hist.slice(0, 400)));
     return hist;
   }
   const badge = (e) => e.res ? `<span class="pr ${e.res == 'won' ? 'w' : 'l'}">${e.res == 'won' ? '✓ Won' : '✗ Lost'} ${e.sc[0]}–${e.sc[1]}</span>` : '';
   let potdNow = null; // today's pick of the day, kept so the home page hero can show it too
   api.potd = (parts = 'all') => {
-    const F = 'data/potd.json'; let st = {}; try { st = JSON.parse(fs.readFileSync(F, 'utf8')); } catch {}
+    const F = 'data/potd.json'; let st = readJson(F, {});
     let hist = updateHist(st.id ? st : null);
     let it = st.date === today ? items.find((x) => x.m.id === st.id) : null;
     if (!it) {
       const cands = (min, od) => items.filter((x) => x.d === today && Date.parse(x.m.d) > Date.now() && (!x.m.st || x.m.st == 'NS')).map((x) => ({ x, p: pick(x.m, 'o') })).filter(({ p }) => p && p.od && p.c >= min && p.od >= od).sort((a, b) => b.p.c - a.p.c);
       const c = cands(65, 1.3)[0] || cands(60, 1.2)[0];
-      if (c) { it = c.x; st = { date: today, id: it.m.id, i: c.p.i, c: c.p.c, od: c.p.od }; try { fs.writeFileSync(F, JSON.stringify(st)); } catch {} hist = updateHist(st); }
+      if (c) { it = c.x; st = { date: today, id: it.m.id, i: c.p.i, c: c.p.c, od: c.p.od }; atomicJsonText(F, JSON.stringify(st)); hist = updateHist(st); }
     }
     const past = hist.filter((e) => e.date < today && e.res), rec7 = past.slice(0, 7), w7 = rec7.filter((e) => e.res == 'won').length;
     let html = '';
@@ -290,16 +310,15 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
       body: `<div class="prose"><h2>Every banker so far</h2><ul class="pl">${hist.map((e) => `<li>${e.file && fs.existsSync(e.file) ? `<a href="${e.file}">${esc(e.h)} vs ${esc(e.a)}</a>` : `<span>${esc(e.h)} vs ${esc(e.a)}</span>`} <small>${full(e.date + 'T12:00:00Z')} · ${MK.o.n[e.i]} · ${e.c}% chance · odds ${Number(e.od).toFixed(2)} ${badge(e)}</small></li>`).join('') || '<li>No picks recorded yet.</li>'}</ul></div><div class="prose">${C.text}</div>` });
   }
   api.write = () => {
-    const cut = dstr(-14);
-    for (const f of fs.readdirSync('.')) { const mm = f.match(/^prediction-.+-(\d{4}-\d\d-\d\d)\.html$/); if (mm && mm[1] < cut) fs.unlinkSync(f); }
+    // Retain historical match pages; indexing and retention are separate policies.
     for (const it of items) matchPage(it);
     // older match pages (outside the rebuild window) may still carry the retired Event markup: strip it so Search Console stops flagging them
     for (const f of fs.readdirSync('.')) if (/^prediction-.+\.html$/.test(f)) { const s = fs.readFileSync(f, 'utf8'); if (s.includes('SportsEvent')) fs.writeFileSync(f, s.replace(/<script type="application\/ld\+json">(?:(?!<\/script>).)*SportsEvent(?:(?!<\/script>).)*<\/script>/gs, '')); }
     const seen = new Set(); for (const v of Object.values(teamFile)) if (!seen.has(v.file)) { seen.add(v.file); teamPage(v); }
     weeklyArchive(); archivePages(); weeklyReview(); potdArchive();
     for (const k of Object.keys(PM)) if (PM[k].t.slice(0, 10) < dstr(-14)) delete PM[k];
-    try { fs.writeFileSync(PMF, JSON.stringify(PM)); } catch {}
-    fs.writeFileSync('data/previews.json', JSON.stringify(matchFile));
+    atomicJsonText(PMF, JSON.stringify(PM));
+    atomicJsonText('data/previews.json', JSON.stringify(matchFile));
   };
   return api;
 }
