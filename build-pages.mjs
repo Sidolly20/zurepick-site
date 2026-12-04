@@ -1,21 +1,25 @@
+import {atomicJsonText,readJson} from './storage.mjs';
 // Builds the whole ZurePick website from data/*.json: history, every page (SEO pre-rendered), sitemap and robots.
 // Run after generate.mjs. Set SITE_URL when you move to your own domain.
 import fs from 'node:fs';
+import { resolveAssetVersion, isIndexableSelfCanonicalHtml } from './release-governance.mjs';
+import { renderAccountability } from './audit-predictions.mjs';
 import { liveHtml, logoImg, emblemOf, setCrests, setPreviews, MK, TZ, MIN, pick, won, settled, esc, board, comboHtml, jackpotHtml, singles, singleHtml, singleRecord, statsHtml, visible, fixturesByDay, standingsHtml, leagueTest, state, hm } from './render.js';
 import { bannerHtml } from './manual.mjs';
 import { jackpotRounds } from './jackpot-round.mjs';
 import { teamKey } from './teams.js';
-const BUILD = Date.now().toString(36);
+import { evaluateFixtureQuality, applyConfidenceGate } from './data-quality-gate.mjs';
+const BUILD = resolveAssetVersion(process.cwd());
 const SITE = (process.env.SITE_URL || 'https://zurepick.com').replace(/\/$/, '');
 const dstr = (o) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(Date.now() + o * 864e5));
 const nice = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(Date.now() + o * 864e5));
 const short = (o) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(Date.now() + o * 864e5));
 
 // ---- history: every finished match with pre-match odds, each market's pick and result ----
-let H = {}; try { H = JSON.parse(fs.readFileSync('data/history.json', 'utf8')); } catch {}
+let H = readJson('data/history.json', {});
 const snaps = {}, files = {};
 for (const f of fs.readdirSync('data').filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f))) {
-  const j = JSON.parse(fs.readFileSync('data/' + f, 'utf8')); snaps[j.date] = j.matches; files[j.date] = j;
+  const j = readJson('data/' + f); snaps[j.date] = j.matches; files[j.date] = j;
   for (const m of j.matches) {
     if (!settled(m)) continue;
     const p = {}; for (const k in MK) { const x = pick(m, k); if (x && !x.model) p[k] = [x.i, x.c, x.od, won(m, k, x) ? 1 : 0]; }
@@ -24,10 +28,10 @@ for (const f of fs.readdirSync('data').filter((f) => /^\d{4}-\d\d-\d\d\.json$/.t
 }
 
 // ---- team-record model for fixtures without odds (Poisson on goals scored/conceded in tracked results) ----
-let RES = {}; try { RES = JSON.parse(fs.readFileSync('data/results.json', 'utf8')); } catch {}
+let RES = readJson('data/results.json', {});
 { const R2 = {}; for (const r of Object.values(RES)) R2[`${r[0]}|${teamKey(r[1])}|${teamKey(r[2])}`] = r; RES = R2; } // one record per real match, whichever source it came from
 for (const d in snaps) for (const m of snaps[d]) if (settled(m)) RES[`${m.d.slice(0, 10)}|${teamKey(m.h)}|${teamKey(m.a)}`] = [m.d.slice(0, 10), m.h, m.a, m.sc[0], m.sc[1]];
-fs.writeFileSync('data/results.json', JSON.stringify(RES));
+atomicJsonText('data/results.json', JSON.stringify(RES));
 {
   const R = Object.values(RES).sort((a, b) => a[0].localeCompare(b[0])), T = {}; let ri = 0, G = 0, N = 0;
   const add = ([, h, a, x, y]) => { for (const [t, f, c] of [[h, x, y], [a, y, x]]) { const r = (T[teamKey(t)] ??= { n: 0, f: 0, c: 0 }); r.n++; r.f += f; r.c += c; } G += x + y; N += 2; };
@@ -40,12 +44,25 @@ fs.writeFileSync('data/results.json', JSON.stringify(RES));
       const att = (t) => (t.f + K * g) / (t.n + K), def = (t) => (t.c + K * g) / (t.n + K);
       const lh = Math.min(4, (att(A) * def(B) / g) * 1.1), la = Math.min(4, (att(B) * def(A) / g) / 1.1); let h = 0, dr = 0, aw = 0;
       for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) { const p = pois(lh, x) * pois(la, y); if (x > y) h += p; else if (x == y) dr += p; else aw += p; }
-      const t = h + dr + aw; m.pm = [Math.round((h / t) * 100), Math.round((dr / t) * 100), Math.round((aw / t) * 100)];
+      const t = h + dr + aw; m.pm = [Math.round((h / t) * 100), Math.round((dr / t) * 100), Math.round((aw / t) * 100)]; m.modelSampleSize = Math.min(A.n, B.n);
     }
-    fs.writeFileSync('data/' + d + '.json', JSON.stringify({ date: d, updated: files[d].updated, od: files[d].od, op: files[d].op, matches: snaps[d] }));
+    atomicJsonText('data/' + d + '.json', JSON.stringify({ ...files[d], date: d, matches: snaps[d] }));
   }
 }
-fs.writeFileSync('data/history.json', JSON.stringify(H));
+// Phase V-D: attach a publication decision to upcoming fixtures in memory.
+ // Historical scores and stored model records remain untouched by the pre-match gate.
+const feedConflictLedger = readJson('data/feed-conflicts.json', { items: [] });
+const feedConflicts = Array.isArray(feedConflictLedger.items) ? feedConflictLedger.items : [];
+for (const [day, matches] of Object.entries(snaps)) {
+  const snapshotUpdatedAt = files[day]?.updated || null;
+  for (const m of matches) {
+    const q = evaluateFixtureQuality(m, { snapshotUpdatedAt, conflicts: feedConflicts });
+    if (q.decision === 'not-applicable') continue;
+    m.qualityGate = q;
+    m.qualityConfidence = applyConfidenceGate(m, q);
+  }
+}
+atomicJsonText('data/history.json', JSON.stringify(H));
 const HV = Object.values(H);
 function rate(k, days = 30, lo = 0, hi = 101) {
   const cut = dstr(-days); let n = 0, w = 0;
@@ -637,7 +654,7 @@ const bands = [[0, 50, 'Under 50%'], [50, 60, '50–59%'], [60, 70, '60–69%'],
 const rows = Object.keys(MK).map((k) => { const r = rate(k, 30); return `<tr><td>${MK[k].l}</td><td>${r.n}</td><td>${r.w}</td><td><b>${r.r == null ? '–' : r.r + '%'}</b></td></tr>`; }).join('');
 const brows = bands.map(([lo, hi, l]) => { const r = rate('o', 30, lo, hi); return `<tr><td>${l}</td><td>${r.n}</td><td>${r.w}</td><td><b>${r.r == null ? '–' : r.r + '%'}</b></td></tr>`; }).join('');
 page('track-record.html', { title: 'Track Record – Football Prediction Results & Hit Rate | ZurePick', desc: 'Every ZurePick pick is tracked. See hit rates for each market over 30 days and how often higher-chance picks really win.', h1: 'Our <em>track record</em>', lead: `Every finished match with pre-match odds is stored with its pick and result. ${HV.length} matches tracked so far.`,
-  body: `<div class="prose"><h2>Last 30 days by market</h2><div class="sc"><table><thead><tr><th>Market</th><th>Picks</th><th>Won</th><th>Hit rate</th></tr></thead><tbody>${rows}</tbody></table></div><h2>Does higher implied chance win more often? (1X2)</h2><div class="sc"><table><thead><tr><th>Implied chance</th><th>Picks</th><th>Won</th><th>Hit rate</th></tr></thead><tbody>${brows}</tbody></table></div><p class="mut">Tables show every tracked pick; the site publishes only picks at 60%+ (75%+ for double chance and over 1.5). Hit rate here is how often the bookmaker favourite won. It measures the market, not a separate prediction model, and small samples move a lot. Past results do not guarantee future ones.</p></div><div class="prose"><h2>How we track every pick</h2><p>Each finished match with pre-match odds is stored with the pick we would have made and the final score. Nothing is removed afterwards, wins or losses. The hit rate is simply the share of tracked picks that won, shown by market and by implied chance, so you can see whether higher-chance picks really win more often.</p><h2>How to read these numbers</h2><p>A 70% hit rate does not mean every pick wins seven times in ten in any short run. Small samples swing widely, and a run of losses is normal. Use the tables to judge a market over weeks, not a single day. For the reasoning behind this, read <a href="why-a-70-percent-pick-still-loses.html">why a 70 percent pick still loses</a> and <a href="how-accurate-are-football-predictions.html">how accurate football predictions are</a>.</p></div>`, faq: [['Does ZurePick hide losing picks?', 'No. Every finished match with pre-match odds is stored with its pick and result, and the tables count wins and losses alike.'], ['What hit rate counts as good?', 'It depends on the odds. A 75% hit rate on short-priced picks can still lose money, so look at hit rate together with the odds and the number of picks.'], ['How often is the track record updated?', 'It updates as matches finish and their results are recorded.']] });
+  body: `${renderAccountability(H,Object.values(snaps).flat(),dstr(-30),dstr(0))}<div class="prose"><h2>Last 30 days by market</h2><div class="sc"><table><thead><tr><th>Market</th><th>Picks</th><th>Won</th><th>Hit rate</th></tr></thead><tbody>${rows}</tbody></table></div><h2>Does higher implied chance win more often? (1X2)</h2><div class="sc"><table><thead><tr><th>Implied chance</th><th>Picks</th><th>Won</th><th>Hit rate</th></tr></thead><tbody>${brows}</tbody></table></div><p class="mut">Tables show every tracked pick; the site publishes only picks at 60%+ (75%+ for double chance and over 1.5). Hit rate here is how often the bookmaker favourite won. It measures the market, not a separate prediction model, and small samples move a lot. Past results do not guarantee future ones.</p></div><div class="prose"><h2>How we track every pick</h2><p>Each finished match with pre-match odds is stored with the pick we would have made and the final score. Nothing is removed afterwards, wins or losses. The hit rate is simply the share of tracked picks that won, shown by market and by implied chance, so you can see whether higher-chance picks really win more often.</p><h2>How to read these numbers</h2><p>A 70% hit rate does not mean every pick wins seven times in ten in any short run. Small samples swing widely, and a run of losses is normal. Use the tables to judge a market over weeks, not a single day. For the reasoning behind this, read <a href="why-a-70-percent-pick-still-loses.html">why a 70 percent pick still loses</a> and <a href="how-accurate-are-football-predictions.html">how accurate football predictions are</a>.</p></div>`, faq: [['Does ZurePick hide losing picks?', 'No. Every finished match with pre-match odds is stored with its pick and result, and the tables count wins and losses alike.'], ['What hit rate counts as good?', 'It depends on the odds. A 75% hit rate on short-priced picks can still lose money, so look at hit rate together with the odds and the number of picks.'], ['How often is the track record updated?', 'It updates as matches finish and their results are recorded.']] });
 // How it works
 {
   const C = howCopy();
@@ -688,7 +705,7 @@ page('disclaimer.html', { title: 'Betting Disclaimer | ZurePick', desc: 'Betting
 
 // Tools
 page('tools.html', { title: 'Betting Odds Tools – Odds Converter & Accumulator Calculator | ZurePick', desc: 'Free odds converter (decimal, fractional, American) and accumulator calculator with implied chance.', h1: 'Odds <em>tools</em>', lead: 'Convert odds and see what an accumulator really pays and risks.',
-  body: `<div class="prose"><h2>Odds converter</h2><p><label>Decimal odds <input class="f" id="d" type="number" step="0.01" min="1.01" value="2.50"></label></p><p id="dr" class="mono"></p><h2>Accumulator calculator</h2><p><label>Decimal odds, comma separated <input class="f" id="a" value="1.50, 1.80, 2.10"></label> <label>Stake <input class="f" id="s" type="number" min="0" value="1000"></label></p><p id="ar" class="mono"></p><p class="mut">Every extra selection multiplies the odds but also the risk: one loss loses the whole bet.</p><h2>More free calculators</h2><ul><li><a href="margin-remover-calculator.html">Margin remover</a>: see the bookmaker margin and the fair chance of each outcome.</li><li><a href="asian-handicap-calculator.html">Asian handicap calculator</a>: half wins, pushes and returns.</li><li><a href="kelly-staking-calculator.html">Kelly criterion calculator</a>: a cautious stake from your own estimate.</li><li><a href="stake-size-calculator.html">Stake size calculator</a> and <a href="odds-converter.html">odds converter</a>.</li></ul></div><script>(function(){var $=function(i){return document.getElementById(i)};function fr(d){var x=d-1;for(var b=1;b<=50;b++){var a=Math.round(x*b);if(Math.abs(a/b-x)<.005)return a+"/"+b}return x.toFixed(2)}function c1(){var d=+$("d").value;$("dr").textContent=d>1?"Fractional "+fr(d)+" · American "+(d>=2?"+"+Math.round((d-1)*100):Math.round(-100/(d-1)))+" · Implied chance "+(100/d).toFixed(1)+"%":"Enter odds above 1.00"}function c2(){var o=$("a").value.split(",").map(Number).filter(function(x){return x>1}),s=+$("s").value||0,t=o.reduce(function(p,x){return p*x},1);$("ar").textContent=o.length?o.length+" selections · combined odds "+t.toFixed(2)+" · return "+(t*s).toFixed(2)+" · profit "+(t*s-s).toFixed(2):"Enter odds above 1.00"}document.addEventListener("input",function(){c1();c2()});c1();c2()})()</script>` });
+  body: `<div class="prose"><h2>Odds converter</h2><p><label>Decimal odds <input class="f" id="d" type="number" step="0.01" min="1.01" value="2.50"></label></p><p id="dr" class="mono"></p><h2>Accumulator calculator</h2><p><label>Decimal odds, comma separated <input class="f" id="a" value="1.50, 1.80, 2.10"></label> <label>Stake <input class="f" id="s" type="number" min="0" value="1000"></label></p><p id="ar" class="mono"></p><p class="mut">Every extra selection multiplies the odds but also the risk: one loss loses the whole bet.</p><h2>More free calculators</h2><ul><li><a href="margin-remover-calculator.html">Margin remover</a>: see the bookmaker margin and the fair chance of each outcome.</li><li><a href="asian-handicap-calculator.html">Asian handicap calculator</a>: half wins, pushes and returns.</li><li><a href="kelly-staking-calculator.html">Kelly criterion calculator</a>: a cautious stake from your own estimate.</li><li><a href="stake-size-calculator.html">Stake size calculator</a> and <a href="odds-converter.html">odds converter</a>.</li><li><a href="pick-lab.html">Pick Lab</a>: build a football slip to a target total and compare its layouts.</li></ul></div><script>(function(){var $=function(i){return document.getElementById(i)};function fr(d){var x=d-1;for(var b=1;b<=50;b++){var a=Math.round(x*b);if(Math.abs(a/b-x)<.005)return a+"/"+b}return x.toFixed(2)}function c1(){var d=+$("d").value;$("dr").textContent=d>1?"Fractional "+fr(d)+" · American "+(d>=2?"+"+Math.round((d-1)*100):Math.round(-100/(d-1)))+" · Implied chance "+(100/d).toFixed(1)+"%":"Enter odds above 1.00"}function c2(){var o=$("a").value.split(",").map(Number).filter(function(x){return x>1}),s=+$("s").value||0,t=o.reduce(function(p,x){return p*x},1);$("ar").textContent=o.length?o.length+" selections · combined odds "+t.toFixed(2)+" · return "+(t*s).toFixed(2)+" · profit "+(t*s-s).toFixed(2):"Enter odds above 1.00"}document.addEventListener("input",function(){c1();c2()});c1();c2()})()</script>` });
 
 const today = dstr(0);
 // AI picker page: its widget is kept in ai-assistant.src.html and wrapped in the shared header, footer and tab bar here
@@ -705,6 +722,10 @@ const today = dstr(0);
   fs.writeFileSync('ai-betting-assistant.html', fs.readFileSync('ai-betting-assistant.html', 'utf8').replace('href="manifest.webmanifest"', 'href="ai-app.webmanifest"'));
 }
 if (!PAGES.includes('ai-betting-assistant.html')) PAGES.push('ai-betting-assistant.html');
+// Include maintained static tools only when they are explicitly indexable and self-canonical.
+for (const file of ['pick-lab.html']) {
+  if (fs.existsSync(file) && isIndexableSelfCanonicalHtml(fs.readFileSync(file, 'utf8'), file, SITE) && !PAGES.includes(file)) PAGES.push(file);
+}
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && !/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p)).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', PAGES.length, 'pages; history', HV.length, 'matches');
