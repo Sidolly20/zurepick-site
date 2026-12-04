@@ -120,13 +120,18 @@ const LG = [
 import { ODDS, GUIDES, TOOLS, GLOSSARY } from './extra-pages.mjs';
 import { makePreviews } from './previews.mjs';
 import { leaguePulse } from './leaguepage.mjs';
+import { leagueRankings } from './league-rankings.mjs';
+import { guidesHub } from './guides-hub.mjs';
 import { MORE } from './guides-more.mjs';
+import { DEEP } from './guides-deep.mjs';
+import { DEEP2 } from './guides-deep2.mjs';
 import { MORE2 } from './guides-intent.mjs';
 import { NEW_GUIDES, applyKeywordContent } from './keyword-content.mjs';
 import { SETTINGS } from './site-settings.mjs';
 import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy, marketCopy, jackpotCopy, howWePickCopy, singleCopy, SINGLE_VS_ACCA, SINGLE_FAQ, yesterdayCopy, howCopy, africanCopy } from './page-copy.mjs';
 import { buildNotes } from './notes.mjs';
 GUIDES.push(...MORE, ...MORE2, ...NEW_GUIDES);
+for (const g of GUIDES) { const d = DEEP[g.slug] || DEEP2[g.slug]; if (d) { g.body += d.body; g.faq = [...(g.faq || []), ...d.faq]; } }
 
 // ---- "Learn more" boxes: every page links to the guides that explain what it shows (edit the lists below to change them) ----
 const GUIDE_BY = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
@@ -324,7 +329,7 @@ const dayPage = (file, off, h1, lead, extra = {}) => page(file, { title: extra.t
   dayPage('index.html', 0, C.h1, C.lead, { ...C, pre: `<div class="mx">${PV.radarAll()}</div>`,
     body: `${PV.safe(8, { h2: 'Strongest tips today', sub: 'Chance 75%+ · odds 1.15+', more: true })}<div class="mx">${PV.recordStrip()}${PV.leagueTiles()}</div>${PV.featured()}${C.body}` });
 }
-dayPage('football-predictions-today.html', 0, 'Football predictions <em>today</em>', `Today’s football predictions for ${nice(0)}.`, { canon: 'index.html', title: `Football Predictions Today (${short(0)}) | ZurePick`, desc: `Free football predictions for ${short(0)} with odds and results.`, crumb: 'Predictions today' });
+dayPage('football-predictions-today.html', 0, 'Football predictions <em>today</em>', `Today’s football predictions for ${nice(0)}.`, { canon: 'index.html', title: `Football Predictions Today (${short(0)}) | ZurePick`, desc: `Free football predictions for ${short(0)}: match tips, bookmaker odds and win chance for every game, plus today’s banker. Updated through the day.`, crumb: 'Predictions today' });
 {
   const C = tomorrowCopy({ day: shortDay(short(1)), longDay: nice(1).replace(/ 20\d\d$/, '') });
   dayPage('football-predictions-tomorrow.html', 1, C.h1, C.lead, { ...C, crumb: 'Predictions tomorrow' });
@@ -405,7 +410,7 @@ const fill = (s) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => GSTATS[k] ?? m
   EVERGREEN.delete('jackpot-predictions.html'); // live content: dated by the build, not a fixed review date
 }
 for (const g of GUIDES) page(`${g.slug}.html`, { article: g.article !== false, copy: g.copy, title: g.title, desc: g.desc, h1: g.h, lead: g.lead, crumb: g.h, eyebrow: g.eyebrow || 'ZurePick guides · plain English', faq: g.faq?.map(([q, a]) => [fill(q), fill(a)]), body: `<div class="prose">${fill(g.body)}</div>` });
-page('guides.html', { title: 'Football Betting Guides: Odds, BTTS, Accumulators & More', desc: 'Short, honest football betting guides: how to read odds, what BTTS and double chance mean, how accumulators work, and how to stake sensibly.', h1: 'Football betting <em>guides</em>', lead: 'Short, honest explainers for people who’d rather understand the bet before they place it. No jargon, no “sure win” nonsense.', crumb: 'Guides', eyebrow: 'Read first, bet later', body: `<div class="grid">${GUIDES.map((g) => `<a href="${g.slug}.html">${g.h}<small>${g.blurb}</small></a>`).join('')}</div><div class="prose"><h2>How the league pages work</h2><p>Each league page lists the games from the last and next three days, with the bookmaker’s price, the chance it implies once the margin is removed, our tip where one clears the bar, and the result once the match is over. Where we have a table, you will also see standings, form and goal trends, so you can judge a pick before you use it.</p><h2>Which league should you follow?</h2><p>The big five (<a href="premier-league-predictions.html">Premier League</a>, <a href="la-liga-predictions.html">La Liga</a>, <a href="serie-a-predictions.html">Serie A</a>, <a href="bundesliga-predictions.html">Bundesliga</a> and <a href="ligue-1-predictions.html">Ligue 1</a>) have the deepest data and the sharpest prices. Smaller leagues, cup ties and international games can be harder to read because the bookmaker has less information too, so we are stricter about what we publish there. If you follow African football, start with the <a href="npfl-predictions.html">Nigeria Premier Football League</a>.</p><h2>Why some league pages look empty</h2><p>During international breaks, cup weeks and off-seasons a league may have no games in our window. That is normal. The page still shows recent results and fills back in as soon as fixtures are published. You can always see today’s full list on the <a href="index.html">home page</a>, or check the <a href="football-predictions-weekend.html">weekend predictions</a>.</p></div>` });
+page('guides.html', { title: 'Football Betting Guides: Odds, BTTS, Accumulators & More', desc: 'Short, honest football betting guides: how to read odds, what BTTS and double chance mean, how accumulators work, and how to stake sensibly.', h1: 'Football betting <em>guides</em>', lead: 'Short, honest explainers for people who’d rather understand the bet before they place it. No jargon, no “sure win” nonsense.', crumb: 'Guides', eyebrow: 'Read first, bet later', body: `${guidesHub({ GUIDES, MORE, TOOLS })}<div class="prose"><h2>How the league pages work</h2><p>Each league page lists the games from the last and next three days, with the bookmaker’s price, the chance it implies once the margin is removed, our tip where one clears the bar, and the result once the match is over. Where we have a table, you will also see standings, form and goal trends, so you can judge a pick before you use it.</p><h2>Which league should you follow?</h2><p>The big five (<a href="premier-league-predictions.html">Premier League</a>, <a href="la-liga-predictions.html">La Liga</a>, <a href="serie-a-predictions.html">Serie A</a>, <a href="bundesliga-predictions.html">Bundesliga</a> and <a href="ligue-1-predictions.html">Ligue 1</a>) have the deepest data and the sharpest prices. Smaller leagues, cup ties and international games can be harder to read because the bookmaker has less information too, so we are stricter about what we publish there. If you follow African football, start with the <a href="npfl-predictions.html">Nigeria Premier Football League</a>.</p><h2>Why some league pages look empty</h2><p>During international breaks, cup weeks and off-seasons a league may have no games in our window. That is normal. The page still shows recent results and fills back in as soon as fixtures are published. You can always see today’s full list on the <a href="index.html">home page</a>, or check the <a href="football-predictions-weekend.html">weekend predictions</a>.</p></div>` });
 
 // Contact
 page('contact.html', { title: 'Contact ZurePick: Feedback, Corrections & Partnerships', desc: 'Get in touch with ZurePick by email, Telegram or WhatsApp: report a wrong result, share feedback, ask about partnerships or request a removal.', h1: 'Contact <em>ZurePick</em>', lead: 'Spotted a wrong result, got an idea, or want to work together? Say hello. A real person reads every message.', crumb: 'Contact', eyebrow: 'Email · Telegram · WhatsApp',
@@ -684,7 +689,7 @@ for (const L of LG) {
   const OPTS = { title: `${L.name} Predictions Today – Tips, ${r.length ? 'Odds & Table' : 'Fixtures & Odds'} | ZurePick`, desc: `${L.name} predictions today: free tips, odds and win chance for the next 3 days of fixtures${r.length ? ', plus the current league table' : ''}. Results tracked.`,
     h1: `${logoImg(emblemOf(t), L.name, 'lgo big')} ${L.name} predictions &amp; tips <em>today</em>`, lead: `Free ${L.name} predictions for the next three days: 1X2, double chance, over 1.5, over 2.5 and BTTS, with odds, win chance and live scores.${r.length ? ' Includes the current league table.' : ''}`,
     crumb: L.name, board: { k: 'o', off: 0, ms: POOL(leagueTest(L)), mode: 'league', spec: { id: L.id, name: L.name, names: L.names, countries: L.countries } }, top: false,
-    body: `<div class="mx">${leaguePulse(L, t, HV)}${PV.radar(L)}</div>` + standingsHtml(t, L.name, !!L.cup) + leagueWriteup(L, t, fx) + LGOALS(L, t).html + leagueRecord(L) + PV.linksFor(L), faq };
+    body: `<div class="mx">${leaguePulse(L, t, HV)}${PV.radar(L)}</div>` + standingsHtml(t, L.name, !!L.cup) + leagueWriteup(L, t, fx) + leagueRankings(L, t, RES, PV.tlink, dstr(0)) + LGOALS(L, t).html + leagueRecord(L) + PV.linksFor(L), faq };
   if (L.slug === 'african-football') {
     const AF = africanCopy();
     page(L.slug + '-predictions.html', { ...OPTS, copy: true, title: AF.title, desc: AF.desc, h1: `${logoImg(emblemOf(t), L.name, 'lgo big')} ${AF.h1}`, lead: AF.lead,

@@ -124,6 +124,7 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
 
   const api = {
     map: matchFile,
+    tlink,
     linksFor(L) {
       const l = upcoming(byLeague[L.slug] || []).slice(0, 12);
       const reports = MATCH_INDEXATION_REGISTER.pages.filter((x) => {
@@ -210,13 +211,13 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     const sc = isSet ? `${m.sc[0]}–${m.sc[1]}` : '';
     const open = `${h} take on ${a} in the ${L.name} on ${wd(m.d)}, kick-off ${t} WAT.`;
     const title = state == 'post' ? `${h} ${sc} ${a}: Match Report (${sd(m.d)})` : state == 'live' ? `${h} vs ${a}: Live Score & Prediction (${sd(m.d)})` : `${h} vs ${a} Prediction & Odds (${sd(m.d)})`;
-    const desc = state == 'post' ? `${h} ${sc} ${a} in the ${L.name}. ${ps.length ? `${wonN} of ${ps.length} of our picks won. ` : ''}See what our pre-match analysis got right and wrong.` : `${h} vs ${a} prediction for ${sd(m.d)}: ${ptxt}. ${ag.id == 'standard' ? '' : ag.tag + '. '}Odds, form, table and head-to-head.`;
+    const desc = state == 'post' ? `${h} ${sc} ${a} in the ${L.name}. ${ps.length ? `${wonN} of ${ps.length} of our picks won. ` : ''}See what our pre-match analysis got right and wrong.` : `${h} vs ${a} prediction for ${sd(m.d)}: ${ptxt}. ${ag.id == 'standard' ? '' : ag.tag + '. '}Odds, form, table${H && H.n >= 3 ? ' and head-to-head' : ''}.`;
     page(file, { title, desc: desc.slice(0, 200), h1: state == 'post' ? `${esc(h)} ${sc} ${esc(a)}: <em>match report</em>` : `${esc(h)} vs ${esc(a)} <em>prediction</em>`, lead: `${esc(ag.head)}. ${esc(first)}`, crumb: `${h} vs ${a}`, eyebrow: `${esc(L.name)} · ${sd(m.d)} · ${t} WAT${ag.id == 'standard' ? '' : ' · ' + esc(ag.tag)}`, noindex: !index,
       kp: state == 'post' ? [[sc, 'Final score'], [ps.length ? `${wonN}/${ps.length}` : '–', 'Our picks won'], [M.fc + '%', 'Favourite’s pre-match chance']] : [[M.fc + '%', 'Favourite’s chance'], [ps.length, 'Picks published'], [t, 'Kick-off WAT']], body,
       faq: [[`What is the prediction for ${h} vs ${a}?`, `${open} ${first} ${ps.length ? `Our published pick${ps.length > 1 ? 's are' : ' is'}: ${ps.map(([k, p]) => `${MK[k].l} ${MK[k].n[p.i]}${p.od ? ' at ' + p.od.toFixed(2) : ''}`).join('; ')}.` : 'No pick cleared our quality bar.'}`],
         [`What are the odds for ${h} vs ${a}?`, `1X2 odds are ${h} ${m.o[0].toFixed(2)}, draw ${m.o[1].toFixed(2)}, ${a} ${m.o[2].toFixed(2)}. Prices move before kick-off, so check your bookmaker.`],
         ...(isSet ? [[`What was the score in ${h} vs ${a}?`, `${h} ${sc} ${a}.${ps.length ? ` ${wonN} of our ${ps.length} published picks won.` : ''}`]] : [[`When does ${h} vs ${a} kick off?`, `${full(m.d)} at ${t} WAT, in the ${L.name}.`]]),
-        ...(H ? [[`What is the head-to-head record between ${h} and ${a}?`, `${h} have won ${H.hw} and ${a} ${H.aw}, with ${H.dr} ${H.dr == 1 ? 'draw' : 'draws'}, in their last ${H.n} meetings, averaging ${H.avg.toFixed(1)} goals a game.`]] : [])] });
+        ...(H && H.n >= 3 ? [[`What is the head-to-head record between ${h} and ${a}?`, `${h} have won ${H.hw} and ${a} ${H.aw}, with ${H.dr} ${H.dr == 1 ? 'draw' : 'draws'}, in their last ${H.n} meetings, averaging ${H.avg.toFixed(1)} goals a game.`]] : [])] });
   }
 
 

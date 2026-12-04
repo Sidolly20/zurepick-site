@@ -400,7 +400,7 @@ KW['tools.html'] = { s: [['Which tool do I need?',
 const dateIn = (x) => (String(x).match(/\([^)]*\)/) || [''])[0];
 const dFull = (d) => (String(d).match(/[A-Z][a-z]{2}, \d{1,2} [A-Z][a-z]{2} \d{4}/) || ['today'])[0];
 Object.assign(TITLES, {
-  'btts-predictions.html': { title: 'BTTS & GG Predictions Today: Both Teams to Score Tips', desc: 'Free BTTS and GG predictions for today with odds and the chance each price implies. Both teams to score tips, updated daily, results tracked.' },
+  'btts-predictions.html': { title: 'BTTS Predictions Today: Both Teams to Score & GG Tips', desc: 'Free BTTS and GG predictions for today with odds and the chance each price implies. Both teams to score tips, updated daily, results tracked.' },
   'football-predictions-yesterday.html': { title: (t) => `Yesterday Football Prediction Results ${dateIn(t)}`.trim() },
   'safest-football-tips-today.html': { desc: (t, d) => `Safest football tips today, ${dFull(d)}: only games the odds rate at 75% or more. The honest answer to “sure predictions”: strong picks, no promises, results posted.` },
   '2-odds-predictions.html': { title: (t) => `2 Odds Daily Predictions Today ${dateIn(t)}: Free Slip`.replace('  ', ' '), desc: (t, d) => `Free 2 odds daily predictions for ${dFull(d)}: a ready-made slip built from the strongest picks, with total odds and the combined chance shown. No sign-up.` },
@@ -408,8 +408,8 @@ Object.assign(TITLES, {
   '5-odds-predictions.html': { title: (t) => `5 Odds Accumulator Tips Today ${dateIn(t)}: Free Slip`.replace('  ', ' '), desc: (t, d) => `5 odds accumulator tips for ${dFull(d)}: a free ready-made long-shot slip, with total odds and how rarely five legs really land. No sign-up.` },
   'single-shot-predictions.html': { title: (t) => `Single Bet of the Day ${dateIn(t)}: Free Football Pick`.replace('  ', ' '), desc: (t, d) => `Single bet of the day for ${dFull(d)}: one football pick priced near 2.00 odds, chosen from home and away wins, with a backup. Free, results posted.` },
   'pick-of-the-day.html': { title: 'Banker of the Day & Bet of the Day: Free Football Pick' },
-  'npfl-predictions.html': { title: 'NPFL Predictions Today: Nigeria Premier League Tips & Odds', desc: 'NPFL predictions today: Nigeria Premier Football League fixtures in WAT with odds, win chance and free tips. No sign-up, results tracked.' },
-  'premier-league-predictions.html': { title: 'EPL Predictions Today: Premier League Tips, Odds & Table' },
+  'npfl-predictions.html': { title: 'Nigeria Premier Football League Predictions Today: NPFL Tips & Odds', desc: 'NPFL predictions today: Nigeria Premier Football League fixtures in WAT with odds, win chance and free tips. No sign-up, results tracked.' },
+  'premier-league-predictions.html': { title: 'Premier League Predictions Today: Free EPL Tips, Odds & Table' },
   'champions-league-predictions.html': { title: 'Champions League Predictions Tonight – Tips, Odds & Table' },
   'europa-league-predictions.html': { title: 'Europa League Predictions Thursday – Tips, Fixtures & Odds' },
   'bundesliga-predictions.html': { title: 'Bundesliga Predictions Today – Tips, Over 2.5 & Odds' },

@@ -168,9 +168,9 @@ export function safeCopy({ day }) {
 export function weekendCopy({ span }) {
   return {
     copy: true,
-    title: `Football Predictions This Weekend, ${span}`,
+    title: `Weekend Football Predictions: Saturday & Sunday Tips, ${span}`,
     desc: 'Football predictions this weekend: Saturday and Sunday match tips, odds and kick-off times in one place. Plan your weekend with ZurePick.',
-    h1: 'Football predictions <em>this weekend</em>',
+    h1: 'Weekend football <em>predictions</em>',
     lead: `The big card is here. Our match result calls for ${span}, set out by day, so you can choose early and enjoy the football.`,
     eyebrow: span,
     text: sec('How to use a busy weekend card', 'More games does not mean more good bets. Start with the highest chances, then drop any game you know nothing about. Prices for some matches arrive late, so look again before kick-off.', 'Weekend cups and smaller leagues can have thin data. Check team news there before you trust a short price.')
@@ -189,10 +189,10 @@ export function weekendCopy({ span }) {
 // BTTS and over/under 2.5 market pages. Returns null for markets that keep their own text.
 export function marketCopy(k, { day }) {
   if (k === 'bt') return {
-    title: `BTTS & GG Predictions Today, ${day}: Free Tips`,
+    title: `BTTS Predictions Today, ${day}: Both Teams to Score Tips`,
     desc: 'BTTS and GG predictions for today: games where both teams look likely to score, with odds and win chance on every pick. Free, no sign-up.',
     h1: 'Both teams to score predictions <em>today</em>',
-    lead: 'Goals at both ends. These are today’s BTTS and GG picks, each with its odds and win chance. Pick your games, check the price and play with a plan.',
+    lead: 'Goals at both ends. These are today’s BTTS predictions and GG picks, each with its odds and win chance. Pick your games, check the price and play with a plan.',
     text: sec('BTTS and GG are the same bet', 'BTTS means both teams to score. GG means goal-goal, the name many African bettors use. It wins when each side scores at least once. A 1-1 wins. A 3-2 wins. A 3-0 loses.')
       + sec('What “Not both” means', 'Most picks here are “Both score”. When the numbers say one side is likely to be shut out, you will see “Not both” instead. It wins on any clean sheet, 0-0 included.')
       + sec('When BTTS works, and when it does not', 'It suits games where both teams score and both leak. It struggles when a strong favourite meets a weak attack, because one 3-0 sinks it. A missing striker or goalkeeper can change a game a lot, so look at team news before kick-off.',
