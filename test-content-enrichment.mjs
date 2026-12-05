@@ -45,24 +45,25 @@ test('data-supported league tables explain scoring rate, defensive rate and tabl
   }
 });
 
-test('match indexation remains selective and all unapproved match pages stay noindex', () => {
+test('match pages are indexed only when approved or when they pass the evidence rules', () => {
   const approved = new Set(register.pages.map((x) => x.file));
+  const evidence = new Set(JSON.parse(read('.seo-audit-output/evidence-indexation.json')).indexed);
   const files = fs.readdirSync(root).filter((f) => /^prediction-.+\.html$/.test(f));
   let indexed = 0, noindex = 0;
   for (const file of files) {
     const html = read(file);
-    if (approved.has(file)) { assert.match(html, /<meta name="robots" content="index,follow/i); indexed++; }
+    if (approved.has(file) || evidence.has(file)) { assert.match(html, /<meta name="robots" content="index,follow/i); indexed++; }
     else { assert.match(html, /<meta name="robots" content="noindex,\s*follow/i, `${file} must remain excluded`); noindex++; }
   }
-  assert.equal(indexed, 25);
-  assert.equal(noindex, 372);
+  assert.ok(indexed >= 25 && indexed <= 175, `indexed ${indexed}`);
+  assert.ok(noindex > indexed, 'indexation must stay selective');
 });
-
-test('all indexable team pages retain the controlled 30-page policy', () => {
+test('team pages are indexed only when they carry results evidence', () => {
   const files = fs.readdirSync(root).filter((f) => /^team-.+\.html$/.test(f));
   const indexed = files.filter((f) => /<meta name="robots" content="index,follow/i.test(read(f)));
   assert.equal(files.length, 167);
-  assert.equal(indexed.length, 30);
+  for (const f of indexed) assert.match(read(f), /results, game by game|<h2>Season record/i, `${f} is indexable without results evidence`);
+  assert.ok(indexed.length >= 30);
 });
 
 test('all approved match reports are present in the sitemap', () => {

@@ -31,7 +31,7 @@ export function formTimeline(games, label) {
   return `<svg class="ti-svg" viewBox="0 0 ${W} 36" role="img" aria-label="${esc(label)}">${g.map((x, i) => `<g><title>${esc(`${dmy(x.d)} ${x.home ? 'v' : 'at'} ${x.opp} ${x.gf}-${x.ga}`)}</title><circle class="${COL[resOf(x)]}" cx="${i * 30 + 15}" cy="18" r="13"/><text class="ti-tx" x="${i * 30 + 15}" y="23" text-anchor="middle">${resOf(x)}</text></g>`).join('')}</svg>`;
 }
 
-export function renderTeamIntelligence(idx, team, today) {
+export function renderTeamIntelligence(idx, team, today, tlink) {
   const g = gamesUpTo(idx, team, today, 12);
   if (g.length < 5) return '';
   const n = g.length, pts = (a) => a.reduce((s, x) => s + (x.gf > x.ga ? 3 : x.gf == x.ga ? 1 : 0), 0);
@@ -47,5 +47,5 @@ export function renderTeamIntelligence(idx, team, today) {
     const hp = pts(home) / home.length, ap = pts(away) / away.length;
     S.push(Math.abs(hp - ap) < 0.4 ? `Home and away returns are close (${hp.toFixed(2)} and ${ap.toFixed(2)} points a game).` : `${hp > ap ? 'Home' : 'Away'} form is the stronger side of the record: ${Math.max(hp, ap).toFixed(2)} points a game against ${Math.min(hp, ap).toFixed(2)}.`);
   }
-  return `<h2>Last ${n} results, game by game</h2>${formTimeline(g, `${team} results, oldest on the left`)}<p>${S.join(' ')}</p><div class="sc"><table><thead><tr><th>Date</th><th>Venue</th><th>Opponent</th><th>Score</th><th></th></tr></thead><tbody>${g.map((x) => `<tr><td>${dmy(x.d)}</td><td>${x.home ? 'Home' : 'Away'}</td><td>${esc(x.opp)}</td><td>${x.gf}–${x.ga}</td><td><i class="fm ${resOf(x)}">${resOf(x)}</i></td></tr>`).join('')}</tbody></table></div><p class="mut">Built from the finished games in our own records, so it may not cover every competition ${esc(team)} play in.</p>`;
+  return `<h2>Last ${n} results, game by game</h2>${formTimeline(g, `${team} results, oldest on the left`)}<p>${S.join(' ')}</p><div class="sc"><table><thead><tr><th>Date</th><th>Venue</th><th>Opponent</th><th>Score</th><th></th></tr></thead><tbody>${g.map((x) => `<tr><td>${dmy(x.d)}</td><td>${x.home ? 'Home' : 'Away'}</td><td>${tlink ? tlink(x.opp) : esc(x.opp)}</td><td>${x.gf}–${x.ga}</td><td><i class="fm ${resOf(x)}">${resOf(x)}</i></td></tr>`).join('')}</tbody></table></div><p class="mut">Built from the finished games in our own records, so it may not cover every competition ${esc(team)} play in.</p>`;
 }

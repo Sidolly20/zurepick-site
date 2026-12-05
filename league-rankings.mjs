@@ -29,5 +29,6 @@ export function leagueRankings(L, t, RES, tlink, today) {
   }
   const k = hash(L.slug) % B.length;
   const ordered = [...B.slice(k), ...B.slice(0, k)];
-  return `<div class="prose lgr"><h2>${esc(L.name)} by the numbers</h2><p>${esc(L.name)} sides have scored ${goals} goals in ${Math.round(games)} games this season, an average of ${(goals / games).toFixed(2)} a game. These lists are rebuilt from the table and our tracked results every time the site updates.</p><div class="lgr-g">${ordered.map(([h, s, li]) => `<div class="lgr-b"><h3>${h}</h3><p class="mut">${s}</p><ol>${li}</ol></div>`).join('')}</div></div>`;
+  const dir = rows.length ? `<h3>All ${rows.length} teams</h3><p>${rows.map((r) => link(r.team)).join(' · ')}</p>` : '';
+  return `<div class="prose lgr"><h2>${esc(L.name)} by the numbers</h2><p>${esc(L.name)} sides have scored ${goals} goals in ${Math.round(games)} games this season, an average of ${(goals / games).toFixed(2)} a game. These lists are rebuilt from the table and our tracked results every time the site updates.</p><div class="lgr-g">${ordered.map(([h, s, li]) => `<div class="lgr-b"><h3>${h}</h3><p class="mut">${s}</p><ol>${li}</ol></div>`).join('')}</div>${dir}</div>`;
 }

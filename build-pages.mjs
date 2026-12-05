@@ -122,6 +122,7 @@ import { makePreviews } from './previews.mjs';
 import { leaguePulse } from './leaguepage.mjs';
 import { leagueRankings } from './league-rankings.mjs';
 import { guidesHub } from './guides-hub.mjs';
+import { applyEvidenceIndexation } from './evidence-indexation.mjs';
 import { MORE } from './guides-more.mjs';
 import { DEEP } from './guides-deep.mjs';
 import { DEEP2 } from './guides-deep2.mjs';
@@ -458,6 +459,9 @@ const matchIndexationReport = applyApprovedMatchIndexation(process.cwd(), { toda
 const INDEXED_MATCH_PAGES = new Set(matchIndexationReport.indexed.map((x) => x.file));
 for (const item of matchIndexationReport.indexed) if (!PAGES.includes(item.file)) PAGES.push(item.file);
 console.log(`Match indexation pilot: ${matchIndexationReport.indexedCount} indexed, ${matchIndexationReport.withheldCount} withheld.`);
+const evidenceIndexation = applyEvidenceIndexation(process.cwd(), { origin: SITE });
+for (const f of evidenceIndexation.indexed) { if (!PAGES.includes(f)) PAGES.push(f); INDEXED_MATCH_PAGES.add(f); }
+console.log(`Evidence-based match indexation: ${evidenceIndexation.indexed.length} of ${evidenceIndexation.considered} indexed. Not indexed because: ${JSON.stringify(evidenceIndexation.skipped)}`);
 
 // Longer, market-specific writing for each market page (unique per market, with live 30-day numbers added from our own results).
 const MKTX = {

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadApprovedMatchPages, assessMatchPage } from './match-indexation-governance.mjs';
+import { evidenceEligible } from './evidence-indexation.mjs';
 const origin = 'https://zurepick.com';
 const decode = s => s.replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'");
 export function attrs(tag) { const out = {}; for(const m of tag.matchAll(/\s+([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) out[m[1].toLowerCase()]=decode(m[2]??m[3]??m[4]); return out; }
@@ -21,7 +22,9 @@ export function audit(root=process.cwd()) {
   if(f==='ai-assistant.src.html'&&!p.noindex)error(f,'protected noindex policy violated');
   if(/^prediction-/.test(f)&&!p.noindex){
    const approved=approvedMatches.get(f);
-   if(!approved)error(f,'protected noindex policy violated: match page is absent from the reviewed allow-list');
+   if(!approved){const ev=(()=>{try{return new Set(JSON.parse(fs.readFileSync(path.join(root,'.seo-audit-output','evidence-indexation.json'),'utf8')).indexed)}catch{return new Set()}})();
+    if(!ev.has(f))error(f,'protected noindex policy violated: match page is neither on the reviewed allow-list nor in the evidence-based index list');
+    else if(!evidenceEligible(root,f,html,origin))error(f,'evidence-indexed match page no longer meets the evidence rules');}
    else {const leaguePath=path.join(root,approved.leaguePage);const leagueHtml=fs.existsSync(leaguePath)?fs.readFileSync(leaguePath,'utf8'):'';const quality=assessMatchPage(html,f,{today:todayWAT,leaguePageHtml:leagueHtml});if(!quality.eligible)error(f,`approved match page failed quality gate: ${quality.reasons.join(', ')}`);}
   }
   for(const ld of p.jsonld){jsonld++;try{JSON.parse(ld);}catch{error(f,'invalid JSON-LD');}}
