@@ -5,7 +5,7 @@
     "minModules": 4,
     "maxPages": 150
   },
-  "considered": 511,
+  "considered": 521,
   "indexed": [
     "prediction-rb-leipzig-vs-1-fsv-mainz-05-2026-12-05.html",
     "prediction-manchester-city-vs-leeds-united-2026-12-02.html",
@@ -101,8 +101,8 @@
     "prediction-sevilla-vs-malaga-cf-2026-12-07.html"
   ],
   "skipped": {
-    "evidence": 419,
-    "leagueIndexable": 267,
-    "depth": 119
+    "evidence": 429,
+    "leagueIndexable": 268,
+    "depth": 123
   }
 }
