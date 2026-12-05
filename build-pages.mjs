@@ -127,7 +127,7 @@ import { MORE } from './guides-more.mjs';
 import { DEEP } from './guides-deep.mjs';
 import { DEEP2 } from './guides-deep2.mjs';
 import { MORE2 } from './guides-intent.mjs';
-import { NEW_GUIDES, applyKeywordContent } from './keyword-content.mjs';
+import { NEW_GUIDES, applyKeywordContent, SURE_FAQ } from './keyword-content.mjs';
 import { SETTINGS } from './site-settings.mjs';
 import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy, marketCopy, jackpotCopy, howWePickCopy, singleCopy, SINGLE_VS_ACCA, SINGLE_FAQ, yesterdayCopy, howCopy, africanCopy } from './page-copy.mjs';
 import { buildNotes } from './notes.mjs';
@@ -276,6 +276,7 @@ function page(file, o) {
   // Dated archive pages go stale like match pages: keep them crawlable but out of the index and the sitemap.
   if (/^(predictions|weekly-review|week-in-review)-\d{4}-\d\d-\d\d\.html$/.test(file)) o = { ...o, noindex: true };
   o = applyKeywordContent(file, o); // keyword sections + FAQs from keyword-content.mjs (skips noindex pages)
+  if (SURE_FAQ[file] && !o.noindex) o = { ...o, faq: [...(o.faq || []), ...SURE_FAQ[file].filter(([q]) => !(o.faq || []).some(([x]) => x == q))] }; // honest answers for the "sure pick" searches
   const url = SITE + '/' + (file == 'index.html' ? '' : file), canon = o.canon ? SITE + '/' + (o.canon == 'index.html' ? '' : o.canon) : url;
   const crumbs = [['Home', SITE + '/'], ...(file == 'index.html' ? [] : [[String(o.crumb || o.h1).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'), url]])];
   const evergreen = EVERGREEN.has(file), revised = REVISED[file] || CONTENT_DATE, modDay = o.mod || (evergreen || FIXED_TOOLS.includes(file) ? revised : dstr(0));

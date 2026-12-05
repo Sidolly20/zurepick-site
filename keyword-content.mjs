@@ -411,7 +411,8 @@ Object.assign(TITLES, {
   'npfl-predictions.html': { title: 'Nigeria Premier Football League Predictions Today: NPFL Tips & Odds', desc: 'NPFL predictions today: Nigeria Premier Football League fixtures in WAT with odds, win chance and free tips. No sign-up, results tracked.' },
   'premier-league-predictions.html': { title: 'Premier League Predictions Today: Free EPL Tips, Odds & Table' },
   'champions-league-predictions.html': { title: 'Champions League Predictions Tonight – Tips, Odds & Table' },
-  'europa-league-predictions.html': { title: 'Europa League Predictions Thursday – Tips, Fixtures & Odds' },
+  'europa-league-predictions.html': { title: 'UEFA Europa League Predictions Thursday – UEL Tips & Odds' },
+  '2-bundesliga-predictions.html': { title: 'Bundesliga 2 Predictions Today – 2. Bundesliga Tips & Odds' },
   'bundesliga-predictions.html': { title: 'Bundesliga Predictions Today – Tips, Over 2.5 & Odds' },
   'eredivisie-predictions.html': { title: 'Eredivisie Predictions – Over 1.5 & 2.5 Tips, Odds & Table' },
   'brasileirao-predictions.html': { title: 'Brazilian Serie A (Brasileirão) Predictions Today' },
@@ -604,3 +605,10 @@ Object.assign(REL, {
   'tunisian-ligue-1-predictions.html': [['african-football-predictions.html', 'All African football predictions']],
   'football-predictions-nigeria-time-wat.html': [['african-football-predictions.html', 'African football predictions today']]
 });
+
+// Honest answers for the "sure pick" searches that already bring clicks (Search Console, Dec 2026). No promises, the real odds, and a link to the record.
+const SURE = [
+  ['Is there a sure pick today?', 'No pick is sure, and we never call one. Each pick shows the chance its odds imply, and our banker of the day is the selection with the highest chance once the bookmaker’s margin is removed. Even a 75% pick loses one time in four, which is why every result, wins and losses, is on the track record.'],
+  ['Where can I find sure 5 odds?', 'A five-leg slip is the least sure bet there is: five legs that are each 80% likely win only about 33% of the time (0.8 to the power of 5). Our 5 odds page builds a slip from the strongest picks and shows the combined chance, so you see the real risk before you stake.'],
+];
+export const SURE_FAQ = Object.fromEntries(['index.html', 'pick-of-the-day.html', '5-odds-predictions.html'].map((f) => [f, SURE]));
