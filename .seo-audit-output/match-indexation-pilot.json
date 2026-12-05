@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:08:33.963Z",
+  "generatedAt": "2026-12-05T06:07:22.277Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -11,7 +11,7 @@
       "date": "2026-12-02",
       "title": "FC Barcelona 2–1 Atlético Madrid: Match Report (2 Dec)",
       "h1": "FC Barcelona 2–1 Atlético Madrid: match report",
-      "visibleWords": 1913,
+      "visibleWords": 1922,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -46,7 +46,7 @@
       "date": "2026-12-02",
       "title": "Bournemouth 0–0 Brighton & Hove Albion: Match Report (2 Dec)",
       "h1": "Bournemouth 0–0 Brighton & Hove Albion: match report",
-      "visibleWords": 1878,
+      "visibleWords": 1908,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -81,7 +81,7 @@
       "date": "2026-12-02",
       "title": "Hull City 1–1 Nottingham Forest: Match Report (2 Dec)",
       "h1": "Hull City 1–1 Nottingham Forest: match report",
-      "visibleWords": 1618,
+      "visibleWords": 1648,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -116,7 +116,7 @@
       "date": "2026-12-02",
       "title": "Real Sociedad 0–4 Real Madrid: Match Report (2 Dec)",
       "h1": "Real Sociedad 0–4 Real Madrid: match report",
-      "visibleWords": 1917,
+      "visibleWords": 1927,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -151,7 +151,7 @@
       "date": "2026-12-03",
       "title": "Bahia 2–1 Atlético Mineiro: Match Report (3 Dec)",
       "h1": "Bahia 2–1 Atlético Mineiro: match report",
-      "visibleWords": 1757,
+      "visibleWords": 1785,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -186,7 +186,7 @@
       "date": "2026-12-03",
       "title": "Santos 4–0 Botafogo: Match Report (3 Dec)",
       "h1": "Santos 4–0 Botafogo: match report",
-      "visibleWords": 1666,
+      "visibleWords": 1694,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -221,7 +221,7 @@
       "date": "2026-11-30",
       "title": "Lecce 1–2 Atalanta: Match Report (30 Nov)",
       "h1": "Lecce 1–2 Atalanta: match report",
-      "visibleWords": 1754,
+      "visibleWords": 1762,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -256,7 +256,7 @@
       "date": "2026-12-03",
       "title": "Atlético Nacional 1–1 Independiente Santa Fe",
       "h1": "Atlético Nacional 1–1 Independiente Santa Fe: match report",
-      "visibleWords": 1548,
+      "visibleWords": 1564,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -291,7 +291,7 @@
       "date": "2026-12-02",
       "title": "Heart of Midlothian 4–1 Aberdeen: Match Report (2 Dec)",
       "h1": "Heart of Midlothian 4–1 Aberdeen: match report",
-      "visibleWords": 1472,
+      "visibleWords": 1496,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -326,7 +326,7 @@
       "date": "2026-12-02",
       "title": "América de Cali 0–1 Millonarios: Match Report (2 Dec)",
       "h1": "América de Cali 0–1 Millonarios: match report",
-      "visibleWords": 1492,
+      "visibleWords": 1515,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -361,7 +361,7 @@
       "date": "2026-12-01",
       "title": "Bradford City 1–1 Milton Keynes Dons: Match Report (1 Dec)",
       "h1": "Bradford City 1–1 Milton Keynes Dons: match report",
-      "visibleWords": 1465,
+      "visibleWords": 1474,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -396,7 +396,7 @@
       "date": "2026-12-03",
       "title": "St.Louis City 1–0 Los Angeles FC: Match Report (3 Dec)",
       "h1": "St.Louis City 1–0 Los Angeles FC: match report",
-      "visibleWords": 1451,
+      "visibleWords": 1467,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -431,7 +431,7 @@
       "date": "2026-12-01",
       "title": "Mansfield Town 0–2 Stockport County: Match Report (1 Dec)",
       "h1": "Mansfield Town 0–2 Stockport County: match report",
-      "visibleWords": 1449,
+      "visibleWords": 1459,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -466,7 +466,7 @@
       "date": "2026-12-02",
       "title": "Dundee FC 1–3 Celtic: Match Report (2 Dec)",
       "h1": "Dundee FC 1–3 Celtic: match report",
-      "visibleWords": 1410,
+      "visibleWords": 1435,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -501,7 +501,7 @@
       "date": "2026-12-03",
       "title": "New England Revolution 2–1 Philadelphia Union",
       "h1": "New England Revolution 2–1 Philadelphia Union: match report",
-      "visibleWords": 1437,
+      "visibleWords": 1454,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -536,7 +536,7 @@
       "date": "2026-12-03",
       "title": "CD Toluca 2–1 Cruz Azul: Match Report (3 Dec)",
       "h1": "CD Toluca 2–1 Cruz Azul: match report",
-      "visibleWords": 1421,
+      "visibleWords": 1430,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -571,7 +571,7 @@
       "date": "2026-11-30",
       "title": "Cagliari 0–1 AC Milan: Match Report (30 Nov)",
       "h1": "Cagliari 0–1 AC Milan: match report",
-      "visibleWords": 1809,
+      "visibleWords": 1816,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -641,7 +641,7 @@
       "date": "2026-11-30",
       "title": "Benfica 4–0 Famalicão: Match Report (30 Nov)",
       "h1": "Benfica 4–0 Famalicão: match report",
-      "visibleWords": 1746,
+      "visibleWords": 1755,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -711,7 +711,7 @@
       "date": "2026-11-30",
       "title": "Casa Pia 1–1 Sporting Braga: Match Report (30 Nov)",
       "h1": "Casa Pia 1–1 Sporting Braga: match report",
-      "visibleWords": 1503,
+      "visibleWords": 1511,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
