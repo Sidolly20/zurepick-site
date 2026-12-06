@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T21:52:04.746Z",
+  "generatedAt": "2026-12-06T01:15:38.882Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -46,7 +46,7 @@
       "date": "2026-12-02",
       "title": "Bournemouth 0–0 Brighton & Hove Albion: Match Report (2 Dec)",
       "h1": "Bournemouth 0–0 Brighton & Hove Albion: match report",
-      "visibleWords": 1908,
+      "visibleWords": 1891,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -81,7 +81,7 @@
       "date": "2026-12-02",
       "title": "Hull City 1–1 Nottingham Forest: Match Report (2 Dec)",
       "h1": "Hull City 1–1 Nottingham Forest: match report",
-      "visibleWords": 1648,
+      "visibleWords": 1631,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -291,7 +291,7 @@
       "date": "2026-12-02",
       "title": "Heart of Midlothian 4–1 Aberdeen: Match Report (2 Dec)",
       "h1": "Heart of Midlothian 4–1 Aberdeen: match report",
-      "visibleWords": 1496,
+      "visibleWords": 1480,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -326,7 +326,7 @@
       "date": "2026-12-02",
       "title": "América de Cali 0–1 Millonarios: Match Report (2 Dec)",
       "h1": "América de Cali 0–1 Millonarios: match report",
-      "visibleWords": 1515,
+      "visibleWords": 1509,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -466,7 +466,7 @@
       "date": "2026-12-02",
       "title": "Dundee FC 1–3 Celtic: Match Report (2 Dec)",
       "h1": "Dundee FC 1–3 Celtic: match report",
-      "visibleWords": 1435,
+      "visibleWords": 1419,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
