@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:59:05.698Z",
+  "generatedAt": "2026-12-06T23:02:30.083Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -46,7 +46,7 @@
       "date": "2026-12-02",
       "title": "Bournemouth 0–0 Brighton & Hove Albion: Match Report (2 Dec)",
       "h1": "Bournemouth 0–0 Brighton & Hove Albion: match report",
-      "visibleWords": 1891,
+      "visibleWords": 1887,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -81,7 +81,7 @@
       "date": "2026-12-02",
       "title": "Hull City 1–1 Nottingham Forest: Match Report (2 Dec)",
       "h1": "Hull City 1–1 Nottingham Forest: match report",
-      "visibleWords": 1631,
+      "visibleWords": 1627,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -151,7 +151,7 @@
       "date": "2026-12-03",
       "title": "Bahia 2–1 Atlético Mineiro: Match Report (3 Dec)",
       "h1": "Bahia 2–1 Atlético Mineiro: match report",
-      "visibleWords": 1785,
+      "visibleWords": 1764,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -186,7 +186,7 @@
       "date": "2026-12-03",
       "title": "Santos 4–0 Botafogo: Match Report (3 Dec)",
       "h1": "Santos 4–0 Botafogo: match report",
-      "visibleWords": 1694,
+      "visibleWords": 1675,
       "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -256,7 +256,7 @@
       "date": "2026-12-03",
       "title": "Atlético Nacional 1–1 Independiente Santa Fe",
       "h1": "Atlético Nacional 1–1 Independiente Santa Fe: match report",
-      "visibleWords": 1564,
+      "visibleWords": 1558,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -326,7 +326,7 @@
       "date": "2026-12-02",
       "title": "América de Cali 0–1 Millonarios: Match Report (2 Dec)",
       "h1": "América de Cali 0–1 Millonarios: match report",
-      "visibleWords": 1509,
+      "visibleWords": 1503,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -396,7 +396,7 @@
       "date": "2026-12-03",
       "title": "St.Louis City 1–0 Los Angeles FC: Match Report (3 Dec)",
       "h1": "St.Louis City 1–0 Los Angeles FC: match report",
-      "visibleWords": 1467,
+      "visibleWords": 1461,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -501,7 +501,7 @@
       "date": "2026-12-03",
       "title": "New England Revolution 2–1 Philadelphia Union",
       "h1": "New England Revolution 2–1 Philadelphia Union: match report",
-      "visibleWords": 1454,
+      "visibleWords": 1448,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
