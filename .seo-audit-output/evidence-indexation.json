@@ -5,7 +5,7 @@
     "minModules": 4,
     "maxPages": 150
   },
-  "considered": 557,
+  "considered": 515,
   "indexed": [
     "prediction-rb-leipzig-vs-1-fsv-mainz-05-2026-12-05.html",
     "prediction-bayer-04-leverkusen-vs-borussia-m-gladbach-2026-12-05.html",
@@ -15,7 +15,6 @@
     "prediction-eintracht-frankfurt-vs-sv-werder-bremen-2026-12-05.html",
     "prediction-santa-clara-vs-fc-porto-2026-12-05.html",
     "prediction-sc-freiburg-vs-tsg-hoffenheim-2026-12-05.html",
-    "prediction-manchester-city-vs-leeds-united-2026-12-02.html",
     "prediction-nottingham-forest-vs-brighton-and-hove-albion-2026-12-05.html",
     "prediction-villarreal-vs-real-sociedad-2026-12-05.html",
     "prediction-aston-villa-vs-crystal-palace-2026-12-05.html",
@@ -24,13 +23,11 @@
     "prediction-brentford-vs-manchester-city-2026-12-05.html",
     "prediction-willem-ii-tilburg-vs-feyenoord-2026-12-05.html",
     "prediction-bournemouth-vs-brighton-and-hove-albion-2026-12-02.html",
-    "prediction-chelsea-vs-crystal-palace-2026-12-02.html",
     "prediction-fc-barcelona-vs-atletico-madrid-2026-12-02.html",
     "prediction-toulouse-vs-paris-saint-germain-2026-12-04.html",
     "prediction-rc-lens-vs-le-havre-2026-12-05.html",
     "prediction-bristol-city-vs-swansea-city-2026-12-05.html",
     "prediction-middlesbrough-vs-derby-county-2026-12-05.html",
-    "prediction-newcastle-united-vs-manchester-united-2026-12-02.html",
     "prediction-atletico-madrid-vs-real-betis-2026-12-06.html",
     "prediction-west-bromwich-albion-vs-cardiff-city-2026-12-08.html",
     "prediction-portsmouth-vs-west-bromwich-albion-2026-12-05.html",
@@ -40,14 +37,12 @@
     "prediction-wolverhampton-vs-southampton-2026-12-05.html",
     "prediction-sheffield-united-vs-west-ham-united-2026-12-04.html",
     "prediction-rc-strasbourg-vs-lorient-2026-12-05.html",
-    "prediction-aston-villa-vs-everton-2026-12-02.html",
     "prediction-rayo-vallecano-vs-levante-ud-2026-12-05.html",
     "prediction-athletic-club-vs-real-madrid-2026-12-06.html",
     "prediction-afc-ajax-vs-fc-utrecht-2026-12-06.html",
     "prediction-olympique-de-marseille-vs-ogc-nice-2026-12-06.html",
     "prediction-cagliari-vs-ac-milan-2026-11-30.html",
     "prediction-bologna-vs-as-roma-2026-12-04.html",
-    "prediction-brentford-vs-arsenal-2026-12-02.html",
     "prediction-go-ahead-eagles-vs-fc-twente-2026-12-06.html",
     "prediction-watford-vs-millwall-2026-12-05.html",
     "prediction-deportivo-alaves-vs-espanyol-2026-12-04.html",
@@ -58,6 +53,7 @@
     "prediction-fc-schalke-04-vs-borussia-dortmund-2026-12-06.html",
     "prediction-lecce-vs-atalanta-2026-11-30.html",
     "prediction-tottenham-hotspur-vs-arsenal-2026-12-06.html",
+    "prediction-birmingham-city-vs-watford-2026-12-08.html",
     "prediction-ac-milan-vs-parma-2026-12-06.html",
     "prediction-burnley-vs-preston-north-end-2026-12-06.html",
     "prediction-getafe-vs-valencia-2026-12-06.html",
@@ -75,7 +71,6 @@
     "prediction-benfica-vs-famalicao-2026-11-30.html",
     "prediction-manchester-united-vs-coventry-city-2026-12-05.html",
     "prediction-cd-nacional-vs-benfica-2026-12-05.html",
-    "prediction-liverpool-fc-vs-sunderland-2026-12-02.html",
     "prediction-paris-fc-vs-le-mans-2026-12-05.html",
     "prediction-santos-vs-botafogo-2026-12-03.html",
     "prediction-norwich-city-vs-wrexham-2026-12-05.html",
@@ -105,7 +100,6 @@
     "prediction-wrexham-vs-charlton-athletic-2026-12-08.html",
     "prediction-ado-den-haag-vs-excelsior-2026-12-06.html",
     "prediction-west-ham-united-vs-middlesbrough-2026-12-08.html",
-    "prediction-birmingham-city-vs-watford-2026-12-08.html",
     "prediction-queens-park-rangers-vs-wolverhampton-2026-12-08.html",
     "prediction-venezia-vs-sassuolo-2026-12-07.html",
     "prediction-troyes-vs-olympique-lyonnais-2026-12-06.html",
@@ -116,8 +110,8 @@
     "prediction-sevilla-vs-malaga-cf-2026-12-07.html"
   ],
   "skipped": {
-    "evidence": 450,
-    "leagueIndexable": 281,
-    "depth": 124
+    "evidence": 414,
+    "leagueIndexable": 249,
+    "depth": 104
   }
 }
