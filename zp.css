@@ -1302,3 +1302,154 @@ h1 .lgo.ph::before{content:attr(data-t)}
 .gm-svg{display:block;width:100%;max-width:420px;height:auto;margin:.6rem 0}.gm-b{fill:var(--brand)}.gm-l{font:700 13px var(--f);fill:var(--ink)}.gm-v{font:12px var(--f);fill:var(--mut)}
 .ctx-rg{padding:.7rem .9rem;border-radius:var(--r2);background:var(--warn-soft);color:var(--warn)}
 .lgr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.lgr-b{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:.9rem 1rem}.lgr-b h3{margin:0 0 .2rem}.lgr-b ol{margin:.4rem 0 0;padding-left:1.2rem}.lgr-b li{padding:.1rem 0}.lgr-b b{float:right}
+
+
+/* ==========================================================================
+   v5 — DAYLIGHT SCOREBOARD  (look only: no markup, no behaviour, nothing moves)
+   Warm paper pages, an ink scoreboard header/footer, and one orange taken from the logo.
+   Green is used ONLY for wins and good results; red only for losses and live.
+   ========================================================================== */
+:root{
+  --bg:#f5f0e8;--card:#ffffff;--soft:#efe8dc;--surf2:#1b1612;--ink:#17120d;--mut:#665b51;
+  --line:rgba(23,18,13,.09);--line2:rgba(23,18,13,.17);
+  --brand:#ff5a1f;--brand-d:#c2410c;--brand-soft:rgba(255,90,31,.10);
+  --ok:#0e8a4e;--ok-soft:rgba(14,138,78,.11);--bad:#d3303b;--bad-soft:rgba(211,48,59,.10);--live:#e5303a;
+  --warn:#8a5a00;--warn-soft:rgba(245,176,0,.18);--gold:#f0a800;
+  --r:18px;--r2:13px;
+  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(23,18,13,.06),0 14px 26px -20px rgba(23,18,13,.38);
+  --mint:#ff5a1f;--mint2:#ff7a45;--coral:#d3303b;--s1:#ffffff;--s2:#faf6ef;--hair:rgba(23,18,13,.09);
+  color-scheme:light;
+}
+html,body{background:var(--bg)}
+body{background:radial-gradient(900px 380px at 100% -60px,rgba(255,90,31,.10),transparent 70%),var(--bg);background-attachment:scroll;color:var(--ink)}
+body::before{display:none}
+::selection{background:var(--brand);color:#fff}
+:focus-visible{outline-color:rgba(255,90,31,.75)}
+a{color:var(--brand-d)}a:hover{color:var(--brand)}
+
+/* ink surfaces: everything dark gets its own light-on-dark colours */
+header,.ticker,.tabbar,footer,.potd-hero,.sel,.dk{
+  --ink:#fff;--mut:rgba(255,255,255,.68);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.2);
+  --brand-d:#ffb089;--brand-soft:rgba(255,255,255,.1);color:#fff}
+header{background:rgba(23,18,13,.97);border-bottom:0;box-shadow:0 8px 22px -16px rgba(23,18,13,.8)}
+header a,header summary{color:#fff}
+.logo i{background:var(--brand);color:#fff}
+header nav a{color:rgba(255,255,255,.74)}header nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+header nav a[aria-current]{background:var(--brand);color:#fff}
+header .bt>summary{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.ticker{background:#100c09;border-color:rgba(255,255,255,.06)}
+.ticker a{color:#f3ece2}
+
+/* hero + stats */
+.hero h1 em,h1 em,h2 em{background:none;-webkit-text-fill-color:currentColor;color:var(--brand)}
+.hero .lead,.lead,.hero .hx{color:var(--mut)}
+.hero .eyebrow{background:var(--brand-soft);color:var(--brand-d)}
+.kp>div{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.kp>div::before,.kp>div::after{display:none}
+.kp .lv b{color:var(--live)}
+.ring{background:conic-gradient(var(--brand) calc(var(--p)*1%),rgba(23,18,13,.12) 0)}
+
+/* buttons: orange, white text */
+.btn.p,.mega,.tg,button.tg,.cb,.calc button,.sheet button,form button,#slip button{background:linear-gradient(180deg,#ff7a45,#ff5a1f);color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px rgba(255,90,31,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.p:hover,.mega:hover,.cb:hover,.tg:hover{color:#fff;filter:brightness(1.04)}
+
+/* banker of the day: the one bold ink card */
+.potd-hero{border:1px solid rgba(255,255,255,.08);background:radial-gradient(120% 100% at 100% 0,rgba(255,90,31,.45),transparent 55%),radial-gradient(90% 80% at 0 100%,rgba(240,168,0,.14),transparent 60%),linear-gradient(165deg,#2a1d13,#17120d 75%);box-shadow:0 30px 56px -34px rgba(255,90,31,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.potd-hero .pp{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.potd-hero .pp>span+span{border-left-color:rgba(255,255,255,.12)}
+.potd-rec{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)}
+
+/* cards: games worth a look, league tiles, generic */
+.rc{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.rc:hover{border-color:rgba(255,90,31,.45)}
+.lg>h3 em,.lg>h3 span{background:rgba(255,255,255,.14);color:#fff}
+
+/* match cards */
+.row,body .row{background:var(--card);border:1px solid var(--line2);box-shadow:0 1px 0 #fff inset,0 10px 18px -16px rgba(23,18,13,.45);--ld:transparent;--ld2:transparent}
+.row.win,body .row.win{border-color:rgba(14,138,78,.45);box-shadow:0 1px 0 #fff inset,0 10px 18px -16px rgba(14,138,78,.5)}
+.row.loss{border-color:rgba(211,48,59,.4)}
+.row.live,body .row.live{background:linear-gradient(180deg,rgba(229,48,58,.07),#fff);border-color:rgba(229,48,58,.45)}
+body .row:hover{border-color:rgba(255,90,31,.5)}
+.row time,body .row time,body .row.win time,body .row.loss time,body .row.live time{background:var(--soft);color:var(--ink)}
+.row .tm b,.row .tm b+b,body .row .tm b{color:var(--ink)}
+body .row .sb strong,.row .sb strong{color:var(--ink)}
+.row .sb small,.row .nt,.row .pp,.row .lgt{color:var(--mut)}
+.row .up{color:var(--ok)}
+.lgo,.bd{background:#fff}
+/* the pick bar: a confidence meter with a dark odds chip */
+body .row .oc,body .row .oc.pick{background:#fbf7f0;border:1px solid var(--line2);color:var(--ink)}
+body .row .oc.pick::before{background:linear-gradient(90deg,rgba(255,90,31,.10),rgba(255,90,31,.30));border-right:2px solid var(--brand)}
+body .row .oc .pn,body .row .oc .pn b{color:var(--ink)}
+body .row .oc.pick .pc{color:var(--brand-d)}
+body .row .oc.pick .pi{color:var(--ink)}
+body .row .oc.pick .po,body .row .oc .po,.row .oc.pick .po{background:#17120d!important;color:#fff!important}
+body .row .oc:not(.pick) .po,.row .oc:not(.pick) .po{background:var(--soft)!important;color:var(--ink)!important}
+.row .oc.pick .pr{background:rgba(23,18,13,.10);color:var(--ink)}
+body .row.win .oc.pick{background:var(--ok-soft);border-color:rgba(14,138,78,.55)}
+body .row.win .oc.pick::before{background:linear-gradient(90deg,rgba(14,138,78,.16),rgba(14,138,78,.34));border-right-color:var(--ok)}
+body .row.win .oc.pick .pc{color:var(--ok)}
+body .row.win .oc.pick .po{background:var(--ok)!important}
+body .row.loss .oc.pick{background:var(--bad-soft);border-color:rgba(211,48,59,.5);color:var(--bad)}
+body .row.loss .oc.pick::before{display:none}
+body .row.loss .oc.pick .pc,body .row.loss .oc.pick .pn,body .row.loss .oc.pick .pn b{color:var(--bad)}
+body .row.loss .oc.pick .po{background:var(--bad)!important}
+.row.pst .oc.pick,body .row.pst .oc.pick{background:var(--soft);color:var(--mut)}
+.row.pst .oc.pick .po{background:rgba(23,18,13,.12)!important;color:var(--mut)!important}
+.row .oc.nopick{background:var(--soft);color:var(--mut)}
+
+/* floating dock */
+.tabbar{background:rgba(23,18,13,.94);border-color:rgba(255,255,255,.12);box-shadow:0 18px 36px -14px rgba(23,18,13,.7)}
+.tabbar a,.tabbar button{color:rgba(255,255,255,.66)}
+.tabbar [aria-current],.tabbar .on,.tabbar a.on{background:var(--brand);color:#fff}
+
+/* footer: ink */
+footer{background:#17120d;border-top:3px solid var(--brand);color:rgba(255,255,255,.8)}
+footer a{color:#ffd2bd}footer a:hover{color:#fff}
+footer h2,footer h3,footer h4,footer b,footer strong{color:#fff}
+
+/* v5 fixes: beat the old dark-theme rules that were written later in this file */
+header summary,header .mm>summary,header details>summary{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important}
+header summary *{color:#fff!important}
+.potd-hero{background:radial-gradient(120% 100% at 100% 0,rgba(255,90,31,.5),transparent 55%),radial-gradient(90% 80% at 0 100%,rgba(240,168,0,.16),transparent 60%),linear-gradient(165deg,#2c1e14,#17120d 75%)!important;border:1px solid rgba(255,255,255,.08)!important;color:#fff!important}
+.potd-hero *{border-color:rgba(255,255,255,.14)}
+.potd-hero a,.potd-hero b,.potd-hero strong,.potd-hero h2,.potd-hero h3,.potd-hero div,.potd-hero span{color:inherit}
+.potd-hero .pc,.potd-hero .po,.potd-hero .pct,.potd-hero [class*="odd"],.potd-hero [class*="chance"] b{color:#ffb089}
+.rc,.rc.top{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line2)!important}
+.rc.top{background:linear-gradient(150deg,rgba(255,90,31,.14),#fff 62%)!important;border-color:rgba(255,90,31,.45)!important}
+.rc *{color:inherit}
+.rc .mut,.rc small,.rc .lg,.rc .lgn{color:var(--mut)!important}
+body .row .tm b,body .row .tm b+b{color:var(--ink)!important}
+body .row .tm b+b{color:#4a4037!important}
+body .row time,body .row.win time,body .row.loss time,body .row.live time{background:#f8f3ea!important;color:var(--ink)!important}
+body .row time small{color:var(--mut)}
+.lg>h3{background:#17120d!important;color:rgba(255,255,255,.88)!important;text-shadow:none!important}
+.lg>h3 *{color:inherit}
+.tick{background:#211812!important;color:#f6ece3!important;border-bottom:1px solid #100c09!important}
+.tick .tk-l{background:#100c09!important;color:#ffd2bd!important}
+.tick a{color:#f6ece3}
+.rc.top{background:radial-gradient(120% 90% at 100% 0,rgba(255,90,31,.42),transparent 60%),linear-gradient(165deg,#2c1e14,#17120d)!important;color:#fff!important;border-color:rgba(255,255,255,.1)!important}
+.rc.top *{color:inherit}
+.rc.top .rc-lg,.rc.top .rc-tm i,.rc.top .rc-tip small,.rc.top .rc-lg *{color:#ffd2bd!important}
+.rc.top .ring::before{background:#241a12}
+.rc.top .rc-go{background:#f5b301;color:#3a2a00!important}
+.tick .tk-w::before{background:linear-gradient(90deg,#211812,rgba(33,24,18,0))!important}
+.tabbar a{color:rgba(255,255,255,.66)}
+.tabbar a[aria-current],body .tabbar a[aria-current]{background:var(--brand)!important;color:#fff!important;box-shadow:0 8px 16px -8px rgba(255,90,31,.8)}
+.tabbar a[aria-current] i,.tabbar a[aria-current] span{color:#fff!important}
+footer.site{background:#17120d!important;color:#e8dfd5!important;border-top:3px solid var(--brand)!important}
+footer.site a{color:#f6ece3!important}footer.site a:hover{color:#ff8a54!important}
+footer.site .fbrand p,footer.site .fine{color:#b9ada1!important}
+footer.site .fg b{color:#ff8a54!important}
+footer.site .fx summary::after,footer.site .fine a{color:#ff8a54!important}
+footer.site .fx{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important}
+.prose p,.prose li,.mx-story p,.ocard-bio{color:#3d342b}
+.prose a,.mx-story a{color:var(--brand-d)}
+.faq-i p{color:#4a4037}
+.row .tm b+b a.tl,body .row .tm a.tl{color:#4a4037!important}
+.bd.mn,.mn{background:hsl(var(--h) 70% 93%)!important;color:hsl(var(--h) 60% 28%)!important;box-shadow:inset 0 0 0 1px hsl(var(--h) 50% 78%)!important}
+.tag,.tag *,td .tag,table .on,table td em,td.on,td b.on{color:var(--ok)}
+.tag{background:var(--ok-soft)}
+table td[class*="w"],table .w,table td.win{color:var(--ok)}
+.rc:not(.top) small,.rc:not(.top) .rc-lg,.rc:not(.top) .rc-tm i{color:var(--mut)!important}
+tr.on td,tr.pickrow td,td.on,tr.hl td,.on>td{color:#0a6b3c!important}
+tr.on td em,tr.hl td em,td.on em,em.on{color:#0a6b3c}
