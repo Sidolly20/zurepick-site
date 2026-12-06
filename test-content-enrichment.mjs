@@ -55,7 +55,7 @@ test('match pages are indexed only when approved or when they pass the evidence 
     if (approved.has(file) || evidence.has(file)) { assert.match(html, /<meta name="robots" content="index,follow/i); indexed++; }
     else { assert.match(html, /<meta name="robots" content="noindex,\s*follow/i, `${file} must remain excluded`); noindex++; }
   }
-  assert.ok(indexed >= 25 && indexed <= 175, `indexed ${indexed}`);
+  assert.ok(indexed >= 25 && indexed <= 425, `indexed ${indexed}`);
   assert.ok(noindex > indexed, 'indexation must stay selective');
 });
 test('team pages are indexed only when they carry results evidence', () => {

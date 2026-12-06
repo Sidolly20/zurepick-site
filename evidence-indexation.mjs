@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const strip = (s) => s.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 const INDEX = '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">';
-export const RULES = { minWords: 1000, minHeadings: 12, minModules: 4, maxPages: 150 };
+export const RULES = { minWords: 1000, minHeadings: 12, minModules: 3, maxPages: 400 };
 
 export function assessEvidence(html, file, origin, leagueHtml) {
   const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? '', main = html.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? '';
