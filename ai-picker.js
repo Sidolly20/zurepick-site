@@ -186,6 +186,35 @@ function dnaHtml(list) {
   const names = Object.fromEntries(E.MARKETS), lgs = new Set(list.map((g) => g.m.lg)).size;
   return `<div class="zx-dna"><div class="zx-dna-bar" role="img" aria-label="Mix of markets">${Object.entries(c).map(([k, n], i) => `<i style="flex:${n};background:${MIXC[k]};--i:${i}"></i>`).join('')}</div><p>${Object.entries(c).map(([k, n]) => `<span><u style="background:${MIXC[k]}"></u>${names[k]} ${n}</span>`).join('')}<span>${lgs} league${lgs === 1 ? '' : 's'}</span></p></div>`;
 }
+
+/* ---------- stress test: how a slip can land, not just whether all legs win ---------- */
+function landDist(ps) { // chance that exactly k of the legs land (legs treated as independent)
+  let d = [1];
+  for (const p of ps) { const n = new Array(d.length + 1).fill(0); d.forEach((v, k) => { n[k] += v * (1 - p); n[k + 1] += v * p; }); d = n; }
+  return d;
+}
+function stressHtml(list, s, edit) {
+  if (s.target === 1 || list.length < 2) return '';
+  const ps = list.map((g) => Math.min(0.99, Math.max(0.01, g.c / 100))), N = ps.length, d = landDist(ps);
+  const atLeast = (k) => d.slice(k).reduce((t, v) => t + v, 0);
+  const rows = [[N, `All ${N} land`]];
+  if (N >= 3) rows.push([N - 1, `At least ${N - 1} of ${N} land`]);
+  if (N >= 5) rows.push([N - 2, `At least ${N - 2} of ${N} land`]);
+  const wi = ps.reduce((m, p, i) => (p < ps[m] ? i : m), 0), w = list[wi];
+  const odds = totalOf(s) / w.od, ch = chanceOf(s) / ps[wi];
+  const unlocked = list.some((g) => !state.locked.some((x) => E.gid(x) === E.gid(g)));
+  return `<section class="zx-str" aria-label="Slip stress test"><h3>Stress test</h3>
+    <ul>${rows.map(([k, t]) => { const a = atLeast(k); return `<li><span>${t}</span><b>${pct(a)}</b><i style="--w:${Math.max(2, Math.round(a * 100))}%"></i></li>`; }).join('')}</ul>
+    <p class="zx-weak"><b>Weakest leg:</b> ${esc(w.m.h)} v ${esc(w.m.a)} at ${Math.round(w.c)}%.<br>Without it this slip is ${odds.toFixed(2)} odds with a ${pct(Math.min(1, ch))} chance.</p>
+    ${edit && unlocked ? '<button type="button" data-act="weakest">Swap the weakest leg</button>' : ''}</section>`;
+}
+async function swapWeakest() {
+  const s = state.slip; if (!s || !s.legs.length) return;
+  const free = s.legs.filter((g) => !state.locked.some((x) => E.gid(x) === E.gid(g)));
+  if (!free.length) return toast('Every game is kept. Unkeep one to swap it.');
+  const w = free.reduce((m, g) => (g.c < m.c ? g : m), free[0]);
+  return swap(E.gid(w));
+}
 function renderSlip({ print = false, old = null } = {}) {
   const s = state.slip, out = $('zxOut');
   if (!s) { out.innerHTML = `<div class="zx-empty"><b>No slip yet</b><span>Choose your odds to build one.</span><button type="button" class="zx-btn zx-solid" data-go="odds">Choose odds</button></div>`; return; }
@@ -200,7 +229,7 @@ function renderSlip({ print = false, old = null } = {}) {
   out.innerHTML = `<article class="zx-ticket${print ? ' zx-print' : ''}" aria-label="${esc(title(s))}">
     <header><small>${dayWord(s.date)} · ${lab(s.date)}${s.shared ? ' · shared with you' : ''}</small><h2>${title(s)}</h2></header>
     <ol>${rows}</ol>
-    ${timelineHtml(list)}${dnaHtml(list)}
+    ${timelineHtml(list)}${dnaHtml(list)}${stressHtml(list, s, edit)}
     <div class="zx-sum"><div><small>${s.target === 1 ? 'Shot odds' : 'Total odds'}</small><b>${total.toFixed(2)}</b></div><div class="zx-chance"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="zx-arc" cx="18" cy="18" r="15.9" style="stroke-dasharray:${(ch * 100).toFixed(1)} 100"/></svg><span><small>Chance</small><b>${pct(ch)}</b></span></div></div>
     ${edit ? '<p class="zx-hint">Swipe a game sideways to remove it.</p>' : ''}
     <p class="zx-info">${ch < 0.5 ? `About 1 in ${inN(ch)} like this wins. ` : ''}${esc(s.info || '')}</p>
@@ -313,7 +342,7 @@ function save() {
   if (state.saved.some((x) => x.key === key)) return toast('Already saved in My slips');
   state.saved.unshift({
     key, id: Date.now(), target: s.target, date: s.date, stake: state.stake,
-    legs: s.legs.map((g) => ({ id: E.gid(g), h: g.m.h, a: g.m.a, d: g.m.d, lg: g.m.lg || '', cn: g.m.cn || '', k: g.k, i: g.i, od: g.od, lb: g.lb })),
+    legs: s.legs.map((g) => ({ id: E.gid(g), h: g.m.h, a: g.m.a, d: g.m.d, lg: g.m.lg || '', cn: g.m.cn || '', k: g.k, i: g.i, od: g.od, lb: g.lb, c: Math.round(g.c) })),
   });
   state.saved = state.saved.slice(0, 30);
   const kept = store.set('zp_slips', state.saved);
@@ -346,6 +375,7 @@ function confetti() {
 }
 const WORD = { won: 'Won', lost: 'Lost', void: 'Void', live: 'Live', wait: 'Pending', check: 'Check score' };
 
+setInterval(() => { if (!document.hidden && !app.hidden && view === 'mine') renderSaved(); }, 60000);
 async function renderSaved() {
   const box = $('zxMine');
   if (!state.saved.length) { box.innerHTML = `<div class="zx-empty"><b>No saved slips yet</b><span>Build a slip and tap “Save and track”. Scores and won or lost show here.</span></div>`; return; }
@@ -365,9 +395,15 @@ async function renderSaved() {
     if (status === 'won' && !s.cheered) s.just = true;
     if (status === 'won') won++; if (status === 'lost') lost++;
     const odds = s.target === 1 ? s.legs[0].od : rows.reduce((t, r) => t * (r.g === 'void' ? 1 : r.l.od), 1);
+    const GL = { won: 'won', lost: 'lost', live: 'live', void: 'void' }, done = rows.filter((r) => r.g === 'won' || r.g === 'void').length;
+    const left = rows.filter((r) => r.g === 'wait' || r.g === 'live' || r.g === 'check'), N = rows.length;
+    const alive = status === 'lost' ? 'Out. One leg lost.' : status === 'won' ? 'Every game landed.' : left.length ? `${done} of ${N} landed, ${left.length} to play${left.every((r) => r.l.c) && s.target !== 1 ? `, ${pct(left.reduce((t, r) => t * r.l.c / 100, 1))} still to land` : ''}` : '';
+    const strip = `<div class="zx-live" role="img" aria-label="${done} of ${N} games landed">${rows.map((r) => `<i class="${GL[r.g] || ''}"></i>`).join('')}</div><p class="zx-alive">${alive}</p>`;
+    const mark = { won: '✅', lost: '❌', live: '🔴', void: '➖' };
+    const shareMsg = `ZurePick ${title(s)} · ${lab(s.date)}: ${WORD[status]}\n` + rows.map((r) => `${mark[r.g] || '⏳'} ${r.l.h} v ${r.l.a}: ${r.l.lb} @${r.l.od.toFixed(2)}${r.score && /–/.test(r.score) ? ' (' + r.score + ')' : ''}`).join('\n') + '\n' + URL_;
     return `<article class="zx-saved"><header><div><b>${title(s)}</b><small>${lab(s.date)} · ${odds.toFixed(2)} odds${s.stake > 0 ? ` · stake ${money(s.stake)}${status === 'won' ? `, return ${money(s.stake * odds)}` : ''}` : ''}</small></div><span class="zx-st ${status}">${WORD[status]}</span></header>
-      <ul>${rows.map((r) => `<li><span><b>${esc(r.l.h)} v ${esc(r.l.a)}</b>${esc(r.l.lb)} @ ${r.l.od.toFixed(2)}${r.l.lg ? `<small class="zx-where"><span>${esc(whereOf(r.l))}</span><time>${kickOf(r.l.d)}</time></small>` : ''}</span><em>${esc(r.score)}</em><i class="zx-st ${r.g}">${WORD[r.g]}</i></li>`).join('')}</ul>
-      <button type="button" data-del="${s.id}">Remove</button></article>`;
+      ${s.target === 1 ? '' : strip}<ul>${rows.map((r) => `<li><span><b>${esc(r.l.h)} v ${esc(r.l.a)}</b>${esc(r.l.lb)} @ ${r.l.od.toFixed(2)}${r.l.lg ? `<small class="zx-where"><span>${esc(whereOf(r.l))}</span><time>${kickOf(r.l.d)}</time></small>` : ''}</span><em>${esc(r.score)}</em><i class="zx-st ${r.g}">${WORD[r.g]}</i></li>`).join('')}</ul>
+      <div class="zx-sacts"><a href="https://wa.me/?text=${encodeURIComponent(shareMsg)}" target="_blank" rel="noopener">Share status</a><button type="button" data-del="${s.id}">Remove</button></div></article>`;
   });
   // celebrate a win once, the first time it is seen
   const fresh = state.saved.filter((s) => s.just);
@@ -486,6 +522,7 @@ app.addEventListener('click', (e) => {
   if (d.act === 'mine') return showMine();
   if (d.act === 'clear') { state.locked = []; syncControls(); return renderSlip(); }
   if (d.act === 'save') return save();
+  if (d.act === 'weakest') return swapWeakest();
   if (d.act === 'shuffle') { state.seed++; return run(state.slip.target, { shuffle: true }); }
   if (d.act === 'picture') return picture();
   if (d.act === 'copy') return copy(text(state.slip) + '\n' + shareUrl(state.slip), 'Slip copied');
