@@ -1506,3 +1506,62 @@ body .row.loss .oc.pick{background:var(--bad-soft)!important;background-image:no
 .zx-sacts{display:flex;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.4rem}
 .zx-sacts a{display:inline-flex;align-items:center;min-height:40px;padding:0 .9rem;border-radius:999px;background:var(--brand);color:#fff;font-weight:800;font-size:.84rem;text-decoration:none}
 li em.on,em.on{color:#0a6b3c!important}
+
+/* ==========================================================================
+   v6 — NEW LAYOUTS (same markup, new arrangement)
+   1) Match card = scoreboard ticket: a coloured time rail + teams + score + pick meter
+   2) Banker of the day = boarding-pass ticket with a perforated pick strip
+   ========================================================================== */
+body .row,.row{position:relative;display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"time tm sb" "time ods ods";gap:0!important;padding:0!important;overflow:hidden;border-radius:18px;align-items:stretch}
+body .row time{grid-area:time;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:100%;margin:0!important;padding:.6rem .2rem!important;border:0!important;border-radius:0!important;background:#17120d!important;color:#fff!important;font-family:var(--fn);font-weight:800;font-size:1.02rem;letter-spacing:-.03em}
+body .row time small{display:block;font-family:inherit;font-size:.58rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.6)!important}
+body .row.ko time{background:#3a2a1c!important}
+body .row.live time{background:var(--live)!important;animation:zpRail 1.6s ease-in-out infinite}
+body .row.win time{background:var(--ok)!important}
+body .row.loss time{background:#8f2630!important}
+body .row.pst time{background:#8b8178!important}
+@keyframes zpRail{50%{filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){body .row.live time{animation:none}}
+body .row .tm{grid-area:tm;display:flex;flex-direction:column;gap:.28rem;min-width:0;padding:.8rem .4rem .35rem .85rem!important;text-decoration:none}
+body .row .tm b{display:flex;align-items:center;gap:.5rem;min-width:0;font-size:1rem;line-height:1.15}
+body .row .tm b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .row .tm .bd,body .row .tm .lgo{flex:none;width:24px;height:24px}
+body .row .sb{grid-area:sb;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:.15rem;padding:.8rem 2.5rem .2rem .2rem!important;text-align:right;margin:0!important}
+body .row .sb strong{font-family:var(--fn);font-size:1.15rem;letter-spacing:-.04em;line-height:1.1}
+body .row .sb small,body .row .sb .up{font-size:.68rem;font-weight:700;letter-spacing:.02em;line-height:1.15}
+body .row .ods{grid-area:ods;margin:0!important;padding:.1rem .75rem .75rem .85rem!important;min-width:0}
+body .row .mkt{display:none}
+body .row .sv{position:absolute!important;top:.4rem;right:.45rem;margin:0!important;width:34px;height:34px}
+body .row .oc,body .row .oc.pick{min-height:42px;border-radius:12px}
+body .row .oc .pn{font-size:.95rem}
+
+/* banker of the day: boarding pass */
+.potd-hero{position:relative;display:block;padding:1.15rem 1.25rem 1.2rem!important;border-radius:22px;overflow:visible!important;text-decoration:none}
+.potd-hero .pt{display:inline-block;margin:0 0 .55rem;padding:.25rem .6rem;border-radius:99px;background:rgba(255,90,31,.2);border:1px solid rgba(255,90,31,.5);color:#ffb089!important;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.potd-hero .pm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem;font-size:1.5rem;line-height:1.1;letter-spacing:-.03em;color:#fff}
+.potd-hero .pm i{font-style:normal;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.55)}
+.potd-hero .pd{display:block;margin-top:.45rem;font-size:.8rem;color:rgba(255,255,255,.66)!important}
+.potd-hero .pp{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;margin:1.1rem 0 0;padding:1rem 0 0;border:0!important;border-top:2px dashed rgba(255,255,255,.3)!important;border-radius:0;background:none!important}
+.potd-hero .pp::before,.potd-hero .pp::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.potd-hero .pp::before{left:calc(-1.25rem - 10px)}
+.potd-hero .pp::after{right:calc(-1.25rem - 10px)}
+.potd-hero .pc strong{display:block;font-family:var(--fn);font-size:2.2rem;line-height:1;letter-spacing:-.05em;color:#ffb089}
+.potd-hero .pc small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.potd-hero .pk2{font-size:1.05rem;font-weight:800;color:#fff}
+.potd-hero .pk2 small,.potd-hero .po small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.potd-hero .po{text-align:right;font-family:var(--fn);font-size:1.7rem;font-weight:800;letter-spacing:-.04em;color:#fff}
+.potd-hero .pe{display:none}
+.potd-hero .pgo{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:1rem;border-radius:13px;background:linear-gradient(180deg,#ff7a45,#ff5a1f);color:#fff!important;font-weight:800;box-shadow:0 12px 22px -12px rgba(255,90,31,.8)}
+body .row time{grid-area:time!important}
+body .row .tm{grid-area:tm!important}
+body .row .sb{grid-area:sb!important}
+body .row .ods{grid-area:ods!important;grid-column:auto;grid-row:auto}
+body .row .sb{padding-right:2.95rem!important}
+body .row time,body .row.win time,body .row.loss time,body .row.live time,body .row.ko time,body .row.pst time{font-size:1.02rem!important;line-height:1.1!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+body .row.win time small,body .row.loss time small,body .row.live time small{margin:0!important;color:rgba(255,255,255,.75)!important;font-size:.58rem!important}
+.potd-hero .pp{display:grid!important}
+.potd-hero .pc,.potd-hero .pk2,.potd-hero .po{grid-area:auto!important;position:static!important;margin:0!important}
+.potd-hero .pt{display:block!important;width:fit-content;max-width:100%;padding:.3rem .65rem!important;border-radius:10px!important;font-size:.62rem!important;line-height:1.25;white-space:normal}
+.potd-hero{display:block!important}
+.potd-hero>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;max-width:100%}
+.potd-hero>.pp{display:grid!important}

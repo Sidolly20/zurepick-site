@@ -12,7 +12,9 @@ ZUREPICK FINAL PACK - how to install
 7. Google Search Console: URL Inspection > https://zurepick.com/ > Request indexing. Re-submit sitemap.xml.
 
 WHAT IS IN HERE
-  zp.css                 the new look (warm paper, dark scoreboard header/footer, orange). Look only.
+  zp.css                 the new look AND new layouts: scoreboard-ticket match cards (coloured time rail by state:
+                         dark = upcoming, red = live, green = won, dark red = lost, grey = postponed) and the
+                         boarding-pass Banker of the Day card. No pages, text, links or data moved.
   ai-picker.js           AI Picker upgrades: Stress test, "Swap the weakest leg", live slip tracker + "Share status".
   31 .html pages         old pages with a broken favicon setup, now fixed.
   evidence-indexation.mjs  more match pages open for Google (3 of 5 evidence blocks, cap 400). Thin pages stay closed.
