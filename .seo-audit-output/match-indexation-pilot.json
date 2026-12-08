@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T21:18:30.981Z",
+  "generatedAt": "2026-12-08T05:01:05.243Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -536,7 +536,7 @@
       "date": "2026-12-03",
       "title": "CD Toluca 2–1 Cruz Azul: Match Report (3 Dec)",
       "h1": "CD Toluca 2–1 Cruz Azul: match report",
-      "visibleWords": 1430,
+      "visibleWords": 1421,
       "headingCount": 20,
       "structuredDataTypes": [
         "BreadcrumbList",
