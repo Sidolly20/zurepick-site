@@ -1565,3 +1565,279 @@ body .row.win time small,body .row.loss time small,body .row.live time small{mar
 .potd-hero{display:block!important}
 .potd-hero>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important;max-width:100%}
 .potd-hero>.pp{display:grid!important}
+
+/* ZurePick 2040: shared design layer (delete from here to roll back) */
+html[data-theme=light]{--bg:#f4f6f5;--card:#fff;--soft:#e8eeeb;--ink:#0b1210;--mut:#56635e;--line:#dde4e1;--line2:#c6d2cd;--brand:#067a52;--brand-d:#05603f;--brand-soft:#ddf2e8;color-scheme:light}
+html[data-theme=dark]{--bg:#060a09;--card:#0f1614;--soft:#15201c;--ink:#eef5f2;--mut:#9aaba5;--line:#1f2d28;--line2:#2c4239;--brand:#0c8a5e;--brand-d:#43e6a4;--brand-soft:#103125;--ok-soft:#103125;color-scheme:dark}
+html[data-theme] body{background:var(--bg);color:var(--ink)}
+html body>header.v2{background:#03100b!important;color:#fff;border:0}
+html body>header.v2 .w{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html body>header.v2 .logo{margin-right:auto;order:0}html body>header.v2 .logo .wm{color:#fff}html body>header.v2 .logo b{color:#43e6a4}
+html body>header.v2 .tgbtn{order:1;background:none!important;color:#fff!important}
+html body>header.v2 .tgbtn span{display:none}
+html body>header.v2 .thm{order:2;width:44px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+html body>header.v2 .mm{order:3}
+html body>header.v2 .mm summary{width:44px;height:44px;display:grid;place-items:center;padding:0;background:none!important;border:0;list-style:none}
+html body>header.v2 .burger{width:22px;height:2px;background:#fff;box-shadow:0 -7px #fff,0 7px #fff}
+html body>header.v2 nav{order:4;flex-basis:100%;overflow-x:auto}html body>header.v2 nav a{color:#cfe7dc}
+html[data-theme=dark] body>header .mmp,html[data-theme=dark] body>header .mmw{background:#0f1614!important}
+html[data-theme=dark] body>header .mmp a{background:#15201c;color:#eef5f2!important;border-color:#1f2d28}
+html[data-theme=dark] body>header .mmp :is(h3,b){color:#eef5f2!important}
+
+/* ZurePick 2040: header fixes (delete this block to roll back) */
+html body>header.v2 .w{flex-wrap:nowrap!important;height:56px!important;min-height:56px}
+html body>header.v2 .mm summary{border:0!important;box-shadow:none!important;border-radius:0!important;background:none!important}
+html body>header.v2 .thm{font-size:24px;line-height:1;display:grid;place-items:center}
+html body>header.v2 nav{display:none}
+@media(min-width:900px){
+  html body>header.v2 nav{display:flex;order:1;flex:1 1 auto;flex-basis:auto;justify-content:center;gap:.15rem;overflow:hidden}
+  html body>header.v2 .logo{margin-right:0}
+  html body>header.v2 nav a{padding:.45rem .6rem;white-space:nowrap}
+}
+
+/* ZurePick 2040: footer v2 (icons, compact accordions). Delete this block to roll back the footer styling. */
+html body footer.site.f2{background:#03100b!important;color:#b7d1c5!important;border:0!important;border-top:1px solid #12342a!important;margin-top:3rem;padding:2rem 0 6.5rem}
+html body footer.site.f2 a{color:#e6f3ec!important;text-decoration:none}
+html body footer.site.f2 a:hover,html body footer.site.f2 a:focus-visible{color:#43e6a4!important}
+html body footer.site.f2 .ic{flex:none;width:20px;height:20px}
+footer.f2 .ftop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;padding-bottom:1.4rem;border-bottom:1px solid #12342a}
+footer.f2 .fbrand p{margin:.35rem 0 0;max-width:34ch;font-size:.9rem;color:#93b2a3!important}
+footer.f2 .logo{font-size:1.35rem}footer.f2 .logo .wm{color:#fff}footer.f2 .logo b{color:#43e6a4}
+footer.f2 .fcon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;width:100%}
+@media(min-width:700px){footer.f2 .fcon{width:auto;grid-template-columns:repeat(4,auto)}}
+footer.f2 .fcon a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:62px;padding:.55rem .8rem;border:1px solid #1b4435;border-radius:14px;background:#0a1f17;font-size:.74rem;font-weight:700;letter-spacing:.01em;transition:border-color .15s,background .15s}
+footer.f2 .fcon a .ic{width:22px;height:22px;color:#43e6a4}
+footer.f2 .fcon a:hover{border-color:#43e6a4;background:#0d2a1f}
+@media(min-width:700px){footer.f2 .fcon a{flex-direction:row;gap:.55rem;min-height:46px;padding:.5rem 1rem;font-size:.86rem}footer.f2 .fcon a .ic{width:19px;height:19px}}
+footer.f2 .fgs{display:grid;grid-template-columns:1fr;gap:0;margin:.4rem 0 .6rem}
+@media(min-width:900px){footer.f2 .fgs{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;margin:1.6rem 0 1rem}}
+footer.f2 .fgp{border-bottom:1px solid #12342a}
+@media(min-width:900px){footer.f2 .fgp{border:0}}
+footer.f2 summary{display:flex;align-items:center;gap:.6rem;list-style:none;cursor:pointer;min-height:48px}
+footer.f2 summary::-webkit-details-marker{display:none}
+footer.f2 summary b{font-size:.95rem;font-weight:800;color:#fff;flex:1}
+footer.f2 summary .ic{color:#43e6a4}
+footer.f2 .fgp summary::after,footer.f2 .fx summary::after{content:"+";font-weight:700;color:#43e6a4;font-size:1.2rem;line-height:1}
+footer.f2 .fgp[open] summary::after,footer.f2 .fx[open] summary::after{content:"\2212"}
+@media(min-width:900px){footer.f2 .fgp summary{pointer-events:none;min-height:0;padding-bottom:.6rem}footer.f2 .fgp summary::after{content:none!important}}
+footer.f2 .fgp>div{display:grid;gap:0;padding:0 0 .8rem}
+footer.f2 .fgp>div a{display:flex;align-items:center;gap:.55rem;min-height:36px;font-size:.9rem;color:#cfe4d8!important}
+footer.f2 .fgp>div a .ic{width:16px;height:16px;color:#43e6a4;opacity:.9}
+footer.f2 .fxs{display:grid;gap:.6rem;grid-template-columns:1fr}
+@media(min-width:760px){footer.f2 .fxs{grid-template-columns:1fr 1fr}}
+html body footer.site.f2 .fx{margin:0;border:1px solid #1b4435!important;border-radius:14px;background:#0a1f17!important}
+footer.f2 .fx summary{padding:0 1rem}
+footer.f2 .fx>div{display:flex;flex-wrap:wrap;gap:.35rem;padding:.2rem 1rem 1rem}
+footer.f2 .fx>div a{padding:.3rem .7rem;border-radius:999px;background:#12342a;font-size:.82rem}
+footer.f2 .fbot{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid #12342a}
+html body footer.site.f2 .fine{display:flex;gap:.6rem;align-items:flex-start;color:#93b2a3!important;font-size:.8rem;max-width:80ch;margin:0 0 .6rem}
+html body footer.site.f2 .fine .ic{color:#43e6a4;margin-top:.1rem}
+html body footer.site.f2 .fine a{color:#43e6a4!important;text-decoration:underline}
+html body footer.site.f2 .fx summary::after,html body footer.site.f2 .fgp summary::after{color:#43e6a4!important}
+html body footer.site.f2 .fx summary b{color:#fff!important}
+footer.f2 .ic.age{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid #43e6a4;border-radius:50%;font:800 .68rem/1 var(--f,system-ui);color:#43e6a4;flex:none}
+
+/* ZurePick 2040: menu marks + theme icon (delete this block to roll back) */
+html body>header.v2 .thm svg{width:22px;height:22px}
+html body>header.v2 .mmp .mmc2 a{gap:.65rem;align-items:center}
+html body>header.v2 .mmp .mk{flex:none;display:inline-grid;place-items:center;min-width:38px;height:28px;padding:0 .4rem;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--brand-d,#43e6a4);font:800 .74rem/1 var(--f,system-ui);font-style:normal;letter-spacing:.02em}
+html[data-theme=light] body>header.v2 .mmp .mk{color:var(--brand,#067a52);background:var(--brand-soft,#ddf2e8);border-color:transparent}
+html[data-theme=dark] body>header.v2 .mmp .mk{background:#103125;border-color:#1f4a38}
+html body>header.v2 .mmp .mk.mi{padding:0;width:28px;min-width:28px}
+html body>header.v2 .mmp .mk .ic{width:17px;height:17px}
+html body>header.v2 .mmp .mmc2 a span{min-width:0}
+html body>header.v2 .mmp .mk,html body>header.v2 .mmp .mk .ic{color:#43e6a4!important}
+html[data-theme=light] body>header.v2 .mmp .mk,html[data-theme=light] body>header.v2 .mmp .mk .ic{color:#067a52!important}
+html body>header.v2 .mmp .mk{font-style:normal!important}
+
+/* ZurePick home v2: dark green + mint, banner behind the banker, thin league-grouped rows with extra predictions. Delete this block to roll back the home look. */
+main.hb{position:relative;isolation:isolate}
+.hb .hban{position:absolute;left:0;right:0;top:-64px;height:min(72vh,640px);z-index:-1;pointer-events:none;overflow:hidden;color:var(--mint);opacity:.55}
+.hb .hban svg{width:100%;height:100%;display:block}
+.hb .hban .net{opacity:.9}
+.hb .potd-wrap{position:relative;z-index:1}
+.hb .potd-hero{background:transparent!important;border:0!important;box-shadow:none!important;padding:14px 0!important;color:var(--ink)!important}
+.hb .potd-hero .pt{color:var(--mint)!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.hb .potd-hero .pc strong,.hb .potd-hero .po{color:var(--mint)!important}
+.hb .potd-hero .pgo{background:var(--mint)!important;color:#03140e!important;border-radius:999px;padding:8px 16px;display:inline-block}
+.hb .potd-rec{background:var(--card);border:1px solid var(--line2);border-radius:12px}
+.hb .potd-rec b{color:var(--mint)}
+/* league groups */
+.lg{margin:18px 0 6px}
+.lg h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:0 0 4px;padding:0 0 6px;border-bottom:1px solid var(--line)}
+.lg h3 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg h3 em{font-style:normal;color:var(--mint);background:var(--brand-soft);border-radius:999px;padding:1px 8px}
+/* thin rows */
+.hb .lg .row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,auto);column-gap:10px;row-gap:4px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.hb .lg .row>time{font-weight:700;font-size:14px;line-height:1.1;color:var(--ink)}
+.hb .lg .row>time small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.hb .lg .row .tm{min-width:0}
+.hb .lg .row .tm b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25}
+.hb .lg .row .tm b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .lg .row .bd{width:18px;height:18px;flex:0 0 18px;object-fit:contain}
+.hb .lg .row .ods{grid-column:3;grid-row:1 / span 2;min-width:0}
+.hb .lg .row .oc{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line2);border-radius:10px;padding:5px 9px;font-size:13px;color:var(--ink);width:100%;text-align:left}
+.hb .lg .row .oc .pn b{color:var(--ink)}
+.hb .lg .row .oc .pc{color:var(--mint);font-weight:800}
+.hb .lg .row .oc .po{color:var(--mut);font-weight:700;min-width:36px;text-align:right}
+.hb .lg .row .sb,.hb .lg .row .lgt,.hb .lg .row .mkt{font-size:11px;color:var(--mut)}
+.hb .lg .row>.sb{grid-column:1;grid-row:2}
+.hb .lg .row .nt{font-size:11px;color:var(--mut);margin:3px 0 0}
+.hb .xp{grid-column:2 / -1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:2px}
+.hb .xp::-webkit-scrollbar{display:none}
+.hb .xc{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.hb .xc small{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.hb .xc b{color:var(--mint);font-weight:800}
+/* ZurePick home v2 (overrides): strip remaining orange from the banker and the games-worth-a-look cards */
+.hb .potd-hero .pt{background:var(--brand-soft)!important;color:var(--mint)!important;border:1px solid var(--mint)!important}
+.hb .potd-hero .pc strong,.hb .potd-hero .pp .po,.hb .potd-hero .pp .po small{color:var(--mint)!important}
+.hb .potd-hero .pgo{background-image:none!important;background-color:var(--mint)!important}
+.hb .potd-hero .pp>span{background:var(--soft)!important}
+.hb .potd-hero .pm b,.hb .potd-hero .pm i{color:var(--ink)!important}
+.hb .rc,.hb .rc.top{background:var(--card)!important;border:1px solid var(--line2)!important;color:var(--ink)!important}
+.hb .rc .arr,.hb .rc .go{background:var(--mint)!important;color:#03140e!important}
+/* ZurePick home v2 (scope + list fixes). Delete this block to roll back. */
+main.hb{--mint:#43e6a4}
+html[data-theme=light] main.hb{--mint:#067a52}
+html[data-theme=dark] main.hb{--mint:#43e6a4}
+.hb .lg .row>time{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hb .lg .row .oc.pick,.hb .lg .row .oc.nil{background:var(--soft)!important;background-image:none!important;border:1px solid var(--line2)!important;color:var(--ink)!important}
+.hb .lg .row .oc.pick .pn b{color:var(--ink)!important}
+.hb .lg .row .oc .pc{color:var(--mint)!important}
+.hb .lg .row .oc .po{background:var(--ink);color:var(--bg)!important;border-radius:6px;padding:2px 6px;min-width:44px;text-align:center}
+.hb .lg .row .oc .pc{background:none!important}
+.hb .lg .row .oc .pn{flex:1;min-width:0}
+.hb .lg .row .oc .pn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.hb .lg .row .oc .pr{color:var(--mut)}
+/* ZurePick home v2: calmer pick bar, readable odds and team names */
+.hb .lg .row .oc::before,.hb .lg .row .oc::after,.hb .lg .row .oc i{display:none!important}
+.hb .lg .row .oc.pick{background:var(--soft)!important;background-image:linear-gradient(90deg,rgba(67,230,164,.16),rgba(67,230,164,.05))!important}
+.hb .lg .row .oc .po{background:var(--mint)!important;color:#03140e!important;opacity:1!important}
+.hb .lg .row .tm b span{color:var(--ink)!important;opacity:1!important}
+.hb .lg .row .tm b .bd+span{font-weight:700}
+/* ZurePick home v2 (fill + contrast). Delete this block to roll back. */
+.hb .lg .row .oc::before,.hb .lg .row .oc::after{content:none!important;display:none!important}
+.hb .lg .row .oc .pbar,.hb .lg .row .oc [class*=fill],.hb .lg .row .oc [class*=bar]{background:transparent!important;background-image:none!important}
+.hb .lg .row .oc .po{background:var(--mint)!important;color:#03140e!important;opacity:1!important;font-weight:800}
+.hb .lg .row .tm b span{color:var(--ink)!important}
+.hb .lg .row .tm b span:first-child{color:var(--ink)!important}
+/* ZurePick home v3: filters, flatter rows. Delete this block to roll back. */
+.hf-wrap{margin:22px 0 4px}
+.hf-h{font-size:18px;font-weight:800;margin:0 0 10px}
+.hf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hf::-webkit-scrollbar{display:none}
+.hf button{flex:0 0 auto;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+.hf button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#03140e}
+.hf-empty{font-size:13px;color:var(--mut);margin:10px 0 0}
+.hid{display:none!important}
+.hb .lg .row{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 0!important}
+.hb .lg .row::before,.hb .lg .row::after{display:none!important}
+.hb .lg .row .oc{min-height:0!important;padding:6px 9px!important}
+.hb .lg .row .nt{display:none}
+/* ZurePick home v3 (banker text contrast in both themes). Delete this block to roll back. */
+.hb .potd-hero .pm b,.hb .potd-hero .pm i,.hb .potd-hero .pp span,.hb .potd-hero .pp small,.hb .potd-hero .pp strong,.hb .potd-hero .pe,.hb .potd-hero span.pd{color:#0b1210!important;opacity:1!important}
+.hb .potd-hero .pc strong,.hb .potd-hero .pc strong{color:var(--mint)!important}
+.hb .potd-hero .pt{color:var(--mint)!important}
+.hb .potd-hero .pgo{color:#03140e!important}
+html[data-theme=light] .hb .potd-hero .pgo{color:#fff!important}
+html[data-theme=dark] .hb .potd-hero .pm b,html[data-theme=dark] .hb .potd-hero .pm i,html[data-theme=dark] .hb .potd-hero .pp span,html[data-theme=dark] .hb .potd-hero .pp small,html[data-theme=dark] .hb .potd-hero .pp strong,html[data-theme=dark] .hb .potd-hero .pd,html[data-theme=dark] .hb .potd-hero .pe{color:#eef5f2!important}
+html[data-theme=dark] .hb .potd-hero .pc strong{color:#43e6a4!important}
+.hb .potd-hero .pd{color:#56635e!important}
+html[data-theme=dark] .hb .potd-hero .pd{color:#9aaba5!important}
+/* ZurePick home v3 (games-worth-a-look contrast, light mode). Delete this block to roll back. */
+html[data-theme=light] .hb .rc small{color:#56635e!important}
+html[data-theme=light] .hb .rc b{color:#0b1210!important}
+/* ZurePick home v4: games-worth-a-look cards in mint. Delete this block to roll back. */
+.hb .ring{background:conic-gradient(var(--mint) calc(var(--p)*1%),var(--soft) 0)!important}
+.hb .ring b{color:var(--ink)!important}
+.hb .rc-lg em{background:var(--mint)!important;color:#03140e!important}
+.hb .rc-go{background:var(--mint)!important;color:#03140e!important}
+.hb .rc.top{background:linear-gradient(160deg,var(--card) 0%,var(--soft) 100%)!important;border-color:var(--mint)!important;color:var(--ink)!important}
+.hb .rc.top .rc-lg{color:var(--mut)!important}
+.hb .rc.top .rc-tm i{color:var(--mut)!important}
+.hb .rc.top::before{border-color:rgba(67,230,164,.18)!important;box-shadow:0 0 0 14px rgba(67,230,164,.05)!important}
+html[data-theme=light] .hb .rc .rc-lg{color:#56635e!important}
+html[data-theme=light] .hb .rc .rc-tm i{color:#56635e!important}
+html[data-theme=light] .hb .rc .rc-tm b{color:#0b1210!important}
+html[data-theme=light] .hb .rc-lg em{color:#03140e!important}
+html[data-theme=light] .hb .ring::before{background:#fff!important}
+html[data-theme=light] .hb .ring b{color:#0b1210!important}
+html[data-theme=light] .hb .lg .row>time{color:#0b1210!important}
+html[data-theme=light] .hb .lg .row>time small{color:#56635e!important}
+/* ZurePick home v4: tighter thin rows. Delete this block to roll back. */
+.hb .lg .row{padding:6px 0!important;row-gap:3px!important}
+.hb .lg .row .tm b{font-size:13px!important;line-height:1.15!important}
+.hb .lg .row .tm b span{font-size:13px}
+.hb .lg .row .bd{width:15px!important;height:15px!important;flex-basis:15px!important}
+.hb .lg .row .oc{padding:4px 8px!important;font-size:12.5px!important;border-radius:8px!important}
+.hb .lg .row .oc .pn b{font-size:13px}
+.hb .lg .row>time{font-size:13px!important}
+.hb .lg .row .oc .po{padding:2px 6px!important;font-size:12px!important}
+.hb .xp{padding-top:0!important}
+.hb .xc{padding:1px 8px!important;font-size:11.5px!important}
+.hb .lg .row .lgt{display:none}
+.hb .lg .row{margin:0!important;min-height:0!important}
+.hb .lg .row+.row{margin-top:0!important}
+/* ZurePick home v4: row grid, status top-right, pick bar full width. Delete this block to roll back. */
+.hb .lg .row{grid-template-columns:44px minmax(0,1fr) auto!important}
+.hb .lg .row>.sb{grid-column:3!important;grid-row:1!important;justify-self:end;text-align:right;align-self:start}
+.hb .lg .row .ods{grid-column:1 / -1!important;grid-row:2!important}
+.hb .lg .row>time{grid-row:1!important;align-self:start}
+.hb .lg .row .tm{grid-column:2!important;grid-row:1!important}
+.hb .xp{grid-column:1 / -1!important;grid-row:3!important}
+.hb .lg .row>.sv,.hb .lg .row>button.sv{grid-column:3;grid-row:1;justify-self:end;align-self:start;margin-top:22px}
+.hb .lg .row{position:relative}
+.hb .lg .row>.sv,.hb .lg .row>button.sv{position:absolute!important;right:0;top:50%;transform:translateY(-50%);margin:0!important;grid-column:auto!important;grid-row:auto!important;width:30px!important;height:30px!important;min-width:0!important}
+.hb .lg .row>.sb{padding-right:36px!important}
+.hb .lg .row>.sv,.hb .lg .row>button.sv{z-index:3!important;top:6px!important;transform:none!important}
+.hb .lg .row>.sb{padding-right:40px!important}
+/* ZurePick home v5: match details on each row (form, Add to slip, Save, match page). Delete this block to roll back. */
+.hb .rd{margin-top:4px}
+.hb .rd summary{list-style:none;display:inline-block;font-size:12px;font-weight:700;color:var(--mint);cursor:pointer;padding:2px 0}
+.hb .rd summary::-webkit-details-marker{display:none}
+.hb .rd summary::after{content:" ▾";font-size:10px}
+.hb .rd[open] summary::after{content:" ▴"}
+.hb .rd-b{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 2px}
+.hb .rd-b button,.hb .rd-pg{font:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 13px;border:1px solid var(--mint);background:transparent;color:var(--mint);cursor:pointer;text-decoration:none;display:inline-block}
+.hb .rd-add{background:var(--mint)!important;color:#03140e!important}
+.hb .rd-pg{border-color:var(--line2);color:var(--ink)}
+.hb .lg .row>.rd{grid-column:1 / -1!important;grid-row:4!important;position:relative;z-index:1}
+/* ZurePick step 8: slip tray in mint, with share and combined chance. Delete this block to roll back. */
+#slip{gap:8px;flex-wrap:wrap;align-items:center}
+#slip>span{font-size:13px;flex:1 1 100%;line-height:1.35}
+#slip button{font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;border:1px solid var(--mint);background:var(--mint);color:#03140e;cursor:pointer}
+#slip #slipc{background:transparent;color:var(--ink);border-color:var(--line2)}
+#slip #slips{background:var(--mint);color:#03140e}
+/* ZurePick step 9: match page accents in mint, one accent colour. Delete this block to roll back. */
+.hb .mx-verdict.live{border-color:var(--mint)!important;background:var(--card)!important;box-shadow:none!important}
+.hb .mx-verdict.live *{--live:var(--mint);--bad:var(--mint)}
+.hb .mx-verdict.live small,.hb .mx-verdict.live b{color:var(--ink)!important}
+.hb .mx-verdict.live span:not(.mx-ring span){color:var(--mint)!important}
+.hb .mx-live{background:var(--card)!important;border:1px solid var(--line2)!important;color:var(--ink)!important;box-shadow:none!important}
+.hb .mx-live a{color:var(--mint)!important}
+.hb .mx-live span{background:var(--mint)!important}
+/* ZurePick step 9: readable body text on every page. Delete this block to roll back. */
+.hb .prose p,.hb .prose li,.hb main p:not(.mut):not(.crumbs):not(.fine){color:var(--ink)!important;opacity:.92}
+.hb .mut,.hb .prose .mut{color:var(--mut)!important;opacity:1}
+/* ZurePick step 10: desktop header = name, Telegram, theme, menu (the link row moves into the menu). Delete this block to roll back. */
+@media (min-width: 700px){
+  html body>header.v2 nav{display:none!important}
+  html body>header.v2 .w{flex-wrap:nowrap;align-items:center;max-width:1180px;margin:0 auto;padding:0 20px}
+  html body>header.v2 .logo{margin-right:auto}
+  html body>header.v2 .tgbtn{order:1;margin-left:8px}
+  html body>header.v2 .thm{order:2}
+  html body>header.v2 .mm{order:3}
+}
+@media (min-width: 700px){
+  html body>header.v2 .tgbtn{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;margin:0;padding:0}
+  html body>header.v2 .thm{flex:0 0 44px;margin-left:0}
+  html body>header.v2 .mm{flex:0 0 44px;margin-left:4px}
+  html body>header.v2 .mm summary{position:relative;z-index:1}
+}
+@media (min-width: 700px){ html body>header.v2 .tgbtn{position:static!important} }
+@media (min-width: 700px){ html body>header.v2 .tgbtn{align-self:center!important;top:auto!important} html body>header.v2 .tgbtn svg{position:static!important;display:block;margin:auto} }
+@media (min-width: 700px){ html body>header.v2 .tgbtn{height:44px!important;width:44px!important;min-height:44px!important;align-self:center!important;margin-top:0!important;margin-bottom:0!important} }
+@media (min-width: 700px){ html body>header.v2 .tgbtn{align-self:flex-start!important;margin-top:6px!important} html body>header.v2 .w{align-items:flex-start!important} html body>header.v2 .logo{align-self:center!important} }
+@media (min-width: 700px){ html body>header.v2 .tgbtn{transform:none!important;translate:none!important;top:0!important} }
+@media (min-width: 700px){ html body>header.v2 .tgbtn{margin-top:0!important} }
+html[data-theme=light] .hb .rc-go{color:#fff!important;background:var(--mint)!important}

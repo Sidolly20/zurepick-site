@@ -72,6 +72,7 @@ if (B) {
     const tot = slip.reduce((p, s) => p * s.od, 1);
     $('#slipn').textContent = slip.length + (slip.length == 1 ? ' selection' : ' selections');
     $('#slipo').textContent = 'Odds ' + tot.toFixed(2);
+    const chance = slip.reduce((p, s) => p * ((s.c || 0) / 100), 1); const sp = $('#slipp'); if (sp) sp.textContent = 'Chance ' + Math.round(chance * 100) + '%';
   }
   // quiet = a background refresh while games are live: fetch one source, change nothing on screen unless the data changed.
   async function load(quiet) {
@@ -103,7 +104,7 @@ if (B) {
     const m = (LMODE ? S.pool || [] : S.data).find((x) => x.id == b.dataset.id), i = +b.dataset.i; if (!m) return; const at = slip.findIndex((s) => s.id == m.id);
     const same = at >= 0 && slip[at].k == (b.dataset.k || S.k) && slip[at].i == i;
     if (at >= 0) slip.splice(at, 1);
-    if (!same) slip.push({ id: m.id, h: m.h, a: m.a, k: b.dataset.k || S.k, i, od: +b.dataset.od, n: MK[b.dataset.k || S.k].n[i] });
+    if (!same) slip.push({ id: m.id, h: m.h, a: m.a, k: b.dataset.k || S.k, i, od: +b.dataset.od, c: +b.dataset.c || 0, n: MK[b.dataset.k || S.k].n[i] });
     save(); mark();
   };
   // "Add games to slip" on a combo: adds every game of that combo (one pick per game)
@@ -114,6 +115,9 @@ if (B) {
     save(); mark(); b.textContent = 'Added ✓'; setTimeout(() => paint(), 1200);
   };
   $('#slipc').onclick = () => { slip = []; save(); mark(); };
+  // Share the slip with the device's share sheet where it exists, otherwise copy it.
+  const slipText = () => slip.map((s) => `${s.h} v ${s.a}: ${s.n} @ ${s.od.toFixed(2)}`).join('\n') + '\nTotal odds ' + slip.reduce((p, s) => p * s.od, 1).toFixed(2) + '\nChance ' + Math.round(slip.reduce((p, s) => p * ((s.c || 0) / 100), 1) * 100) + '%';
+  const shareBtn = $('#slips'); if (shareBtn) shareBtn.onclick = async () => { const txt = slipText(); try { if (navigator.share) { await navigator.share({ title: 'My ZurePick slip', text: txt }); return; } await navigator.clipboard.writeText(txt); shareBtn.textContent = 'Copied'; setTimeout(() => shareBtn.textContent = 'Share', 1500); } catch {} };
   $('#slipx').onclick = async () => {
     const txt = slip.map((s) => `${s.h} v ${s.a}: ${s.n} @ ${s.od.toFixed(2)}`).join('\n') + '\nTotal odds ' + slip.reduce((p, s) => p * s.od, 1).toFixed(2);
     try { await navigator.clipboard.writeText(txt); $('#slipx').textContent = 'Copied'; setTimeout(() => $('#slipx').textContent = 'Copy slip', 1500); } catch {}
