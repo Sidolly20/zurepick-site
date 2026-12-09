@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T13:58:21.573Z",
+  "generatedAt": "2026-12-09T21:02:20.265Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -11,8 +11,8 @@
       "date": "2026-12-02",
       "title": "FC Barcelona 2–1 Atlético Madrid: Match Report (2 Dec)",
       "h1": "FC Barcelona 2–1 Atlético Madrid: match report",
-      "visibleWords": 1922,
-      "headingCount": 23,
+      "visibleWords": 2001,
+      "headingCount": 25,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -46,8 +46,8 @@
       "date": "2026-12-02",
       "title": "Bournemouth 0–0 Brighton & Hove Albion: Match Report (2 Dec)",
       "h1": "Bournemouth 0–0 Brighton & Hove Albion: match report",
-      "visibleWords": 1887,
-      "headingCount": 23,
+      "visibleWords": 1964,
+      "headingCount": 25,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -81,8 +81,8 @@
       "date": "2026-12-02",
       "title": "Hull City 1–1 Nottingham Forest: Match Report (2 Dec)",
       "h1": "Hull City 1–1 Nottingham Forest: match report",
-      "visibleWords": 1627,
-      "headingCount": 22,
+      "visibleWords": 1703,
+      "headingCount": 24,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -116,8 +116,8 @@
       "date": "2026-12-02",
       "title": "Real Sociedad 0–4 Real Madrid: Match Report (2 Dec)",
       "h1": "Real Sociedad 0–4 Real Madrid: match report",
-      "visibleWords": 1927,
-      "headingCount": 23,
+      "visibleWords": 2003,
+      "headingCount": 25,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -221,8 +221,8 @@
       "date": "2026-11-30",
       "title": "Lecce 1–2 Atalanta: Match Report (30 Nov)",
       "h1": "Lecce 1–2 Atalanta: match report",
-      "visibleWords": 1762,
-      "headingCount": 23,
+      "visibleWords": 1831,
+      "headingCount": 25,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -571,8 +571,8 @@
       "date": "2026-11-30",
       "title": "Cagliari 0–1 AC Milan: Match Report (30 Nov)",
       "h1": "Cagliari 0–1 AC Milan: match report",
-      "visibleWords": 1816,
-      "headingCount": 23,
+      "visibleWords": 1889,
+      "headingCount": 25,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
@@ -711,8 +711,8 @@
       "date": "2026-11-30",
       "title": "Casa Pia 1–1 Sporting Braga: Match Report (30 Nov)",
       "h1": "Casa Pia 1–1 Sporting Braga: match report",
-      "visibleWords": 1511,
-      "headingCount": 20,
+      "visibleWords": 1587,
+      "headingCount": 22,
       "structuredDataTypes": [
         "BreadcrumbList",
         "FAQPage",
