@@ -1,3 +1,4 @@
+import { renderLeagueNews } from './team-news.mjs';
 import {atomicJsonText,readJson} from './storage.mjs';
 // Builds the whole ZurePick website from data/*.json: history, every page (SEO pre-rendered), sitemap and robots.
 // Run after generate.mjs. Set SITE_URL when you move to your own domain.
@@ -755,7 +756,7 @@ for (const L of LG) {
   const OPTS = { title: `${L.name} Predictions Today – Tips, ${r.length ? 'Odds & Table' : 'Fixtures & Odds'} | ZurePick`, desc: `${L.name} predictions today: free tips, odds and win chance for the next 3 days of fixtures${r.length ? ', plus the current league table' : ''}. Results tracked.`,
     h1: `${logoImg(emblemOf(t), L.name, 'lgo big')} ${L.name} predictions &amp; tips <em>today</em>`, lead: `Free ${L.name} predictions for the next three days: 1X2, double chance, over 1.5, over 2.5 and BTTS, with odds, win chance and live scores.${r.length ? ' Includes the current league table.' : ''}`,
     crumb: L.name, board: { k: 'o', off: 0, ms: POOL(leagueTest(L)), mode: 'league', spec: { id: L.id, name: L.name, names: L.names, countries: L.countries } }, top: false,
-    body: `<div class="mx">${leaguePulse(L, t, HV)}${PV.radar(L)}</div>` + standingsHtml(t, L.name, !!L.cup) + leagueWriteup(L, t, fx) + leagueRankings(L, t, RES, PV.tlink, dstr(0)) + LGOALS(L, t).html + leagueRecord(L) + PV.linksFor(L), faq };
+    body: `<div class="mx">${leaguePulse(L, t, HV)}${PV.radar(L)}</div>` + standingsHtml(t, L.name, !!L.cup) + leagueWriteup(L, t, fx) + renderLeagueNews({ league: L.name, rows: t?.rows }) + leagueRankings(L, t, RES, PV.tlink, dstr(0)) + LGOALS(L, t).html + leagueRecord(L) + PV.linksFor(L), faq };
   if (L.slug === 'african-football') {
     const AF = africanCopy();
     page(L.slug + '-predictions.html', { ...OPTS, copy: true, title: AF.title, desc: AF.desc, h1: `${logoImg(emblemOf(t), L.name, 'lgo big')} ${AF.h1}`, lead: AF.lead,

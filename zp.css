@@ -1914,3 +1914,53 @@ html body>header.v2 .logo .wm b{color:var(--mint)!important}
 .hb .potd-hero .pp::before,.hb .potd-hero .pp::after{content:none!important;display:none!important}
 .hb .potd-hero::before,.hb .potd-hero::after{content:none!important;display:none!important}
 @media (max-width:699px){ .hb .hban{opacity:.38!important} }
+
+/* ZurePick v12 (long reads and team news). Delete this block to roll back. */
+.mx>#read,.mx>#news,.mx>#context{grid-column:1/-1}
+.mx-read h2{font-size:1.35rem;line-height:1.2;margin-bottom:.9rem}
+.rd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 1.1rem;border:1px solid var(--line2);border-radius:var(--r2);overflow:hidden;background:var(--soft)}
+.rd-stats>div{padding:.8rem .6rem;text-align:center;border-left:1px solid var(--line2)}
+.rd-stats>div:first-child{border-left:0}
+.rd-stats b{display:block;font-family:var(--fd);font-size:1.45rem;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.rd-stats span{display:block;margin-top:.25rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+@media(max-width:520px){.rd-stats b{font-size:1.1rem}.rd-stats span{font-size:.66rem}}
+/* A: editorial */
+.rd-ed p{font-size:1.04rem;line-height:1.7;color:#3d342b;margin:0 0 1rem}
+.rd-ed p:first-child{font-size:1.14rem;font-weight:500;color:var(--ink);padding-left:.9rem;border-left:4px solid var(--brand)}
+/* B: numbered talking points */
+.rd-pts{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.rd-pts li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.8rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:var(--r2);background:var(--s2)}
+.rd-n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:700}
+.rd-pts b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand-d);margin-bottom:.2rem}
+.rd-pts p{margin:0;color:#3d342b;line-height:1.6}
+/* C: the case for each side */
+.rd-camps{display:grid;gap:.9rem}
+@media(min-width:700px){.rd-camps{grid-template-columns:1fr 1fr}}
+.rd-side{border:1px solid var(--line2);border-radius:var(--r2);padding:1rem 1.05rem;background:var(--card)}
+.rd-side:first-child{border-top:4px solid var(--brand)}
+.rd-side:last-child{border-top:4px solid var(--ink)}
+.rd-side h3{margin:0 0 .6rem;font-size:1.05rem}
+.rd-side h3 small{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-left:.3rem}
+.rd-side ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.rd-side li{font-size:.95rem;line-height:1.5;color:#3d342b}
+.rd-tag{display:inline-block;margin-right:.4rem;padding:.08rem .45rem;border-radius:99px;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--soft);color:var(--mut);vertical-align:.1em}
+.rd-tag.up{background:var(--ok-soft);color:var(--ok)}
+.rd-tag.warn{background:var(--warn-soft);color:var(--warn)}
+.rd-swing{margin-top:1rem;padding:1rem 1.1rem;border-radius:var(--r2);background:var(--brand-soft);border-left:4px solid var(--brand)}
+.rd-swing b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--brand-d);margin-bottom:.3rem}
+.rd-swing p{margin:0;color:#3d342b;line-height:1.6}
+/* team news */
+.tn-cols{display:grid;gap:1rem}
+@media(min-width:700px){.tn-cols{grid-template-columns:1fr 1fr}}
+.tn-col h3{margin:0 0 .5rem;font-size:1rem}
+.tn-l{list-style:none;margin:.4rem 0 .8rem;padding:0;display:grid;gap:.6rem}
+.tn-i{display:grid;gap:.15rem;padding:.65rem .8rem;border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:var(--r2);background:var(--card)}
+.tn-i a{font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none}
+.tn-i a:hover{color:var(--brand-d);text-decoration:underline}
+.tn-i small{color:var(--mut);font-size:.78rem}
+.tn-k{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.tn-fitness{border-left-color:var(--bad)}.tn-fitness .tn-k{color:var(--bad)}
+.tn-ban{border-left-color:var(--warn)}.tn-ban .tn-k{color:var(--warn)}
+.tn-coach{border-left-color:var(--brand)}.tn-coach .tn-k{color:var(--brand-d)}
+.tn-deal{border-left-color:var(--gold)}
+table.nb tr.hl td{background:var(--brand-soft)}
