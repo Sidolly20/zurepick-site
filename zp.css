@@ -1841,3 +1841,76 @@ html[data-theme=light] .hb .lg .row>time small{color:#56635e!important}
 @media (min-width: 700px){ html body>header.v2 .tgbtn{transform:none!important;translate:none!important;top:0!important} }
 @media (min-width: 700px){ html body>header.v2 .tgbtn{margin-top:0!important} }
 html[data-theme=light] .hb .rc-go{color:#fff!important;background:var(--mint)!important}
+/* ZurePick step 11: own identity. New wordmark, banner off on phones, plain league headers. Delete this block to roll back. */
+html body>header.v2 .logo .wm,footer.f2 .logo .wm,.logo .wm{font-family:inherit;font-size:1.02rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+html body>header.v2 .logo .wm b,footer.f2 .logo .wm b,.logo .wm b{color:var(--mint);font-weight:900}
+@media (max-width:699px){ .hb .hban{display:none!important} }
+.hb .lg h3{background:none!important;color:var(--mut)!important;border-top:0!important;border-bottom:1px solid var(--line2)!important;padding:10px 0 8px!important;margin:18px 0 0!important;font-size:11px!important;letter-spacing:.14em!important;border-radius:0!important;box-shadow:none!important}
+.hb .lg h3 em{background:none!important;color:var(--mut)!important;padding:0!important;font-weight:700}
+html[data-theme=light]{--mint:#067a52}
+html[data-theme=dark]{--mint:#43e6a4}
+html body>header.v2 .logo .wm b{color:var(--mint)!important}
+/* ZurePick step 12: no bottom menu. The slip tray sits at the bottom edge. Delete this block to roll back. */
+.tabbar{display:none!important}
+#slip{bottom:12px!important}
+/* ZurePick step 12: site pages in the menu (they used to sit on the bottom bar). Delete this block to roll back. */
+.mm-site{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 6px}
+.mm-site b{width:100%;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.mm-site a{border:1px solid var(--line2);border-radius:999px;padding:7px 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.mm-site a[aria-current]{background:var(--mint);border-color:var(--mint);color:#03140e}
+.mm-site a{background:var(--card)!important}
+/* ZurePick step 13: proper home banner and a compact banker. Layout only, same colours. Delete this block to roll back. */
+.hb .hban{display:block!important;position:absolute;left:0;right:0;top:-64px;height:470px;z-index:-1;pointer-events:none;overflow:hidden;color:var(--mint);opacity:.75;-webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%)}
+.hb .hban svg{width:100%;height:100%;display:block}
+@media (max-width:699px){
+  .hb .hban{height:250px;top:-64px;opacity:.55}
+}
+/* banker: one compact row on desktop, a tight stack on phones */
+.hb .potd-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"pt pt pt" "pm pp pgo" "pd pp pgo";column-gap:18px;row-gap:6px;align-items:center;padding:14px 0 14px 16px!important;max-width:100%}
+.hb .potd-hero .pt{grid-area:pt;justify-self:start}
+.hb .potd-hero .pm{grid-area:pm;font-size:1.25rem;line-height:1.2;min-width:0}
+.hb .potd-hero .pm b{font-size:1.25rem!important}
+.hb .potd-hero .pd{grid-area:pd;font-size:12.5px}
+.hb .potd-hero .pp{grid-area:pp;display:flex!important;align-items:center;gap:14px;justify-self:end}
+.hb .potd-hero .pc strong{font-size:1.6rem!important}
+.hb .potd-hero .pk2{font-size:14px}
+.hb .potd-hero .po{font-size:1.1rem}
+.hb .potd-hero .pe{display:none!important}
+.hb .potd-hero .pgo{grid-area:pgo;justify-self:end;padding:10px 18px!important;font-size:14px;white-space:nowrap}
+@media (max-width:699px){
+  .hb .potd-hero{grid-template-columns:1fr auto;grid-template-areas:"pt pt" "pm pm" "pp pp" "pd pd" "pgo pgo";row-gap:8px}
+  .hb .potd-hero .pm{font-size:1.1rem}
+  .hb .potd-hero .pm b{font-size:1.1rem!important}
+  .hb .potd-hero .pgo{justify-self:stretch;text-align:center}
+  .hb .potd-hero .pp{justify-self:start}
+}
+/* ZurePick step 13 (banker layout fix: flex rows instead of grid). Delete this block to roll back. */
+.hb .potd-hero{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 18px!important;grid-template-areas:none!important;grid-template-columns:none!important;row-gap:8px!important}
+.hb .potd-hero>*{grid-area:auto!important;position:static!important;transform:none!important}
+.hb .potd-hero .pt{flex:0 0 100%;order:1}
+.hb .potd-hero .pm{flex:1 1 auto;order:2;min-width:0}
+.hb .potd-hero .pp{flex:0 0 auto;order:3;justify-self:auto;margin-left:auto}
+.hb .potd-hero .pgo{flex:0 0 auto;order:4;justify-self:auto}
+.hb .potd-hero .pd{flex:0 0 100%;order:5;margin-top:-4px}
+@media (max-width:699px){
+  .hb .potd-hero{gap:8px!important}
+  .hb .potd-hero .pm{flex:0 0 100%;order:2}
+  .hb .potd-hero .pp{flex:0 0 100%;order:3;margin-left:0}
+  .hb .potd-hero .pd{order:4}
+  .hb .potd-hero .pgo{flex:0 0 100%;order:5;text-align:center}
+}
+/* ZurePick step 13 (banker row tidy). Delete this block to roll back. */
+.hb .potd-hero .pt{flex:0 0 100%;max-width:max-content;order:1}
+.hb .potd-hero .pm{flex:0 1 auto;order:2}
+.hb .potd-hero .pp{order:3;margin-left:auto}
+.hb .potd-hero .pd{flex:1 1 auto;order:4;margin-top:0;min-width:0}
+.hb .potd-hero .pgo{order:5;margin-left:auto}
+@media (max-width:699px){
+  .hb .potd-hero .pt{max-width:none}
+  .hb .potd-hero .pd{flex:0 0 100%;order:4}
+  .hb .potd-hero .pgo{margin-left:0}
+}
+.hb .potd-hero .pp{border:0!important;background:none!important;padding:0!important}
+.hb .potd-hero .pp::before,.hb .potd-hero .pp::after{content:none!important;display:none!important}
+.hb .potd-hero::before,.hb .potd-hero::after{content:none!important;display:none!important}
+@media (max-width:699px){ .hb .hban{opacity:.38!important} }
