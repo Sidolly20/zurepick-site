@@ -34,17 +34,21 @@ jobs:
         continue-on-error: true
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
-      # Team headlines for clubs playing in the next 48 hours (free public news feed, no key, at most one fetch per club every 6 hours).
-      - run: node collect-news.mjs
-        continue-on-error: true
       # Records each slip leg shown on the site, so the Telegram results can grade it later.
       - run: node log-slips.mjs
+        continue-on-error: true
+      # Team headlines from the feeds listed in data/news-feeds.json. No feeds listed means nothing happens.
+      # Runs at most every 6 hours, even though this workflow ticks every 10 minutes.
+      - run: node news-sync.mjs
         continue-on-error: true
       # Pages are built separately so a problem here can never block the data update.
       - run: node build-pages.mjs
         continue-on-error: true
         env:
           SITE_URL: https://zurepick.com
+      # Gives older pages that the builder no longer rewrites the same header and footer as the rest of the site.
+      - run: node reskin-legacy.mjs
+        continue-on-error: true
       # Swaps the old GitHub address for zurepick.com in pages that are not rebuilt.
       - run: node move-domain.mjs
       # Keeps the repository small: removes finished match pages older than 3 days and un-links them.
