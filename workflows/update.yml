@@ -37,6 +37,10 @@ jobs:
       # Records each slip leg shown on the site, so the Telegram results can grade it later.
       - run: node log-slips.mjs
         continue-on-error: true
+      # Team headlines from the feeds listed in data/news-feeds.json. No feeds listed means nothing happens.
+      # Runs at most every 6 hours, even though this workflow ticks every 10 minutes.
+      - run: node news-sync.mjs
+        continue-on-error: true
       # Pages are built separately so a problem here can never block the data update.
       - run: node build-pages.mjs
         continue-on-error: true

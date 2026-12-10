@@ -7,8 +7,8 @@ import { renderGoalModel } from './goal-model.mjs';
 import { renderEvidence } from './match-evidence.mjs';
 import { renderMatchContext } from './match-context.mjs';
 import { renderTeamContext } from './team-context.mjs';
-import { renderMatchNews } from './team-news.mjs';
-import { renderLongRead } from './match-longread.mjs';
+import { renderOddsMovement } from './odds-move.mjs';
+import { renderTeamNews } from './team-news.mjs';
 import { renderH2H } from './h2h-module.mjs';
 
 const hash = (s) => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -125,6 +125,8 @@ export function renderMatch(c) {
   ].map(([label, hv, av]) => `<tr><td>${label}</td><td>${hv}</td><td>${av}</td></tr>`).join('')}</tbody></table></div><p>${fhProfile.ppg > faProfile.ppg ? `${esc(h)} collected more points per game in this sample (${fhProfile.ppg.toFixed(2)} against ${faProfile.ppg.toFixed(2)}).` : faProfile.ppg > fhProfile.ppg ? `${esc(a)} collected more points per game in this sample (${faProfile.ppg.toFixed(2)} against ${fhProfile.ppg.toFixed(2)}).` : `Both clubs averaged the same points per game in this sample (${fhProfile.ppg.toFixed(2)}).`} ${fhProfile.gf - fhProfile.ga > faProfile.gf - faProfile.ga ? `${esc(h)} also had the stronger goal difference across those games.` : faProfile.gf - faProfile.ga > fhProfile.gf - fhProfile.ga ? `${esc(a)} also had the stronger goal difference across those games.` : 'Their goal differences were level across those games.'}</p><p class="mut">Sample sizes: ${fhProfile.n} for ${esc(h)} and ${faProfile.n} for ${esc(a)}. Results are drawn from ZurePick’s stored match records; missing games are not treated as defeats.</p></section>` : '';
   mod.h2h = renderH2H({ h, a, H, tlink: c.tlink });
   mod.context = renderTeamContext({ m, h, a, L, now: m.d });
+  mod.movement = renderOddsMovement({ m, h, a });
+  mod.news = renderTeamNews({ h, a, kickoff: m.d });
   mod.goals = M.o25 != null || M.bt != null ? `<section class="mx-card" id="goals"><h2>Goals</h2><div class="mx-gauges">${[['Over 1.5', M.o15], ['Over 2.5', M.o25], ['Both score', M.bt]].filter(([, v]) => v != null).map(([l, v]) => `<div class="mx-g"><i style="${ringStyle(v)}"><b>${v}%</b></i><span>${l}</span></div>`).join('')}</div>${M.eh != null ? `<p>Season numbers suggest about ${f1(M.eh + M.ea)} goals. ${M.eh + M.ea >= 2.8 ? 'That leans towards a game with goals.' : M.eh + M.ea <= 2.2 ? 'That leans towards a tight game.' : 'That is a middling total.'}</p>` : ''}</section>` : '';
   // what would change the call: the 1X2 odds at which our pick stops clearing the bar
   const ov = m.o.reduce((x, y) => x + 1 / y, 0), flip = (MIN.o / 100) * ov;
@@ -161,16 +163,14 @@ export function renderMatch(c) {
   mod.results = c.evidenceIndex ? renderEvidence(m, c.evidenceIndex) : '';
   mod.scorelines = c.scoreModelIndex ? renderGoalModel(m, c.scoreModelIndex) : '';
   mod.method = renderMatchContext(c);
-  mod.read = renderLongRead(c);
-  mod.news = renderMatchNews({ h, a });
   const goalLed = /^(goals|tight|bttsyes|cleansheet|bigwin|h2h-goals|attackdefence)$/.test(M.angle.id), formLed = /^(streak|unbeaten|slump)/.test(M.angle.id);
   const tail = goalLed ? ['scorelines', 'results', 'method'] : formLed || (M.angle.id == 'standard' && M.s % 2) ? ['results', 'scorelines', 'method'] : ['scorelines', 'method', 'results'];
-  const order = [...baseOrder, 'context', ...tail];
-  const ID = { context: 'context', prob: 'odds', table: 'table', form: 'form', formComparison: 'form-comparison', h2h: 'h2h', goals: 'goals', results: 'results', scorelines: 'scorelines', method: 'method' }, LB = { context: 'Standing', prob: 'Odds', table: 'Table', form: 'Form', formComparison: 'Form comparison', h2h: 'H2H', goals: 'Goals', results: 'Results', scorelines: 'Scorelines', method: 'Method' };
-  const jump = [['verdict', 'Call'], ...(st == 'post' ? [['report', 'Report']] : []), ['story', 'Story'], ...(mod.read ? [['read', 'Read']] : []), ...(mod.news ? [['news', 'News']] : []), ...order.filter((k) => mod[k]).map((k) => [ID[k], LB[k]])];
+  const order = [...baseOrder, 'movement', ...tail];
+  const ID = { prob: 'odds', table: 'table', form: 'form', formComparison: 'form-comparison', h2h: 'h2h', goals: 'goals', results: 'results', scorelines: 'scorelines', method: 'method' }, LB = { prob: 'Odds', table: 'Table', form: 'Form', formComparison: 'Form comparison', h2h: 'H2H', goals: 'Goals', results: 'Results', scorelines: 'Scorelines', method: 'Method' };
+  const jump = [['verdict', 'Call'], ...(st == 'post' ? [['report', 'Report']] : []), ['story', 'Story'], ...order.filter((k) => mod[k]).map((k) => [ID[k], LB[k]])];
   const nav = `<nav class="mx-jump" aria-label="Jump to">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>`;
   const share = `<section class="mx-card"><h2>Share this ${st == 'post' ? 'report' : 'preview'}</h2><p><a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(h + ' vs ' + a + (st == 'post' ? ' ' + m.sc[0] + '-' + m.sc[1] : ' prediction') + ' ' + SITE + '/' + file)}" target="_blank" rel="noopener">WhatsApp</a> <a class="btn alt" href="https://t.me/share/url?url=${encodeURIComponent(SITE + '/' + file)}" target="_blank" rel="noopener">Telegram</a></p></section>`;
   const more = `<section class="mx-card"><h2>More on this game</h2><p>${L.slug ? `All <a href="${L.slug}-predictions.html">${esc(L.name)} predictions</a> · ` : ''}${c.tlink(h)} · ${c.tlink(a)} · ${c.sibs && c.sibs.length ? ' · Also around this date: ' + c.sibs.map((s) => `<a href="${s.file}">${esc(s.h)} v ${esc(s.a)}</a>`).join(' · ') + ' · ' : ' · '}<a href="ai-betting-assistant.html">AI slip builder</a> · <a href="how-to-read-football-odds.html">How to read the odds</a></p></section>`;
-  const body = `<div class="mx">${verdict}${steps}${live}${nav}${st == 'post' ? report : ''}${story}${st == 'post' ? '' : picksList}${st == 'post' ? '' : mod.read}${mod.news}${order.map((k) => mod[k]).join('')}${st == 'post' ? picksList : mod.change}${share}${more}</div>`;
+  const body = `<div class="mx">${verdict}${steps}${live}${nav}${st == 'post' ? report : ''}${story}${mod.context || ''}${mod.news || ''}${st == 'post' ? '' : picksList}${order.map((k) => mod[k]).join('')}${st == 'post' ? picksList : mod.change}${share}${more}</div>`;
   return body;
 }

@@ -43,12 +43,17 @@ function findTable(L, h, a) {
 function standingsHtml(table, h, a) {
   const rh = rowFor(table, h), ra = rowFor(table, a);
   if (!rh || !ra) return '';
-  const line = (r, name) => `<tr><td>${r.pos}</td><th scope="row">${esc(name)}</th><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}:${r.ga}</td><td><b>${r.pts}</b></td></tr>`;
+  const n = (table.rows || []).length;
   const gap = Math.abs(rh.pts - ra.pts);
-  const lead = rh.pts === ra.pts ? 'level on points' : `${rh.pts > ra.pts ? esc(h) : esc(a)} lead by ${gap} point${gap === 1 ? '' : 's'}`;
-  return `<h3>${esc(table.name)} table, ${esc(table.season || '')}</h3>` +
-    `<div class="sc"><table class="cmp"><thead><tr><th>Pos</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF:GA</th><th>Pts</th></tr></thead><tbody>${line(rh, h)}${line(ra, a)}</tbody></table></div>` +
-    `<p>${esc(h)} are ${rh.pos}${ord(rh.pos)} and ${esc(a)} ${ra.pos}${ord(ra.pos)}; ${lead} in the table.</p>`;
+  const leader = rh.pts >= ra.pts ? h : a, trail = leader === h ? a : h;
+  const lead = rh.pts === ra.pts ? `${esc(h)} and ${esc(a)} are level on ${rh.pts} points.`
+    : gap <= 3 ? `Only ${gap} point${gap === 1 ? '' : 's'} separate them, so this is close.`
+    : `${esc(leader)} lead ${esc(trail)} by ${gap} points, which is the main thing to know before kick-off.`;
+  const max = Math.max(rh.pts, ra.pts, 1);
+  const bar = (r, name) => `<div class="bar-row"><span>${esc(name)}</span><span class="bar"><i style="width:${Math.round((r.pts / max) * 100)}%"></i></span><b>${r.pts} pts</b></div>`;
+  return `<p>${esc(h)} sit ${rh.pos}${ord(rh.pos)} with ${rh.pts} points from ${rh.p} games, having won ${rh.w}. ${esc(a)} are ${ra.pos}${ord(ra.pos)} on ${ra.pts} from ${ra.p}, with ${ra.w} wins.</p>` +
+    `<p>${lead}</p>` +
+    `<div class="pts-chart" aria-label="Points comparison">${bar(rh, h)}${bar(ra, a)}</div>`;
 }
 const ord = (n) => (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10 > 3 ? 0 : n % 10] || 'th');
 
@@ -65,7 +70,7 @@ function when(d) {
 }
 function fixturesHtml(team, list) {
   if (!list.length) return '';
-  return `<p><b>${esc(team)}</b></p><ul>${list.map((x) => `<li>${esc(x.h)} v ${esc(x.a)}, ${when(x.d)}${x.lg ? ` · ${esc(x.lg)}` : ''}</li>`).join('')}</ul>`;
+  return `<p><b>Next for ${esc(team)}:</b></p><ul>${list.map((x) => `<li>${esc(x.h)} v ${esc(x.a)}, ${when(x.d)}${x.lg ? `, ${esc(x.lg)}` : ''}</li>`).join('')}</ul>`;
 }
 
 export function renderTeamContext({ m, h, a, L, now }) {
@@ -75,8 +80,8 @@ export function renderTeamContext({ m, h, a, L, now }) {
   const kickoff = m?.d || now;
   const nh = kickoff ? nextFixtures(h, kickoff) : [], na = kickoff ? nextFixtures(a, kickoff) : [];
   if (nh.length || na.length) {
-    parts.push(`<h3>Next fixtures</h3>${fixturesHtml(h, nh)}${fixturesHtml(a, na)}`);
+    parts.push(`<h3>What comes next</h3>${fixturesHtml(h, nh)}${fixturesHtml(a, na)}`);
   }
   if (!parts.filter(Boolean).length) return '';
-  return `<section class="mx-card" id="context"><h2>Where ${esc(h)} and ${esc(a)} stand</h2>${parts.filter(Boolean).join('')}<p class="mut">Table positions come from the league tables we publish daily. Fixtures come from our stored match records.</p></section>`;
+  return `<section class="mx-card" id="context"><h2>Where the two sides stand</h2>${parts.filter(Boolean).join('')}</section>`;
 }
