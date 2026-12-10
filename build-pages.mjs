@@ -262,7 +262,7 @@ const footerHtml = () => `<footer class="site f2"><div class="w"><div class="fto
 const FOOT = [
   ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Strongest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'AI Betting Assistant']]],
   ['Odds & tools', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['10-odds-predictions.html', '10 odds accumulator'], ['single-shot-predictions.html', 'Single bet prediction'], ['odds-converter.html', 'Odds converter'], ['accumulator-calculator.html', 'Accumulator calculator'], ['stake-size-calculator.html', 'Stake size calculator'], ['asian-handicap-calculator.html', 'Asian handicap calculator'], ['margin-remover-calculator.html', 'Margin remover'], ['kelly-staking-calculator.html', 'Kelly calculator'], ['tools.html', 'All odds tools']]],
-  ['Guides & results', [['guides.html', 'Betting guides'], ['notebook.html', 'The Notebook'], ['how-to-read-football-odds.html', 'How to read odds'], ['football-betting-glossary.html', 'Betting glossary'], ['are-sure-odds-real.html', 'Are sure odds real?'], ['single-bet-vs-accumulator.html', 'Single vs accumulator'], ['over-3-5-goals-explained.html', 'Over/Under 3.5 explained'], ['pick-of-the-day.html', 'Pick of the day record'], ['weekly-review.html', 'Weekly review'], ['archive.html', 'Results archive'], ['track-record.html', 'Track record']]],
+  ['Guides & results', [['past-predictions.html', 'Past predictions'], ['guides.html', 'Betting guides'], ['notebook.html', 'The Notebook'], ['how-to-read-football-odds.html', 'How to read odds'], ['football-betting-glossary.html', 'Betting glossary'], ['are-sure-odds-real.html', 'Are sure odds real?'], ['single-bet-vs-accumulator.html', 'Single vs accumulator'], ['over-3-5-goals-explained.html', 'Over/Under 3.5 explained'], ['pick-of-the-day.html', 'Pick of the day record'], ['weekly-review.html', 'Weekly review'], ['archive.html', 'Results archive'], ['track-record.html', 'Track record']]],
   ['Markets', [...Object.values(MKT).map((x) => [x[0], x[1]]), ['draw-predictions.html', 'Draw Predictions'], ...SEL_LINKS]],
   ['About', [['about.html', 'About ZurePick'], ['how-it-works.html', 'How it works'], ['how-we-pick.html', 'How we pick'], ['contact.html', 'Contact us'], ['partner.html', 'Advertise & partner'], ['https://t.me/zurepicks', 'Telegram channel'], ['responsible-gambling.html', 'Responsible gambling'], ['privacy.html', 'Privacy policy'], ['terms.html', 'Terms of use'], ['disclaimer.html', 'Disclaimer']]],
 ];
@@ -363,7 +363,7 @@ ${file == 'index.html' ? HBAN + (PV.potdHero?.() || '') + HFILT : ''}${o.pre || 
 ${footerHtml()}
 
 <script>document.addEventListener('click',function(e){document.querySelectorAll('details.bt[open],details.mm[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>
-${o.scripts || ''}<script type="module" src="ticker.js?v=${BUILD}"></script>${b ? '<script src="api-config.js"></script><script type="module" src="app.js?v=' + BUILD + '"></script>' : ''}${o.cta ? `<script>(()=>{const e=document.getElementById('aiType');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const P=['Build me a 3 odds slip for tomorrow','2 odds, today’s games only','Shuffle me something bolder','Is there a safe-ish 5 odds today?'];let i=0,j=0,d=0;(function t(){const s=P[i];j+=d?-1:1;e.textContent=s.slice(0,j);let w=d?24:46;if(!d&&j===s.length){d=1;w=1500}else if(d&&j===0){d=0;i=(i+1)%P.length;w=380}setTimeout(t,w)})()})();</script>` : ''}</body></html>`;
+${o.scripts || ''}<script type="module" src="ticker.js?v=${BUILD}"></script>${b ? '<script defer src="api-config.js"></script><script type="module" src="app.js?v=' + BUILD + '"></script>' : ''}${o.cta ? `<script>(()=>{const e=document.getElementById('aiType');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const P=['Build me a 3 odds slip for tomorrow','2 odds, today’s games only','Shuffle me something bolder','Is there a safe-ish 5 odds today?'];let i=0,j=0,d=0;(function t(){const s=P[i];j+=d?-1:1;e.textContent=s.slice(0,j);let w=d?24:46;if(!d&&j===s.length){d=1;w=1500}else if(d&&j===0){d=0;i=(i+1)%P.length;w=380}setTimeout(t,w)})()})();</script>` : ''}</body></html>`;
   fs.writeFileSync(file, html.replace(/href="index\.html"/g, 'href="./"')); BUILT.add(file); if (!o.noindex && (!/^prediction-/.test(file) || APPROVED_MATCH_PAGES.has(file))) PAGES.push(file);
 }
 
@@ -523,6 +523,31 @@ for (const item of matchIndexationReport.indexed) if (!PAGES.includes(item.file)
 console.log(`Match indexation pilot: ${matchIndexationReport.indexedCount} indexed, ${matchIndexationReport.withheldCount} withheld.`);
 const evidenceIndexation = applyEvidenceIndexation(process.cwd(), { origin: SITE });
 for (const f of evidenceIndexation.indexed) { if (!PAGES.includes(f)) PAGES.push(f); INDEXED_MATCH_PAGES.add(f); }
+// Past predictions hub: links every indexable match page, grouped by date, so no indexable page is left without an internal link.
+{
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const rows = [...INDEXED_MATCH_PAGES].filter((f) => /^prediction-.*-\d{4}-\d\d-\d\d\.html$/.test(f)).map((f) => {
+    const d = f.match(/(\d{4})-(\d\d)-(\d\d)\.html$/), slug = f.replace(/^prediction-/, '').replace(/-\d{4}-\d\d-\d\d\.html$/, '');
+    const name = slug.split('-vs-').map((t) => t.split('-').map((w) => (w.length <= 3 && /^(fc|cf|sc|fk|sk|ac|as|ss|hnk|bk|afc|cd|ud|rc|ca|nk|mfk|kv|fk|ssc|vfb|tsg|sv)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(' ')).join(' v ');
+    return { f, day: d ? `${d[1]}-${d[2]}-${d[3]}` : '', name };
+  }).sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : a.name.localeCompare(b.name)));
+  const byDay = new Map();
+  for (const r of rows) { if (!byDay.has(r.day)) byDay.set(r.day, []); byDay.get(r.day).push(r); }
+  const sections = [...byDay].map(([day, list]) => {
+    const [y, m, d] = day.split('-').map(Number);
+    const label = `${d} ${MON[m - 1]} ${y}`;
+    return `<h2>${label}</h2><ul class="plain">${list.map((r) => `<li><a href="${r.f}">${esc(r.name)} prediction</a></li>`).join('')}</ul>`;
+  }).join('');
+  page('past-predictions.html', {
+    title: 'Past Football Predictions by Date',
+    desc: 'Browse past ZurePick football predictions by match date, with the standings, form and odds behind each one.',
+    h1: 'Past <em>predictions</em>',
+    lead: 'Every match prediction we have published and kept online, grouped by match date, newest first.',
+    body: sections || '<p>No match predictions are indexed yet.</p>',
+  });
+  if (!PAGES.includes('past-predictions.html')) PAGES.push('past-predictions.html');
+}
+
 console.log(`Evidence-based match indexation: ${evidenceIndexation.indexed.length} of ${evidenceIndexation.considered} indexed. Not indexed because: ${JSON.stringify(evidenceIndexation.skipped)}`);
 
 // Longer, market-specific writing for each market page (unique per market, with live 30-day numbers added from our own results).
