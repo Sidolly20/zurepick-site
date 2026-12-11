@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 492,
+  "considered": 496,
   "indexed": [
     "prediction-west-bromwich-albion-vs-cardiff-city-2026-12-08.html",
     "prediction-derby-county-vs-bristol-city-2026-12-09.html",
@@ -125,12 +125,12 @@
     "prediction-sk-brann-vs-sporting-braga-2026-12-10.html",
     "prediction-vfb-stuttgart-vs-losc-lille-2026-12-09.html",
     "prediction-trabzonspor-vs-fk-jablonec-2026-12-10.html",
-    "prediction-fc-porto-vs-cf-estrela-amadora-2026-12-13.html",
     "prediction-bradford-city-vs-milton-keynes-dons-2026-12-01.html",
     "prediction-aek-athens-vs-galatasaray-2026-12-08.html",
     "prediction-heart-of-midlothian-vs-aberdeen-2026-12-02.html",
     "prediction-vancouver-whitecaps-vs-st-louis-city-2026-12-11.html",
     "prediction-fc-thun-vs-kaa-gent-2026-12-10.html",
+    "prediction-fc-porto-vs-cf-estrela-amadora-2026-12-13.html",
     "prediction-america-de-cali-vs-millonarios-2026-12-02.html",
     "prediction-kuopion-palloseura-vs-cska-sofia-2026-12-10.html",
     "prediction-ac-milan-vs-sunderland-2026-12-10.html",
@@ -159,6 +159,7 @@
     "prediction-real-betis-vs-real-racing-club-2026-12-12.html",
     "prediction-urawa-red-diamonds-vs-kawasaki-frontale-2026-12-13.html",
     "prediction-club-brugge-kv-vs-kvc-westerlo-2026-12-13.html",
+    "prediction-stade-tunisien-vs-esperance-sportive-de-tunis-2026-12-13.html",
     "prediction-dundee-fc-vs-celtic-2026-12-02.html",
     "prediction-granada-vs-cd-tenerife-2026-12-09.html",
     "prediction-luton-town-vs-wigan-athletic-2026-12-12.html",
@@ -260,8 +261,8 @@
     "prediction-granada-vs-girona-fc-2026-12-13.html",
     "prediction-bod-glimt-vs-sarpsborg-08-2026-12-13.html",
     "prediction-guingamp-vs-dijon-2026-12-11.html",
-    "prediction-almeria-vs-albacete-balompie-2026-12-11.html",
     "prediction-cd-guadalajara-vs-cruz-azul-2026-12-13.html",
+    "prediction-almeria-vs-albacete-balompie-2026-12-11.html",
     "prediction-sampdoria-vs-l-r-vicenza-2026-12-12.html",
     "prediction-eyupspor-vs-galatasaray-2026-12-12.html",
     "prediction-kilmarnock-vs-dundee-fc-2026-12-12.html",
@@ -276,8 +277,8 @@
     "prediction-cesena-vs-palermo-2026-12-12.html"
   ],
   "skipped": {
-    "leagueIndexable": 186,
-    "evidence": 81,
-    "depth": 45
+    "leagueIndexable": 188,
+    "evidence": 82,
+    "depth": 46
   }
 }
