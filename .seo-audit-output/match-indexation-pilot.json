@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T13:19:07.459Z",
+  "generatedAt": "2026-12-13T23:23:44.009Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -46,7 +46,7 @@
       "date": "2026-12-02",
       "title": "Bournemouth 0–0 Brighton & Hove Albion: Match Report (2 Dec)",
       "h1": "Bournemouth 0–0 Brighton & Hove Albion: match report",
-      "visibleWords": 1933,
+      "visibleWords": 1941,
       "headingCount": 24,
       "structuredDataTypes": [
         "BreadcrumbList",
