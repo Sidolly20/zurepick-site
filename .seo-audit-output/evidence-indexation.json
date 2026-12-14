@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 465,
+  "considered": 472,
   "indexed": [
     "prediction-sv-werder-bremen-vs-bayer-04-leverkusen-2026-12-13.html",
     "prediction-vfb-stuttgart-vs-1-fc-union-berlin-2026-12-12.html",
@@ -216,6 +216,7 @@
     "prediction-sudtirol-vs-hellas-verona-2026-12-13.html",
     "prediction-shooting-stars-vs-niger-tornadoes-2026-12-14.html",
     "prediction-alanyaspor-vs-samsunspor-2026-12-12.html",
+    "prediction-atletico-bucaramanga-vs-independiente-santa-fe-2026-12-16.html",
     "prediction-juve-stabia-vs-padova-2026-12-12.html",
     "prediction-doncaster-rovers-vs-oxford-united-2026-12-15.html",
     "prediction-virtus-entella-vs-arezzo-2026-12-13.html",
@@ -224,10 +225,10 @@
     "prediction-kashima-antlers-vs-machida-zelvia-2026-12-16.html",
     "prediction-pisa-vs-ascoli-2026-12-12.html",
     "prediction-cd-eldense-vs-fc-andorra-2026-12-14.html",
-    "prediction-jagiellonia-bia-ystok-vs-pogon-szczecin-2026-12-16.html",
+    "prediction-gamba-osaka-vs-kashiwa-reysol-2026-12-16.html",
     "prediction-al-fayha-vs-al-nassr-2026-12-16.html",
     "prediction-peterborough-united-vs-notts-county-2026-12-15.html",
-    "prediction-gamba-osaka-vs-kashiwa-reysol-2026-12-16.html",
+    "prediction-jagiellonia-bia-ystok-vs-pogon-szczecin-2026-12-16.html",
     "prediction-piast-gliwice-vs-zag-ebie-lubin-2026-12-14.html",
     "prediction-al-ahli-vs-al-ettifaq-2026-12-15.html",
     "prediction-al-fateh-vs-al-kholood-2026-12-16.html",
@@ -235,8 +236,8 @@
     "prediction-al-shabab-vs-neom-sc-2026-12-16.html"
   ],
   "skipped": {
-    "evidence": 76,
-    "leagueIndexable": 221,
-    "depth": 30
+    "evidence": 79,
+    "leagueIndexable": 227,
+    "depth": 33
   }
 }
