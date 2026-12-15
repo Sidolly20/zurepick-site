@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T05:07:27.137Z",
+  "generatedAt": "2026-12-15T05:14:44.722Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -221,7 +221,7 @@
       "date": "2026-11-30",
       "title": "Lecce 1–2 Atalanta: Match Report (30 Nov)",
       "h1": "Lecce 1–2 Atalanta: match report",
-      "visibleWords": 1810,
+      "visibleWords": 1822,
       "headingCount": 24,
       "structuredDataTypes": [
         "BreadcrumbList",
@@ -571,7 +571,7 @@
       "date": "2026-11-30",
       "title": "Cagliari 0–1 AC Milan: Match Report (30 Nov)",
       "h1": "Cagliari 0–1 AC Milan: match report",
-      "visibleWords": 1867,
+      "visibleWords": 1877,
       "headingCount": 24,
       "structuredDataTypes": [
         "BreadcrumbList",
