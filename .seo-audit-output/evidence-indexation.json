@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 340,
+  "considered": 343,
   "indexed": [
     "prediction-sv-werder-bremen-vs-bayer-04-leverkusen-2026-12-13.html",
     "prediction-1-fsv-mainz-05-vs-sc-freiburg-2026-12-13.html",
@@ -81,10 +81,10 @@
     "prediction-plateau-united-vs-barau-fc-2026-12-13.html",
     "prediction-heart-of-midlothian-vs-motherwell-2026-12-13.html",
     "prediction-ittihad-tanger-vs-rs-berkane-2026-12-13.html",
+    "prediction-esperance-sportive-de-tunis-vs-atletico-petroleos-de-luanda-2026-12-18.html",
     "prediction-primeiro-de-agosto-vs-fc-bravos-do-maquis-2026-12-15.html",
     "prediction-spvgg-greuther-furth-vs-vfl-wolfsburg-2026-12-13.html",
     "prediction-doncaster-rovers-vs-oxford-united-2026-12-15.html",
-    "prediction-esperance-sportive-de-tunis-vs-atletico-petroleos-de-luanda-2026-12-18.html",
     "prediction-nasarawa-united-vs-ranchers-bees-2026-12-13.html",
     "prediction-kaa-gent-vs-sint-truidense-vv-2026-12-13.html",
     "prediction-ks-cracovia-vs-lech-poznan-2026-12-13.html",
@@ -136,11 +136,11 @@
     "prediction-as-monaco-vs-lincoln-red-imps-2026-12-17.html",
     "prediction-bod-glimt-vs-sarpsborg-08-2026-12-13.html",
     "prediction-goztepe-vs-konyaspor-2026-12-13.html",
+    "prediction-wiliete-sc-vs-interclube-luanda-2026-12-16.html",
     "prediction-eibar-vs-sporting-gijon-2026-12-13.html",
     "prediction-energie-cottbus-vs-holstein-kiel-2026-12-18.html",
     "prediction-us-avellino-1912-vs-empoli-2026-12-13.html",
     "prediction-fk-crvena-zvezda-vs-trabzonspor-2026-12-17.html",
-    "prediction-wiliete-sc-vs-interclube-luanda-2026-12-16.html",
     "prediction-granada-vs-girona-fc-2026-12-13.html",
     "prediction-cd-guadalajara-vs-cruz-azul-2026-12-13.html",
     "prediction-fc-twente-vs-fc-kairat-almaty-2026-12-17.html",
@@ -163,13 +163,13 @@
     "prediction-jagiellonia-bia-ystok-vs-pogon-szczecin-2026-12-16.html",
     "prediction-cambridge-united-vs-stevenage-2026-12-18.html",
     "prediction-hellas-verona-vs-cremonese-2026-12-18.html",
-    "prediction-al-fateh-vs-al-kholood-2026-12-16.html",
     "prediction-al-shabab-vs-neom-sc-2026-12-16.html",
+    "prediction-al-fateh-vs-al-kholood-2026-12-16.html",
     "prediction-amedspor-vs-goztepe-2026-12-18.html"
   ],
   "skipped": {
-    "evidence": 62,
-    "leagueIndexable": 168,
-    "depth": 30
+    "evidence": 63,
+    "leagueIndexable": 170,
+    "depth": 31
   }
 }
