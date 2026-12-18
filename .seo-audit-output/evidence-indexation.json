@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 409,
+  "considered": 412,
   "indexed": [
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
@@ -120,12 +120,12 @@
     "prediction-atletico-bucaramanga-vs-independiente-santa-fe-2026-12-16.html",
     "prediction-mito-hollyhock-vs-fc-tokyo-2026-12-19.html",
     "prediction-dundee-fc-vs-celtic-2026-12-02.html",
+    "prediction-sint-truidense-vv-vs-kv-kortrijk-2026-12-20.html",
     "prediction-v-varen-nagasaki-vs-urawa-red-diamonds-2026-12-19.html",
     "prediction-gamba-osaka-vs-kashiwa-reysol-2026-12-16.html",
     "prediction-fc-st-pauli-vs-hertha-bsc-2026-12-19.html",
     "prediction-cf-estrela-amadora-vs-cs-maritimo-2026-12-20.html",
     "prediction-vissel-kobe-vs-yokohama-f-marinos-2026-12-19.html",
-    "prediction-sint-truidense-vv-vs-kv-kortrijk-2026-12-20.html",
     "prediction-cd-toluca-vs-cruz-azul-2026-12-03.html",
     "prediction-excelsior-vs-az-alkmaar-2026-12-19.html",
     "prediction-royal-antwerp-fc-vs-oud-heverlee-leuven-2026-12-18.html",
@@ -204,8 +204,8 @@
     "prediction-amedspor-vs-goztepe-2026-12-18.html"
   ],
   "skipped": {
-    "leagueIndexable": 191,
-    "depth": 52,
+    "leagueIndexable": 194,
+    "depth": 51,
     "evidence": 62
   }
 }
