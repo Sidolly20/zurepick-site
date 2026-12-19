@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 432,
+  "considered": 415,
   "indexed": [
     "prediction-fc-bayern-munchen-vs-sv-werder-bremen-2026-12-18.html",
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
@@ -85,15 +85,12 @@
     "prediction-fk-borac-banja-luka-vs-riga-fc-2026-12-17.html",
     "prediction-inter-club-d-escaldes-vs-agf-2026-12-17.html",
     "prediction-fk-kauno-zalgiris-vs-sc-freiburg-2026-12-17.html",
-    "prediction-primeiro-de-agosto-vs-fc-bravos-do-maquis-2026-12-15.html",
     "prediction-fk-jablonec-vs-fc-iberia-1999-2026-12-17.html",
     "prediction-cska-sofia-vs-fc-thun-2026-12-17.html",
     "prediction-fc-luanda-vs-fc-bravos-do-maquis-2026-12-18.html",
     "prediction-fc-lugano-vs-sint-truidense-vv-2026-12-17.html",
     "prediction-universitatea-craiova-vs-fc-k-benhavn-2026-12-17.html",
-    "prediction-peterborough-united-vs-notts-county-2026-12-15.html",
     "prediction-atletico-nacional-vs-independiente-santa-fe-2026-12-03.html",
-    "prediction-barnsley-vs-milton-keynes-dons-2026-12-15.html",
     "prediction-fk-crvena-zvezda-vs-trabzonspor-2026-12-17.html",
     "prediction-panathinaikos-fc-vs-brighton-and-hove-albion-2026-12-17.html",
     "prediction-afc-ajax-vs-getafe-2026-12-17.html",
@@ -101,7 +98,6 @@
     "prediction-cd-guadalajara-vs-cf-pachuca-2026-11-30.html",
     "prediction-wiliete-sc-vs-interclube-luanda-2026-12-16.html",
     "prediction-as-monaco-vs-lincoln-red-imps-2026-12-17.html",
-    "prediction-doncaster-rovers-vs-oxford-united-2026-12-15.html",
     "prediction-bradford-city-vs-milton-keynes-dons-2026-12-01.html",
     "prediction-royal-antwerp-fc-vs-oud-heverlee-leuven-2026-12-18.html",
     "prediction-heart-of-midlothian-vs-aberdeen-2026-12-02.html",
@@ -166,7 +162,6 @@
     "prediction-standard-liege-vs-rsc-anderlecht-2026-12-20.html",
     "prediction-cd-castellon-vs-granada-2026-12-20.html",
     "prediction-vfl-wolfsburg-vs-arminia-bielefeld-2026-12-19.html",
-    "prediction-al-ahli-vs-al-ettifaq-2026-12-15.html",
     "prediction-basaksehir-fk-vs-erzurumspor-fk-2026-12-19.html",
     "prediction-burgos-club-de-futbol-vs-girona-fc-2026-12-19.html",
     "prediction-fc-andorra-vs-cadiz-2026-12-20.html",
@@ -212,8 +207,8 @@
     "prediction-al-riyadh-vs-al-hilal-2026-12-21.html"
   ],
   "skipped": {
-    "leagueIndexable": 206,
-    "depth": 50,
-    "evidence": 64
+    "leagueIndexable": 195,
+    "depth": 46,
+    "evidence": 58
   }
 }
