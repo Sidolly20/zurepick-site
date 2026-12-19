@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 418,
+  "considered": 419,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-fc-bayern-munchen-vs-sv-werder-bremen-2026-12-18.html",
@@ -73,8 +73,8 @@
     "prediction-frosinone-vs-lazio-2026-12-18.html",
     "prediction-wrexham-vs-queens-park-rangers-2026-12-19.html",
     "prediction-sunderland-vs-crystal-palace-2026-12-20.html",
-    "prediction-rayo-vallecano-vs-malaga-cf-2026-12-20.html",
     "prediction-fc-alverca-vs-gil-vicente-2026-12-19.html",
+    "prediction-rayo-vallecano-vs-malaga-cf-2026-12-20.html",
     "prediction-esperance-sportive-de-tunis-vs-atletico-petroleos-de-luanda-2026-12-18.html",
     "prediction-venezia-vs-monza-2026-12-20.html",
     "prediction-vissel-kobe-vs-yokohama-f-marinos-2026-12-19.html",
@@ -129,6 +129,7 @@
     "prediction-plymouth-argyle-vs-mansfield-town-2026-12-19.html",
     "prediction-motherwell-vs-dundee-fc-2026-12-19.html",
     "prediction-ce-sabadell-vs-ud-las-palmas-2026-12-19.html",
+    "prediction-ittihad-tanger-vs-union-touarga-sport-2026-12-19.html",
     "prediction-fc-twente-vs-fc-kairat-almaty-2026-12-17.html",
     "prediction-america-de-cali-vs-millonarios-2026-12-02.html",
     "prediction-kaa-gent-vs-sk-brann-2026-12-17.html",
@@ -155,7 +156,6 @@
     "prediction-padova-vs-cesena-2026-12-19.html",
     "prediction-besiktas-jk-vs-galatasaray-2026-11-30.html",
     "prediction-atletico-bucaramanga-vs-independiente-santa-fe-2026-12-16.html",
-    "prediction-cercle-brugge-vs-sv-zulte-waregem-2026-12-19.html",
     "prediction-dundee-fc-vs-celtic-2026-12-02.html",
     "prediction-cambridge-united-vs-stevenage-2026-12-18.html",
     "prediction-cf-estrela-amadora-vs-cs-maritimo-2026-12-20.html",
@@ -166,8 +166,9 @@
     "prediction-dundee-united-vs-kilmarnock-2026-12-19.html",
     "prediction-l-r-vicenza-vs-sudtirol-2026-12-19.html",
     "prediction-reading-vs-leicester-city-2026-12-19.html",
-    "prediction-ikorodu-city-vs-nasarawa-united-2026-12-19.html",
+    "prediction-cercle-brugge-vs-sv-zulte-waregem-2026-12-19.html",
     "prediction-cd-toluca-vs-cruz-azul-2026-12-03.html",
+    "prediction-burgos-club-de-futbol-vs-girona-fc-2026-12-19.html",
     "prediction-rangers-vs-heart-of-midlothian-2026-12-20.html",
     "prediction-rc-sporting-charleroi-vs-krc-genk-2026-12-19.html",
     "prediction-1-fc-heidenheim-vs-eintracht-braunschweig-2026-12-20.html",
@@ -176,10 +177,9 @@
     "prediction-darmstadt-98-vs-spvgg-greuther-furth-2026-12-20.html",
     "prediction-al-fayha-vs-al-nassr-2026-12-16.html",
     "prediction-hassania-d-agadir-vs-codm-meknes-2026-12-20.html",
-    "prediction-ittihad-tanger-vs-union-touarga-sport-2026-12-19.html",
     "prediction-galatasaray-vs-alanyaspor-2026-12-19.html",
     "prediction-besiktas-jk-vs-caykur-rizespor-2026-12-20.html",
-    "prediction-burgos-club-de-futbol-vs-girona-fc-2026-12-19.html",
+    "prediction-ikorodu-city-vs-nasarawa-united-2026-12-19.html",
     "prediction-benevento-vs-pisa-2026-12-19.html",
     "prediction-kvc-westerlo-vs-kaa-gent-2026-12-20.html",
     "prediction-lommel-sk-vs-raal-la-louviere-2026-12-19.html",
@@ -196,8 +196,8 @@
     "prediction-al-fateh-vs-al-kholood-2026-12-16.html",
     "prediction-amedspor-vs-goztepe-2026-12-18.html",
     "prediction-palermo-vs-virtus-entella-2026-12-20.html",
-    "prediction-empoli-vs-sampdoria-2026-12-19.html",
     "prediction-trabzonspor-vs-kocaelispor-2026-12-21.html",
+    "prediction-empoli-vs-sampdoria-2026-12-19.html",
     "prediction-almeria-vs-real-valladolid-2026-12-19.html",
     "prediction-sporting-gijon-vs-leganes-2026-12-20.html",
     "prediction-al-ittihad-vs-al-shabab-2026-12-21.html",
@@ -208,8 +208,8 @@
     "prediction-al-riyadh-vs-al-hilal-2026-12-21.html"
   ],
   "skipped": {
-    "leagueIndexable": 197,
-    "depth": 47,
+    "leagueIndexable": 198,
+    "depth": 46,
     "evidence": 59
   }
 }
