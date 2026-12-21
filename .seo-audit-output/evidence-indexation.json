@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 400,
+  "considered": 401,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-fc-bayern-munchen-vs-sv-werder-bremen-2026-12-18.html",
@@ -180,6 +180,7 @@
     "prediction-galatasaray-vs-alanyaspor-2026-12-19.html",
     "prediction-benevento-vs-pisa-2026-12-19.html",
     "prediction-ranchers-bees-vs-kun-khalifat-fc-2026-12-21.html",
+    "prediction-esperance-sportive-de-tunis-vs-es-zarzis-2026-12-22.html",
     "prediction-celta-fortuna-vs-cd-eldense-2026-12-21.html",
     "prediction-catanzaro-vs-arezzo-2026-12-20.html",
     "prediction-amedspor-vs-goztepe-2026-12-18.html",
