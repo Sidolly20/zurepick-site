@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:09:13.533Z",
+  "generatedAt": "2026-12-21T22:51:29.555Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -81,7 +81,7 @@
       "date": "2026-12-02",
       "title": "Hull City 1–1 Nottingham Forest: Match Report (2 Dec)",
       "h1": "Hull City 1–1 Nottingham Forest: match report",
-      "visibleWords": 1693,
+      "visibleWords": 1601,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
