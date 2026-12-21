@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 398,
+  "considered": 399,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-fc-bayern-munchen-vs-sv-werder-bremen-2026-12-18.html",
@@ -191,6 +191,6 @@
   "skipped": {
     "leagueIndexable": 196,
     "depth": 37,
-    "evidence": 53
+    "evidence": 54
   }
 }
