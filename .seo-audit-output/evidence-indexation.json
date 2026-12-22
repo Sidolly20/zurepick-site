@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 369,
+  "considered": 372,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
@@ -74,6 +74,7 @@
     "prediction-venezia-vs-monza-2026-12-20.html",
     "prediction-deportivo-de-a-coruna-vs-real-madrid-2026-12-20.html",
     "prediction-vfl-bochum-1848-vs-1-fc-magdeburg-2026-12-19.html",
+    "prediction-esperance-sportive-de-tunis-vs-es-zarzis-2026-12-22.html",
     "prediction-vissel-kobe-vs-yokohama-f-marinos-2026-12-19.html",
     "prediction-lommel-sk-vs-raal-la-louviere-2026-12-19.html",
     "prediction-casa-pia-vs-sporting-braga-2026-11-30.html",
@@ -131,7 +132,6 @@
     "prediction-plymouth-argyle-vs-mansfield-town-2026-12-19.html",
     "prediction-motherwell-vs-dundee-fc-2026-12-19.html",
     "prediction-ce-sabadell-vs-ud-las-palmas-2026-12-19.html",
-    "prediction-esperance-sportive-de-tunis-vs-es-zarzis-2026-12-22.html",
     "prediction-ittihad-tanger-vs-union-touarga-sport-2026-12-19.html",
     "prediction-america-de-cali-vs-millonarios-2026-12-02.html",
     "prediction-hannover-96-vs-1-fc-kaiserslautern-2026-12-20.html",
@@ -165,6 +165,7 @@
     "prediction-dundee-united-vs-kilmarnock-2026-12-19.html",
     "prediction-reading-vs-leicester-city-2026-12-19.html",
     "prediction-l-r-vicenza-vs-sudtirol-2026-12-19.html",
+    "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
     "prediction-cd-toluca-vs-cruz-azul-2026-12-03.html",
     "prediction-ascoli-vs-modena-2026-12-19.html",
     "prediction-empoli-vs-sampdoria-2026-12-19.html",
@@ -172,14 +173,13 @@
     "prediction-al-ittihad-vs-al-shabab-2026-12-21.html",
     "prediction-galatasaray-vs-alanyaspor-2026-12-19.html",
     "prediction-benevento-vs-pisa-2026-12-19.html",
-    "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
     "prediction-al-riyadh-vs-al-hilal-2026-12-21.html",
     "prediction-catanzaro-vs-arezzo-2026-12-20.html",
     "prediction-mansfield-town-vs-leyton-orient-2026-12-22.html"
   ],
   "skipped": {
-    "leagueIndexable": 179,
-    "depth": 37,
-    "evidence": 51
+    "leagueIndexable": 182,
+    "depth": 39,
+    "evidence": 53
   }
 }
