@@ -1,0 +1,13 @@
+/* Christmas and New Year touch: static only, no motion. */
+.hero{
+  background-color:#0b5535;
+  background-image:
+    linear-gradient(135deg,rgba(255,255,255,.07) 25%,transparent 25%),
+    linear-gradient(225deg,rgba(255,255,255,.07) 25%,transparent 25%),
+    linear-gradient(45deg,rgba(245,179,1,.10) 25%,transparent 25%),
+    linear-gradient(315deg,rgba(245,179,1,.10) 25%,transparent 25%);
+  background-size:44px 44px;background-position:0 0,0 0,22px 0,22px 0;
+}
+.xmas-eyebrow{display:inline-block;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#f8e7a6;border:1px solid rgba(245,179,1,.45);padding:5px 12px;border-radius:999px}
+.xmas-hat{position:absolute;top:-10px;left:-6px;width:30px;height:auto;transform:rotate(-12deg);transform-origin:bottom left;pointer-events:none}
+.logo{position:relative}
