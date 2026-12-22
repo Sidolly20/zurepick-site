@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 361,
+  "considered": 369,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
@@ -172,13 +172,14 @@
     "prediction-al-ittihad-vs-al-shabab-2026-12-21.html",
     "prediction-galatasaray-vs-alanyaspor-2026-12-19.html",
     "prediction-benevento-vs-pisa-2026-12-19.html",
+    "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
     "prediction-al-riyadh-vs-al-hilal-2026-12-21.html",
     "prediction-catanzaro-vs-arezzo-2026-12-20.html",
     "prediction-mansfield-town-vs-leyton-orient-2026-12-22.html"
   ],
   "skipped": {
-    "leagueIndexable": 172,
-    "depth": 36,
-    "evidence": 50
+    "leagueIndexable": 179,
+    "depth": 37,
+    "evidence": 51
   }
 }
