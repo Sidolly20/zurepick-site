@@ -866,7 +866,9 @@ if (!PAGES.includes('ai-betting-assistant.html')) PAGES.push('ai-betting-assista
 for (const file of ['pick-lab.html']) {
   if (fs.existsSync(file) && isIndexableSelfCanonicalHtml(fs.readFileSync(file, 'utf8'), file, SITE) && !PAGES.includes(file)) PAGES.push(file);
 }
-fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && (!/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p) || INDEXED_MATCH_PAGES.has(p))).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Only live, indexable pages go in the sitemap: a file must exist on disk and must not carry noindex.
+const LIVE_INDEXABLE = (p) => fs.existsSync(p) && !/<meta\s+name="robots"[^>]*noindex/i.test(fs.readFileSync(p, 'utf8'));
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((p) => p != 'football-predictions-today.html' && LIVE_INDEXABLE(p) && (!/^(prediction-|predictions-\d{4}-|weekly-review-\d{4}-|week-in-review-\d{4}-)/.test(p) || INDEXED_MATCH_PAGES.has(p))).map((p) => `<url><loc>${SITE}/${p == 'index.html' ? '' : p}</loc><lastmod>${MODS[p] || today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('Sitemap dates (kept / moved / new): ' + JSON.stringify(applyHonestLastmod(process.cwd())));
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', PAGES.length, 'pages; history', HV.length, 'matches');
