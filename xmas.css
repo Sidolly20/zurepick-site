@@ -1,7 +1,24 @@
 /* Christmas touch: a small Santa cap beside the logo. Static, no motion. */
 .logo{position:relative;display:inline-block}
-.xmas-hat{position:absolute;right:-22px;top:-12px;width:20px;height:auto;transform:rotate(14deg);transform-origin:bottom center;pointer-events:none}
+.xmas-hat{position:absolute;right:6px;top:-16px;width:30px;height:auto;transform:rotate(16deg);transform-origin:bottom center;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.xmas-spark{position:absolute;width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none;opacity:.95;animation:xmas-twinkle 2.6s ease-in-out infinite}
+.xmas-spark.s2{width:5px;height:5px;animation-delay:1.2s}
+@keyframes xmas-twinkle{0%,100%{transform:scale(.6);opacity:.35}50%{transform:scale(1.1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.xmas-spark{animation:none}}
 
 /* Match-row fix: keep the status text ("Upcoming", "Live", "Postponed") clear of the ☆ save button.
    The save button is absolutely positioned in the row's top-right corner, about 34px wide. */
 .up,.lvp,.pp{margin-right:2.4rem}
+
+/* Day filter fix: the day chips sit in a .bar wrapper that zp.css clamps to 10px high with overflow hidden,
+   so the chips were cut off. This restores the wrapper only where it holds the day chips. */
+.bar:has(#days){height:auto;overflow:visible;display:grid;gap:.6rem;margin:1.4rem 0 .6rem}
+
+/* Same fix for browsers without :has(): xmas.js adds .chips-bar to any .bar holding a filter strip. */
+.bar.chips-bar{height:auto;overflow:visible;display:grid;gap:.6rem;margin:1.4rem 0 .6rem}
+
+/* Day selector fix (stronger): the day buttons (Mon to Sun, Today) sit in a .bar wrapper that zp.css
+   clamps to 10px high, hides overflow on, and paints with a grey pill background. Release all three for this wrapper only. */
+.bar:has(#days),
+.bar.chips-bar{height:auto!important;max-height:none!important;overflow:visible!important;background:none!important;border-radius:0!important;display:grid!important;gap:.6rem;margin:1.4rem 0 .6rem!important}
+#days{padding:.3rem 0!important}
