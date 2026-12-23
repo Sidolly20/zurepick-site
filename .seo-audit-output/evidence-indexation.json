@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 213,
+  "considered": 214,
   "indexed": [
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
     "prediction-celta-vigo-vs-atletico-madrid-2026-12-20.html",
@@ -94,8 +94,8 @@
     "prediction-ca-bizertin-vs-ps-sakiet-eddaier-2026-12-25.html"
   ],
   "skipped": {
-    "leagueIndexable": 110,
-    "depth": 20,
-    "evidence": 35
+    "leagueIndexable": 111,
+    "depth": 21,
+    "evidence": 36
   }
 }
