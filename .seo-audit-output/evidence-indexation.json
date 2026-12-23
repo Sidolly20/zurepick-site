@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 214,
+  "considered": 215,
   "indexed": [
     "prediction-1-fc-union-berlin-vs-tsg-hoffenheim-2026-12-20.html",
     "prediction-celta-vigo-vs-atletico-madrid-2026-12-20.html",
@@ -69,6 +69,7 @@
     "prediction-1-fc-heidenheim-vs-eintracht-braunschweig-2026-12-20.html",
     "prediction-america-de-cali-vs-millonarios-2026-12-02.html",
     "prediction-darmstadt-98-vs-spvgg-greuther-furth-2026-12-20.html",
+    "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
     "prediction-mansfield-town-vs-stockport-county-2026-12-01.html",
     "prediction-new-england-revolution-vs-philadelphia-union-2026-12-03.html",
     "prediction-standard-liege-vs-rsc-anderlecht-2026-12-20.html",
@@ -82,7 +83,6 @@
     "prediction-dundee-fc-vs-celtic-2026-12-02.html",
     "prediction-trabzonspor-vs-kocaelispor-2026-12-21.html",
     "prediction-aberdeen-vs-celtic-2026-12-20.html",
-    "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
     "prediction-albacete-balompie-vs-mallorca-2026-12-20.html",
     "prediction-mansfield-town-vs-leyton-orient-2026-12-22.html",
     "prediction-palermo-vs-virtus-entella-2026-12-20.html",
@@ -94,8 +94,8 @@
     "prediction-ca-bizertin-vs-ps-sakiet-eddaier-2026-12-25.html"
   ],
   "skipped": {
-    "leagueIndexable": 111,
-    "depth": 21,
-    "evidence": 36
+    "leagueIndexable": 112,
+    "depth": 22,
+    "evidence": 37
   }
 }
