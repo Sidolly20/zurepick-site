@@ -4,6 +4,8 @@
 export const SETTINGS = {
   // Google Search Console: choose "HTML tag", then paste ONLY the long code inside content="..." (not the whole tag).
   googleVerification: '1BmCB9xtaDwOYkdEFsl8EDYyoj47MzsnrTT83CygajY',
+  // Google AdSense publisher ID (ca-pub-...). Adds the AdSense script and account meta tag to every page. Leave '' to keep it OFF.
+  adsenseClient: 'ca-pub-5479801822562039',
   // GoatCounter (free visit counter, no cookies): paste only your site code, e.g. 'zurepick' from zurepick.goatcounter.com
   goatcounter: '',
   // Plausible (paid visit counter, no cookies): paste your domain, e.g. 'zurepick.com'
