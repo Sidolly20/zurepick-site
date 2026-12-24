@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZurePick · AI slip builder</title>
+<style>
+  /* Tokens mirror the site's palette so the builder drops into the page without a reskin. */
+  :root{
+    --bg:#0a0f0c; --surface:#111815; --surface-2:#18221d; --line:#23302a; --line-soft:rgba(255,255,255,.06);
+    --ink:#eef6f1; --muted:#8fa298; --brand:#58edab; --brand-ink:#03140d;
+    --warn:#f5c267; --danger:#ff8a8a; --radius:16px; --radius-sm:10px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 14px 40px;min-height:100vh}
+  .wrap{max-width:460px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .wrap>*{min-width:0}
+  .actions{min-width:0}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
+  .mark{width:28px;height:28px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:var(--brand-ink);font-weight:800;font-size:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+  .pill select{background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px rgba(88,237,171,.15)}
+
+  /* controls */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+  .profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border-radius:12px;padding:4px;position:relative}
+  .profiles button{all:unset;cursor:pointer;text-align:center;padding:9px 4px;border-radius:9px;font-weight:600;color:var(--muted);transition:background .25s var(--ease),color .25s var(--ease)}
+  .profiles button small{display:block;font-size:11px;font-weight:500;opacity:.8}
+  .profiles button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+  .note{font-size:13px;color:var(--muted);margin:10px 2px 0;min-height:2.6em}
+  .targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;padding:2px}
+  .targets button{min-width:0;padding:9px 4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:all .2s var(--ease)}
+  .targets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .targets button:disabled{opacity:.3;cursor:not-allowed}
+  .markets{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .chip[aria-pressed=true]{color:var(--ink);border-color:var(--brand);background:rgba(88,237,171,.08)}
+  .actions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}
+  .btn{font:inherit;font-weight:600;font-size:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:11px 10px;cursor:pointer;transition:transform .15s var(--ease),background .2s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .status{min-height:1.4em;font-size:13px;color:var(--warn);margin:10px 2px 0}
+  .status.bad{color:var(--danger)}
+
+  /* ticket */
+  .ticket{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .ticket-head{padding:18px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-bottom:1px dashed var(--line)}
+  .odds-big{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .odds-big small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;display:block;margin-bottom:6px}
+  .ring{width:84px;height:84px;position:relative}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:7}
+  .ring .track{stroke:var(--line)}
+  .ring .val{stroke:var(--brand);transition:stroke-dasharray .6s var(--ease)}
+  .ring .txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px}
+  .ring .txt small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+  .risk-tag{display:inline-block;margin-top:10px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
+  .legs{padding:6px 18px}
+  .empty{padding:26px 6px;color:var(--muted);text-align:center;font-size:14px}
+  .leg{padding:14px 0;border-bottom:1px solid var(--line-soft);animation:in .45s var(--ease) both}
+  .leg:last-child{border-bottom:0}
+  .leg-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+  .leg-name{font-weight:650}
+  .leg-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .leg-odds{font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:8px;padding:5px 9px;font-size:14px}
+  .bar{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#9bf7cf);border-radius:4px;transition:width .5s var(--ease)}
+  .leg-tools{display:flex;gap:6px;margin-top:10px}
+  .mini{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 9px;cursor:pointer}
+  .mini:hover{color:var(--ink)}
+  .mini:disabled{opacity:.35;cursor:not-allowed}
+  .mini.bad:hover{color:var(--danger)}
+  .why{font-size:12px;color:var(--muted);margin-top:8px;display:none}
+  .leg.open .why{display:block}
+  .closed{color:var(--danger);font-weight:600}
+  .stripe{position:relative;height:14px;margin:0 -1px}
+  .stripe::before,.stripe::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
+  .stripe::before{left:-7px} .stripe::after{right:-7px}
+  .stripe span{position:absolute;left:14px;right:14px;top:50%;border-top:1px dashed var(--line)}
+  .money{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:0}
+  .money div{background:var(--surface);padding:14px 18px}
+  .money span{font-size:12px;color:var(--muted);display:block}
+  .money b{font-size:19px;font-variant-numeric:tabular-nums}
+  .stake{display:flex;align-items:center;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
+  .stake .step{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:18px;cursor:pointer}
+  .stake input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-weight:600;padding:9px 10px;text-align:center;font-variant-numeric:tabular-nums}
+  .stake label{font-size:12px;color:var(--muted);white-space:nowrap}
+  .stress{padding:14px 18px 18px;border-top:1px solid var(--line)}
+  .stress-bars{display:flex;align-items:flex-end;gap:4px;height:56px;margin:10px 0 6px}
+  .stress-bars i{flex:1;background:var(--surface-2);border-radius:4px 4px 2px 2px;min-height:3px;transition:height .5s var(--ease)}
+  .stress-bars i.hit{background:var(--brand)}
+  .stress-txt{font-size:12px;color:var(--muted)}
+  .banner{font-size:13px;border-radius:12px;padding:10px 12px;margin-top:10px;background:rgba(245,194,103,.08);color:var(--warn);border:1px solid rgba(245,194,103,.25)}
+  .banner[hidden]{display:none}
+  .foot{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 0;line-height:1.6}
+  .foot a{color:var(--brand)}
+
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="top">
+    <div class="brand"><span class="mark">Z</span><span>AI slip builder</span></div>
+    <label class="pill"><span class="dot"></span>
+      <select id="now" aria-label="Time now (demo clock)">
+        <option value="900" selected>15:00</option>
+        <option value="1190">19:50</option>
+        <option value="1230">20:30</option>
+        <option value="1290">21:30</option>
+      </select>
+    </label>
+  </header>
+
+  <section class="panel" aria-label="Setup">
+    <div class="label">Day</div>
+    <div class="markets" style="margin-bottom:12px">
+      <button type="button" class="chip" data-day="today" aria-pressed="true">Today</button>
+      <button type="button" class="chip" data-day="tomorrow" aria-pressed="false">Tomorrow</button>
+      <button type="button" class="chip" data-day="mixed" aria-pressed="false">Mixed</button>
+    </div>
+
+    <div class="label">Profile</div>
+    <div class="profiles" role="group" aria-label="Profile">
+      <button type="button" data-p="soft" aria-pressed="false">Soft<small>80% picks</small></button>
+      <button type="button" data-p="hard" aria-pressed="true">Hard<small>75% picks</small></button>
+      <button type="button" data-p="bold" aria-pressed="false">Bold<small>60% picks</small></button>
+    </div>
+    <p class="note" id="note"></p>
+
+    <div class="label">Target odds</div>
+    <div class="targets" role="group" aria-label="Target odds" id="targets"></div>
+
+    <div class="label" style="margin-top:14px">Markets</div>
+    <div class="markets" id="markets">
+      <button type="button" class="chip" data-m="win" aria-pressed="true">Win</button>
+      <button type="button" class="chip" data-m="goals" aria-pressed="true">Goals</button>
+      <button type="button" class="chip" data-m="btts" aria-pressed="true">Both score</button>
+      <button type="button" class="chip" data-m="dc" aria-pressed="true">Double chance</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="build">Build slip</button>
+      <button type="button" class="btn" id="shuffle">Shuffle</button>
+      <button type="button" class="btn" id="undo">Undo</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="ticket" aria-label="Your slip">
+    <div class="ticket-head">
+      <div>
+        <div class="odds-big"><small>Total odds</small><span id="total">-</span></div>
+        <span class="risk-tag" id="risk">No slip yet</span>
+      </div>
+      <div class="ring" aria-hidden="false" role="img" id="ring" aria-label="Combined chance 0 percent">
+        <svg viewBox="0 0 84 84">
+          <circle class="track" cx="42" cy="42" r="36"></circle>
+          <circle class="val" id="ringVal" cx="42" cy="42" r="36" stroke-dasharray="0 226"></circle>
+        </svg>
+        <div class="txt"><div><span id="chance">-</span><small>chance</small></div></div>
+      </div>
+    </div>
+
+    <div class="legs" id="legs"></div>
+
+    <div class="stripe" aria-hidden="true"><span></span></div>
+    <div class="money">
+      <div><span>Return</span><b id="ret">-</b></div>
+      <div><span>Profit</span><b id="profit">-</b></div>
+    </div>
+
+    <div class="stake">
+      <label for="stake">Stake</label>
+      <button type="button" class="step" id="minus" aria-label="Lower stake">−</button>
+      <input type="number" id="stake" value="1000" min="0" step="100" inputmode="numeric" aria-label="Stake in naira">
+      <button type="button" class="step" id="plus" aria-label="Raise stake">+</button>
+    </div>
+    <div class="stake" style="border-top:0;padding-top:0">
+      <label for="goal">Want profit</label>
+      <input type="number" id="goal" min="0" step="100" placeholder="e.g. 50000" aria-label="Profit you want">
+      <button type="button" class="chip" id="useGoal">Use</button>
+    </div>
+
+    <div class="stress">
+      <div class="label" style="margin:0">How it can land</div>
+      <div class="stress-bars" id="stressBars" aria-hidden="true"></div>
+      <div class="stress-txt" id="stressTxt">Build a slip to see how it can land.</div>
+    </div>
+
+    <div style="padding:0 18px 18px;display:grid;gap:8px">
+      <div class="banner" id="boldWarn" hidden>Bold: each pick is less certain, so the combined chance is much lower. Stake only what you can afford to lose.</div>
+      <div class="banner" id="limitWarn" hidden></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <button type="button" class="btn" id="copy">Copy text</button>
+        <button type="button" class="btn" id="img">Image</button>
+        <button type="button" class="btn" id="link">Share link</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">18+ only. Chances are estimates from bookmaker odds, not guarantees. Only stake what you can afford to lose. <a href="https://zurepick.com/responsible-gambling.html">Responsible gambling</a></p>
+</main>
+
+<script>
+const DATA = {"today": [{"id": "t1", "h": "Arsenal", "a": "Chelsea", "lg": "Premier League", "kick": 1245, "o": [1.55, 4.66, 11.67], "ou": [2.27, 1.99], "o15": [1.2, 8.88], "bt": [2.48, 1.85], "dc": [1.17, 1.37, 3.33]}, {"id": "t2", "h": "Liverpool", "a": "Brighton", "lg": "Premier League", "kick": 900, "o": [1.59, 5.15, 8.42], "ou": [2.21, 2.04], "o15": [1.34, 5.1], "bt": [2.24, 2.01], "dc": [1.21, 1.33, 3.2]}, {"id": "t3", "h": "Man City", "a": "Spurs", "lg": "Premier League", "kick": 1380, "o": [2.13, 3.8, 4.77], "ou": [2.15, 2.09], "o15": [1.42, 4.23], "bt": [1.8, 2.57], "dc": [1.36, 1.47, 2.11]}, {"id": "t4", "h": "Newcastle", "a": "Villa", "lg": "Premier League", "kick": 900, "o": [1.92, 4.66, 4.81], "ou": [1.34, 5.09], "o15": [1.49, 3.66], "bt": [1.61, 3.1], "dc": [1.36, 1.37, 2.37]}, {"id": "t5", "h": "Real Madrid", "a": "Getafe", "lg": "La Liga", "kick": 1200, "o": [2.13, 4.33, 4.1], "ou": [1.63, 3.03], "o15": [1.29, 6.0], "bt": [1.75, 2.68], "dc": [1.43, 1.4, 2.11]}, {"id": "t6", "h": "Barcelona", "a": "Sevilla", "lg": "La Liga", "kick": 975, "o": [1.91, 4.13, 5.59], "ou": [1.83, 2.53], "o15": [1.29, 5.91], "bt": [2.53, 1.82], "dc": [1.31, 1.43, 2.37]}, {"id": "t7", "h": "Atletico", "a": "Betis", "lg": "La Liga", "kick": 900, "o": [1.87, 4.42, 5.47], "ou": [1.67, 2.91], "o15": [1.22, 8.22], "bt": [1.96, 2.3], "dc": [1.31, 1.39, 2.45]}, {"id": "t8", "h": "Valencia", "a": "Girona", "lg": "La Liga", "kick": 1320, "o": [2.22, 5.05, 3.38], "ou": [2.07, 2.18], "o15": [1.22, 8.25], "bt": [2.5, 1.84], "dc": [1.54, 1.34, 2.03]}, {"id": "t9", "h": "Napoli", "a": "Inter", "lg": "Serie A", "kick": 1200, "o": [1.99, 3.72, 5.85], "ou": [1.5, 3.6], "o15": [1.39, 4.48], "bt": [1.53, 3.46], "dc": [1.29, 1.48, 2.27]}, {"id": "t10", "h": "Juventus", "a": "Roma", "lg": "Serie A", "kick": 975, "o": [2.0, 5.31, 3.91], "ou": [1.86, 2.46], "o15": [1.17, 11.2], "bt": [2.01, 2.24], "dc": [1.45, 1.32, 2.25]}, {"id": "t11", "h": "Milan", "a": "Lazio", "lg": "Serie A", "kick": 975, "o": [1.72, 4.26, 7.93], "ou": [1.4, 4.35], "o15": [1.38, 4.59], "bt": [1.74, 2.71], "dc": [1.22, 1.41, 2.77]}, {"id": "t12", "h": "Atalanta", "a": "Fiorentina", "lg": "Serie A", "kick": 1320, "o": [1.92, 4.52, 4.99], "ou": [1.42, 4.14], "o15": [1.17, 11.5], "bt": [1.95, 2.32], "dc": [1.35, 1.39, 2.37]}, {"id": "t13", "h": "Bayern", "a": "Leverkusen", "lg": "Bundesliga", "kick": 975, "o": [2.86, 4.01, 2.91], "ou": [1.57, 3.28], "o15": [1.15, 13.0], "bt": [1.64, 3.0], "dc": [1.67, 1.44, 1.69]}, {"id": "t14", "h": "Dortmund", "a": "Stuttgart", "lg": "Bundesliga", "kick": 1200, "o": [1.76, 3.7, 9.4], "ou": [1.85, 2.47], "o15": [1.17, 11.39], "bt": [2.09, 2.15], "dc": [1.19, 1.49, 2.66]}, {"id": "t15", "h": "Leipzig", "a": "Frankfurt", "lg": "Bundesliga", "kick": 975, "o": [2.03, 5.14, 3.91], "ou": [1.93, 2.36], "o15": [1.23, 7.71], "bt": [2.04, 2.21], "dc": [1.45, 1.34, 2.22]}, {"id": "t16", "h": "PSG", "a": "Lyon", "lg": "Ligue 1", "kick": 1320, "o": [2.8, 4.53, 2.73], "ou": [1.65, 2.96], "o15": [1.19, 10.03], "bt": [1.64, 2.99], "dc": [1.73, 1.38, 1.7]}, {"id": "t17", "h": "Marseille", "a": "Lille", "lg": "Ligue 1", "kick": 1380, "o": [2.37, 4.61, 3.28], "ou": [1.84, 2.5], "o15": [1.18, 10.05], "bt": [1.54, 3.39], "dc": [1.57, 1.38, 1.92]}, {"id": "t18", "h": "Monaco", "a": "Nice", "lg": "Ligue 1", "kick": 1080, "o": [2.8, 5.35, 2.51], "ou": [1.56, 3.32], "o15": [1.51, 3.56], "bt": [1.63, 3.02], "dc": [1.84, 1.32, 1.71]}, {"id": "t19", "h": "Ajax", "a": "PSV", "lg": "Eredivisie", "kick": 1080, "o": [2.4, 5.87, 2.81], "ou": [1.78, 2.63], "o15": [1.36, 4.85], "bt": [1.86, 2.46], "dc": [1.7, 1.29, 1.9]}, {"id": "t20", "h": "Porto", "a": "Benfica", "lg": "Primeira Liga", "kick": 1080, "o": [1.79, 4.38, 6.37], "ou": [1.59, 3.18], "o15": [1.25, 7.01], "bt": [2.55, 1.82], "dc": [1.27, 1.4, 2.6]}, {"id": "t21", "h": "Sporting", "a": "Braga", "lg": "Primeira Liga", "kick": 1380, "o": [2.18, 4.65, 3.72], "ou": [2.18, 2.06], "o15": [1.26, 6.61], "bt": [2.53, 1.82], "dc": [1.48, 1.37, 2.07]}, {"id": "t22", "h": "Galatasaray", "a": "Fenerbahce", "lg": "Super Lig", "kick": 975, "o": [1.53, 4.55, 14.62], "ou": [2.17, 2.07], "o15": [1.27, 6.32], "bt": [2.46, 1.86], "dc": [1.14, 1.38, 3.47]}, {"id": "t23", "h": "Celtic", "a": "Rangers", "lg": "Scottish Premiership", "kick": 1080, "o": [1.97, 3.61, 6.3], "ou": [1.59, 3.16], "o15": [1.48, 3.73], "bt": [2.29, 1.97], "dc": [1.27, 1.5, 2.29]}, {"id": "t24", "h": "Al Hilal", "a": "Al Nassr", "lg": "Saudi Pro League", "kick": 1260, "o": [2.64, 5.04, 2.73], "ou": [1.85, 2.47], "o15": [1.36, 4.82], "bt": [2.43, 1.88], "dc": [1.73, 1.34, 1.77]}], "tomorrow": [{"id": "t2", "h": "Liverpool", "a": "Brighton", "lg": "Premier League", "kick": 1320, "o": [1.52, 4.49, 15.94], "ou": [1.71, 2.78], "o15": [1.47, 3.77], "bt": [2.46, 1.86], "dc": [1.14, 1.39, 3.51]}, {"id": "t3", "h": "Man City", "a": "Spurs", "lg": "Premier League", "kick": 1245, "o": [1.74, 4.46, 6.91], "ou": [1.53, 3.44], "o15": [1.3, 5.69], "bt": [2.3, 1.97], "dc": [1.25, 1.39, 2.71]}, {"id": "t5", "h": "Real Madrid", "a": "Getafe", "lg": "La Liga", "kick": 1380, "o": [2.22, 4.03, 4.07], "ou": [1.38, 4.61], "o15": [1.22, 7.96], "bt": [2.17, 2.08], "dc": [1.43, 1.44, 2.03]}, {"id": "t6", "h": "Barcelona", "a": "Sevilla", "lg": "La Liga", "kick": 975, "o": [1.79, 5.02, 5.44], "ou": [1.83, 2.51], "o15": [1.44, 4.03], "bt": [1.68, 2.88], "dc": [1.32, 1.34, 2.61]}, {"id": "t8", "h": "Valencia", "a": "Girona", "lg": "La Liga", "kick": 1380, "o": [1.96, 4.41, 4.82], "ou": [1.58, 3.24], "o15": [1.27, 6.42], "bt": [1.67, 2.92], "dc": [1.36, 1.4, 2.3]}, {"id": "t9", "h": "Napoli", "a": "Inter", "lg": "Serie A", "kick": 1140, "o": [1.68, 3.81, 11.82], "ou": [1.5, 3.64], "o15": [1.41, 4.24], "bt": [1.91, 2.38], "dc": [1.16, 1.47, 2.88]}, {"id": "t11", "h": "Milan", "a": "Lazio", "lg": "Serie A", "kick": 1245, "o": [1.75, 3.55, 11.11], "ou": [1.46, 3.88], "o15": [1.32, 5.41], "bt": [2.31, 1.96], "dc": [1.17, 1.51, 2.69]}, {"id": "t12", "h": "Atalanta", "a": "Fiorentina", "lg": "Serie A", "kick": 1245, "o": [2.09, 3.62, 5.27], "ou": [1.33, 5.19], "o15": [1.16, 11.79], "bt": [2.08, 2.16], "dc": [1.33, 1.5, 2.15]}, {"id": "t14", "h": "Dortmund", "a": "Stuttgart", "lg": "Bundesliga", "kick": 1140, "o": [2.75, 4.48, 2.81], "ou": [1.87, 2.45], "o15": [1.31, 5.47], "bt": [1.52, 3.48], "dc": [1.7, 1.39, 1.73]}, {"id": "t15", "h": "Leipzig", "a": "Frankfurt", "lg": "Bundesliga", "kick": 900, "o": [2.05, 4.1, 4.74], "ou": [1.45, 3.92], "o15": [1.47, 3.77], "bt": [1.77, 2.64], "dc": [1.37, 1.43, 2.2]}, {"id": "t17", "h": "Marseille", "a": "Lille", "lg": "Ligue 1", "kick": 1260, "o": [1.7, 3.93, 9.98], "ou": [1.72, 2.77], "o15": [1.43, 4.07], "bt": [1.66, 2.92], "dc": [1.19, 1.45, 2.82]}, {"id": "t18", "h": "Monaco", "a": "Nice", "lg": "Ligue 1", "kick": 1245, "o": [2.79, 3.61, 3.25], "ou": [1.51, 3.56], "o15": [1.32, 5.35], "bt": [1.7, 2.81], "dc": [1.57, 1.5, 1.71]}, {"id": "t20", "h": "Porto", "a": "Benfica", "lg": "Primeira Liga", "kick": 975, "o": [1.76, 5.29, 5.41], "ou": [2.14, 2.1], "o15": [1.45, 3.97], "bt": [1.58, 3.23], "dc": [1.32, 1.33, 2.67]}, {"id": "t21", "h": "Sporting", "a": "Braga", "lg": "Primeira Liga", "kick": 1080, "o": [1.88, 4.21, 5.75], "ou": [1.72, 2.76], "o15": [1.17, 11.31], "bt": [2.37, 1.92], "dc": [1.3, 1.42, 2.43]}, {"id": "t23", "h": "Celtic", "a": "Rangers", "lg": "Scottish Premiership", "kick": 1380, "o": [2.68, 5.83, 2.51], "ou": [1.34, 5.04], "o15": [1.26, 6.75], "bt": [1.9, 2.4], "dc": [1.84, 1.3, 1.75]}, {"id": "t24", "h": "Al Hilal", "a": "Al Nassr", "lg": "Saudi Pro League", "kick": 1080, "o": [2.11, 3.72, 4.96], "ou": [1.43, 4.06], "o15": [1.42, 4.18], "bt": [2.23, 2.02], "dc": [1.35, 1.48, 2.13]}]};
+
+
+
+// ===== ENGINE START (pure functions; no page code) =====
+const TARGETS = [2,3,5,10,20,60,100];
+const PROFILES = {
+  soft: {label:'Soft', floors:[80], targets:[2,3,5,10], note:'Soft: each pick needs at least an 80% chance from the market. Fewer slips, safer picks. If none fit, the builder skips rather than weakening picks.'},
+  hard: {label:'Hard', floors:[75,70], targets:TARGETS, note:'Hard: each pick needs at least 75%. If no slip fits, it tries picks at 70%, then stops.'},
+  bold: {label:'Bold', floors:[75,70,65,60], targets:TARGETS, note:'Bold: picks down to 60% are allowed, so big targets are possible. Each pick is less certain, so the combined chance is much lower.'},
+};
+const LOCK_MIN = 15;
+const MARKETS = {o:['Home win','Draw','Away win'], dc:['Home or draw','Home or away','Draw or away'], ou:['Over 2.5 goals','Under 2.5 goals'], o15:['Over 1.5 goals','Under 1.5 goals'], bt:['Both teams to score','Both teams not to score']};
+const GROUP = {o:'win', dc:'dc', ou:'goals', o15:'goals', bt:'btts'};
+const KEYS = ['o','ou','o15','bt','dc'];
+const isLocked = (m, now) => (m.kick + 1440*(m.d||0)) - now <= LOCK_MIN;   // true within 15 minutes of kick-off, or after it
+const ok = (a) => Array.isArray(a) && a.length > 1 && a.every(x => x > 1);
+// Power-method margin removal: turns bookmaker odds into fair chances (they add up to 100%).
+function removeMargin(odds){ const p = odds.map(x=>1/x); let lo=1, hi=10; for(let n=0;n<40;n++){ const k=(lo+hi)/2; p.reduce((t,x)=>t+x**k,0)>1?(lo=k):(hi=k); } const k=(lo+hi)/2; return p.map(x=>x**k); }
+const gid = (g) => g.id;
+// Every market outcome whose chance reaches the floor, for open games in the chosen markets.
+function legs(ms, floor, now, allowed){
+  const out = [];
+  for (const m of ms){
+    if (isLocked(m, now)) continue;
+    for (const k of KEYS){
+      if (allowed && !allowed.includes(GROUP[k])) continue;
+      const od = m[k]; if (!ok(od)) continue;
+      const q = removeMargin(od), i = q.indexOf(Math.max(...q)), c = q[i]*100;
+      if (c >= floor && od[i] >= 1.05) out.push({id:m.id, m, k, i, c, od:od[i], lb:MARKETS[k][i], lg:m.lg});
+    }
+  }
+  return out;
+}
+// League spread: keep only the two strongest games per league.
+function cap(a){ const by={}; a.forEach(g=>{ const l=(by[g.lg]=by[g.lg]||{}); l[gid(g)]=Math.max(l[gid(g)]||0,g.c); }); const keep=new Set(); for(const l in by) Object.entries(by[l]).sort((x,y)=>y[1]-x[1]).slice(0,2).forEach(e=>keep.add(e[0])); return a.filter(g=>keep.has(gid(g))); }
+// One leg per game, total odds in [lo,hi], lowest combined risk. Log-space dynamic programming.
+function dpPick(pool, lo, hi, maxL, minL, shuffle, rng){
+  const S=200, W=Math.ceil(Math.log(hi)*S), B={};
+  if (W<1||maxL<1) return null;
+  const noise=new Map();
+  pool.forEach(g=>{ noise.set(g, shuffle? rng()*0.5 : 0); (B[gid(g)]=B[gid(g)]||[]).push(g); });
+  let dp=Array.from({length:maxL+1},()=>new Array(W+1).fill(null));
+  dp[0][0]={c:0,p:null,g:null};
+  for (const id in B){
+    const nx=dp.map(r=>r.slice());
+    for (let k=0;k<maxL;k++) for (let w=0;w<=W;w++){
+      const s=dp[k][w]; if(!s) continue;
+      for (const g of B[id]){
+        const w2=w+Math.round(Math.log(g.od)*S); if (w2>W) continue;
+        const c=s.c-Math.log(g.c/100)*(1+noise.get(g)), t=nx[k+1][w2];
+        if(!t||c<t.c) nx[k+1][w2]={c,p:s,g};
+      }
+    }
+    dp=nx;
+  }
+  let best=null;
+  for (let k=minL;k<=maxL;k++) for (let w=0;w<=W;w++){
+    let s=dp[k][w]; if(!s) continue;
+    const lg=[]; for(;s&&s.g;s=s.p) lg.push(s.g);
+    const prod=lg.reduce((t,g)=>t*g.od,1);
+    if (prod<lo||prod>hi) continue;
+    let pr=1, pen=1; const lc={};
+    lg.forEach(g=>{ pr*=g.c/100; lc[g.lg]=(lc[g.lg]||0)+1; if(lc[g.lg]>1) pen*=0.98; });
+    pr*=pen;
+    const sc=pr*(0.9+0.2*Math.min(...lg.map(g=>g.c/100)));
+    if(!best||sc>best.sc) best={legs:lg,prod,pr,sc};
+  }
+  return best;
+}
+// Odds band for a target. Targets above 3 allow more legs.
+function plan(target){
+  if (target===2) return {ranges:[[1.95,2.15],[1.85,2.3]], max:4, min:2};
+  if (target===3) return {ranges:[[2.9,3.2],[2.7,3.4]], max:6, min:3};
+  return {ranges:[[target*0.97,target*1.08],[target*0.9,target*1.18]], max:Math.min(15, Math.ceil(Math.log(target)/Math.log(1.25))+2), min: target<1.8?1:2};
+}
+const product = (ls) => ls.reduce((t,g)=>t*g.od,1);
+const slipKey = (ls) => ls.map(g=>gid(g)+g.k+g.i).sort().join();
+// Builds a slip. locked = picks the user chose; banned = game ids to skip; avoid = key of the slip on screen.
+function buildSlip(ms, {profile, target, now, allowed=null, locked=[], banned=[], shuffle=false, avoid='', rng=Math.random}){
+  const pr = PROFILES[profile];
+  if (!pr.targets.includes(target)) return {error:'target'};
+  const p = plan(target), have = product(locked);
+  if (locked.length && have > p.ranges[1][1]) return {error:'over'};
+  if (locked.length && have >= p.ranges[1][0]) return {legs: locked.slice(), floor:null};
+  const used = new Set([...locked.map(gid), ...banned.map(String)]);
+  const maxL = Math.max(p.max, locked.length+3) - locked.length;
+  const minL = Math.max(1, p.min - locked.length);
+  let same = null;
+  for (const floor of pr.floors){
+    const pool = cap(legs(ms, floor, now, allowed).filter(g=>!used.has(gid(g))));
+    if (!pool.length) continue;
+    for (const [lo,hi] of p.ranges){
+      for (let t=0; t<(shuffle?5:1); t++){
+        const r = dpPick(pool, lo/have, hi/have, maxL, minL, shuffle, rng);
+        if (!r) break;
+        const all = [...locked, ...r.legs];
+        const out = {legs: all, floor};
+        if (!shuffle || slipKey(all)!==avoid) return out;
+        same = same || out;
+      }
+      if (same) break;
+    }
+  }
+  return same || {error:'none'};
+}
+// Largest odds the profile can reach from the open games right now (best leg per game, at most 15 picks).
+function maxPossible(ms, profile, now, allowed){
+  const floor = PROFILES[profile].floors.slice(-1)[0];
+  const best = {};
+  legs(ms, floor, now, allowed).forEach(g=>{ if(!best[g.id] || g.od>best[g.id].od) best[g.id]=g; });
+  const top = Object.values(best).sort((a,b)=>b.od-a.od).slice(0,15);
+  return {odds: product(top), games: Object.keys(best).length};
+}
+// Chance that exactly k legs land (legs treated as independent).
+function landDist(ps){ let d=[1]; for(const p of ps){ const n=new Array(d.length+1).fill(0); d.forEach((v,k)=>{ n[k]+=v*(1-p); n[k+1]+=v*p; }); d=n; } return d; }
+// ===== ENGINE END
+
+// ===== PAGE =====
+const $ = (s) => document.querySelector(s);
+const fmt = (m) => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const money = (n) => '₦'+Math.round(n).toLocaleString('en-NG');
+const pct = (x) => Math.round(x*100)+'%';
+const S = { profile:'hard', target:2, day:'today', now:900, slip:null, history:[], allowed:['win','goals','btts','dc'] };
+const DAYS = { today: DATA.today.map(m=>({...m, d:0})), tomorrow: DATA.tomorrow.map(m=>({...m, d:1})) };
+DAYS.mixed = [...DAYS.today, ...DAYS.tomorrow];
+const matches = () => DAYS[S.day];
+const byId = (id) => matches().find(m=>m.id===id);
+const GROUP_OF = {o:'win', dc:'dc', ou:'goals', o15:'goals', bt:'btts'};
+
+function say(msg, bad){ const el=$('#status'); el.textContent=msg; el.classList.toggle('bad', !!bad); }
+function commit(next, msg){ S.history.push(S.slip); S.slip = next; writeHash(); render(); if(msg) say(msg); }
+
+function build(opts = {}){
+  const avoid = opts.shuffle && S.slip ? slipKey(S.slip.legs) : '';
+  const r = buildSlip(matches(), {profile:S.profile, target:S.target, now:S.now, allowed:S.allowed, shuffle:!!opts.shuffle, avoid});
+  if (r.error){
+    const mp = maxPossible(matches(), S.profile, S.now, S.allowed);
+    const why = {
+      none:`No slip passes ${PROFILES[S.profile].label} at ${S.target} odds for ${S.day}. Open games can reach about ${mp.odds.toFixed(1)} odds at this profile. Try a smaller target, another profile, or more markets.`,
+      target:`${PROFILES[S.profile].label} does not offer ${S.target} odds. Pick another target or profile.`,
+    }[r.error];
+    return say(why, true);
+  }
+  commit({legs:r.legs, profile:S.profile, target:S.target, day:S.day}, opts.shuffle?'Shuffled. A different slip.':'Slip built.');
+}
+function swapLeg(gameId){
+  // Keep the other picks and rebuild only the swapped game's slot.
+  const keep = S.slip.legs.filter(g=>g.id!==gameId);
+  const alt = buildSlip(matches(), {profile:S.profile, target:S.target, now:S.now, allowed:S.allowed, locked:keep, banned:[gameId]});
+  if (alt.error || alt.legs.length <= keep.length) return say('No replacement for that game in '+PROFILES[S.profile].label+'. Remove it instead.', true);
+  commit({...S.slip, legs:alt.legs}, 'Swapped the pick.');
+}
+function dropLeg(gameId){
+  const left = S.slip.legs.filter(g=>g.id!==gameId);
+  if (!left.length) return commit(null, 'Slip cleared.');
+  commit({...S.slip, legs:left}, 'Pick removed.');
+}
+function undo(){ if(!S.history.length) return; S.slip = S.history.pop(); writeHash(); render(); say('Undone.'); }
+
+function writeHash(){
+  if (!S.slip || !S.slip.legs.length) return history.replaceState(null,'',location.pathname+location.search);
+  const packed = [S.slip.day, S.slip.profile, S.slip.target, S.slip.legs.map(g=>g.id+':'+g.k+':'+g.i).join(',')].join('|');
+  history.replaceState(null,'','#'+packed);
+}
+function readHash(){
+  const raw = decodeURIComponent(location.hash.slice(1)); if (!raw) return;
+  const [day, profile, target, picks] = raw.split('|');
+  if (!DAYS[day] || !PROFILES[profile] || !picks) return;
+  const legs = picks.split(',').map(x=>{ const [id,k,i]=x.split(':'); const m=DAYS[day].find(g=>g.id===id); if(!m) return null; const ii=+i, q=removeMargin(m[k]); return {id, m, k, i:ii, c:q[ii]*100, od:m[k][ii], lb:MARKETS[k][ii], lg:m.lg}; }).filter(Boolean);
+  if (!legs.length) return;
+  S.day=day; S.profile=profile; S.target=+target; S.slip={legs, profile, target:+target, day};
+}
+
+function totals(){
+  const legs = S.slip ? S.slip.legs : [];
+  const odds = product(legs), ch = legs.reduce((t,g)=>t*(g.c/100),1);
+  const stake = +$('#stake').value || 0;
+  return {n:legs.length, odds, ch, ret: legs.length? stake*odds : 0, profit: legs.length? stake*odds-stake : 0};
+}
+const riskLabel = (ch, n) => !n ? 'No slip yet' : ch>=0.30 ? 'Cautious' : ch>=0.10 ? 'Balanced' : 'Long shot';
+
+// Tween the big number so changes feel alive; respects reduced motion.
+let shown = 0;
+function tweenOdds(to){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { shown = to; $('#total').textContent = to ? to.toFixed(2) : '-'; return; }
+  const from = shown, t0 = performance.now(), dur = 380;
+  (function step(now){
+    const k = Math.min(1,(now-t0)/dur), v = from + (to-from)*(1-Math.pow(1-k,3));
+    $('#total').textContent = v ? v.toFixed(2) : '-';
+    if (k<1) requestAnimationFrame(step); else shown = to;
+  })(t0);
+}
+
+function renderSlip(){
+  const legs = S.slip ? S.slip.legs : [];
+  const t = totals();
+  tweenOdds(t.n ? t.odds : 0);
+  $('#risk').textContent = riskLabel(t.ch, t.n);
+  $('#chance').textContent = t.n ? pct(t.ch) : '-';
+  const C = 2*Math.PI*36;
+  $('#ringVal').setAttribute('stroke-dasharray', (t.ch*C).toFixed(1)+' '+C.toFixed(1));
+  $('#ring').setAttribute('aria-label', 'Combined chance '+(t.n?pct(t.ch):'not available'));
+  $('#ret').textContent = t.n ? money(t.ret) : '-';
+  $('#profit').textContent = t.n ? money(t.profit) : '-';
+  $('#boldWarn').hidden = !(S.slip && S.slip.profile==='bold');
+  const stake = +$('#stake').value || 0, limit = 5000;
+  $('#limitWarn').hidden = !(stake > limit);
+  $('#limitWarn').textContent = `Stake is above the ${money(limit)} daily limit shown on this page. Lower it to stay inside your own plan.`;
+  $('#legs').innerHTML = legs.length ? legs.map((g,idx)=>{
+    const m = g.m, closed = isLocked(m, S.now);
+    return `<div class="leg" style="animation-delay:${idx*60}ms">
+      <div class="leg-row">
+        <div><div class="leg-name">${m.h} v ${m.a}</div>
+          <div class="leg-meta">${g.lb} · ${g.lg} · ${m.d?'Tomorrow ':''}${fmt(m.kick)}${closed?' · <span class="closed">Closed</span>':''}</div></div>
+        <span class="leg-odds">${g.od.toFixed(2)}</span>
+      </div>
+      <div class="bar" title="Chance ${g.c.toFixed(1)}%"><i style="width:${Math.min(100,g.c).toFixed(1)}%"></i></div>
+      <div class="leg-tools">
+        <button type="button" class="mini" data-why="${g.id}">Why</button>
+        <button type="button" class="mini" data-swap="${g.id}" ${closed?'disabled':''}>Swap</button>
+        <button type="button" class="mini bad" data-drop="${g.id}" ${closed?'disabled':''}>Remove</button>
+      </div>
+      <div class="why">Chance from the market, margin removed: ${g.c.toFixed(1)}%. Bookmaker odds ${g.od.toFixed(2)}. Max two picks per league.</div>
+    </div>`;
+  }).join('') : '<div class="empty">No picks yet.<br>Choose a profile and target, then build.</div>';
+  document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>b.closest('.leg').classList.toggle('open'));
+  $('#copy').disabled = !legs.length; $('#img').disabled = !legs.length; $('#link').disabled = !legs.length;
+  $('#undo').disabled = !S.history.length;
+  renderStress(legs);
+}
+function renderStress(legs){
+  const bars = $('#stressBars');
+  if (!legs.length){ bars.innerHTML=''; $('#stressTxt').textContent='Build a slip to see how it can land.'; return; }
+  const d = landDist(legs.map(g=>g.c/100)), n = legs.length;
+  const most = d.reduce((a,v,k)=> v>d[a]?k:a, 0), mx = Math.max(...d);
+  bars.innerHTML = d.map((v,k)=>`<i class="${k===most?'hit':''}" style="height:${Math.max(4,(v/mx)*100).toFixed(0)}%" title="${k} of ${n} land: ${pct(v)}"></i>`).join('');
+  $('#stressTxt').textContent = `All ${n} land: ${pct(d[n])}. None land: ${pct(d[0])}. Most likely: ${most} of ${n} land (${pct(d[most])}).`;
+}
+
+function renderControls(){
+  const pr = PROFILES[S.profile];
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.p===S.profile));
+  $('#note').textContent = pr.note;
+  if (!pr.targets.includes(S.target)) S.target = 2;
+  $('#targets').innerHTML = TARGETS.map(t=>{
+    const ok = pr.targets.includes(t);
+    return `<button type="button" data-t="${t}" aria-pressed="${t===S.target}" ${ok?'':'disabled'}>${t}</button>`;
+  }).join('');
+  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.day===S.day));
+  document.querySelectorAll('#markets [data-m]').forEach(b=>b.setAttribute('aria-pressed', S.allowed.includes(b.dataset.m)));
+}
+function render(){ renderControls(); renderSlip(); }
+
+// ===== EVENTS =====
+document.addEventListener('click', e=>{
+  const p = e.target.closest('[data-p]'); if (p){ S.profile=p.dataset.p; render(); return say('Profile: '+PROFILES[S.profile].label+'.'); }
+  const t = e.target.closest('[data-t]'); if (t && !t.disabled){ S.target=+t.dataset.t; return render(); }
+  const d = e.target.closest('[data-day]'); if (d){ S.day=d.dataset.day; S.slip=null; S.history=[]; writeHash(); render(); return say('Showing '+S.day+'.'); }
+  const m = e.target.closest('#markets [data-m]'); if (m){
+    const v = m.dataset.m; const on = S.allowed.includes(v);
+    const next = on ? S.allowed.filter(x=>x!==v) : S.allowed.concat(v);
+    if (!next.length) return say('Keep at least one market on.', true);
+    S.allowed = next; render(); return say('Markets updated.');
+  }
+  const sw = e.target.closest('[data-swap]'); if (sw && !sw.disabled) return swapLeg(sw.dataset.swap);
+  const dr = e.target.closest('[data-drop]'); if (dr && !dr.disabled) return dropLeg(dr.dataset.drop);
+});
+$('#build').addEventListener('click', ()=>build());
+$('#shuffle').addEventListener('click', ()=>{ if(!S.slip) return build(); build({shuffle:true}); });
+$('#undo').addEventListener('click', undo);
+$('#now').addEventListener('change', e=>{ S.now=+e.target.value; render(); say('Clock set to '+fmt(S.now)+'. Closed games updated.'); });
+$('#stake').addEventListener('input', renderSlip);
+$('#minus').addEventListener('click', ()=>{ $('#stake').value = Math.max(0, (+$('#stake').value||0)-100); renderSlip(); });
+$('#plus').addEventListener('click', ()=>{ $('#stake').value = (+$('#stake').value||0)+100; renderSlip(); });
+$('#useGoal').addEventListener('click', ()=>{
+  const t = totals(), goal = +$('#goal').value || 0;
+  if (!t.n || t.odds <= 1) return say('Build a slip first, then enter the profit you want.', true);
+  $('#stake').value = Math.ceil(goal/(t.odds-1)/100)*100;
+  renderSlip(); say('Stake set so a win returns '+money(goal)+' profit.');
+});
+$('#copy').addEventListener('click', async ()=>{
+  const t = totals();
+  const txt = ['My ZurePick slip', ...S.slip.legs.map(g=>g.m.h+' v '+g.m.a+': '+g.lb+' @ '+g.od.toFixed(2)), 'Total odds '+t.odds.toFixed(2), 'Chance '+pct(t.ch), 'Stake '+money(+$('#stake').value)+', return '+money(t.ret)].join('\n');
+  try { await navigator.clipboard.writeText(txt); say('Slip copied.'); } catch { say('Copy blocked here. Select the text instead.', true); }
+});
+$('#link').addEventListener('click', async ()=>{
+  writeHash();
+  try { await navigator.clipboard.writeText(location.href); say('Share link copied. Anyone who opens it sees this slip.'); }
+  catch { say('Copy blocked here. The link is in the address bar.', true); }
+});
+$('#img').addEventListener('click', ()=>{
+  const t = totals(), c = document.createElement('canvas'); c.width=800; c.height=200+S.slip.legs.length*56;
+  const g = c.getContext('2d');
+  g.fillStyle='#0a0f0c'; g.fillRect(0,0,c.width,c.height);
+  g.fillStyle='#58edab'; g.font='bold 34px sans-serif'; g.fillText('ZurePick slip', 40, 62);
+  S.slip.legs.forEach((p,i)=>{ const y=130+i*56; g.fillStyle='#eef6f1'; g.font='24px sans-serif'; g.fillText(p.m.h+' v '+p.m.a, 40, y); g.fillStyle='#8fa298'; g.fillText(p.lb+'  @ '+p.od.toFixed(2), 40, y+26); });
+  g.fillStyle='#eef6f1'; g.font='bold 30px sans-serif';
+  g.fillText('Total odds '+t.odds.toFixed(2)+'   Chance '+pct(t.ch), 40, c.height-64);
+  g.fillStyle='#8fa298'; g.font='18px sans-serif'; g.fillText('18+ · estimates, not guarantees · zurepick.com', 40, c.height-26);
+  c.toBlob(blob=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='zurepick-slip.png'; a.click(); say('Slip image saved.'); });
+});
+
+$('#now').value = S.now;
+readHash();
+render();
+say('Ready. Pick a profile and target, then build.');
+</script>
+</body>
+</html>
