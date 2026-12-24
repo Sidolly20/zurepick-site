@@ -1,557 +1,233 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZurePick · AI slip builder</title>
-<style>
-  /* Tokens mirror the site's palette so the builder drops into the page without a reskin. */
-  :root{
-    --bg:#0a0f0c; --surface:#111815; --surface-2:#18221d; --line:#23302a; --line-soft:rgba(255,255,255,.06);
-    --ink:#eef6f1; --muted:#8fa298; --brand:#58edab; --brand-ink:#03140d;
-    --warn:#f5c267; --danger:#ff8a8a; --radius:16px; --radius-sm:10px;
-    --ease:cubic-bezier(.2,.7,.2,1);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:18px 14px 40px;min-height:100vh}
-  .wrap{max-width:460px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-  .wrap>*{min-width:0}
-  .actions{min-width:0}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AI Bet Slip Generator: Free AI Football Predictions Today</title><meta name="description" content="Free AI bet slip generator for football: tap for a 2 or 3 odds slip or a single shot near 2.00, for today or tomorrow. Built from bookmaker odds, no sign-up."><meta name="author" content="A. S. Jaye"><link rel="canonical" href="https://zurepick.com/ai-betting-assistant.html"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><link rel="alternate" hreflang="en" href="https://zurepick.com/ai-betting-assistant.html"><link rel="alternate" hreflang="x-default" href="https://zurepick.com/ai-betting-assistant.html"><meta property="og:title" content="AI Bet Slip Generator: Free AI Football Predictions Today"><meta property="og:description" content="Free AI bet slip generator for football: tap for a 2 or 3 odds slip or a single shot near 2.00, for today or tomorrow. Built from bookmaker odds, no sign-up."><meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:url" content="https://zurepick.com/ai-betting-assistant.html"><meta property="og:site_name" content="ZurePick"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Bet Slip Generator: Free AI Football Predictions Today"><meta name="twitter:description" content="Free AI bet slip generator for football: tap for a 2 or 3 odds slip or a single shot near 2.00, for today or tomorrow. Built from bookmaker odds, no sign-up."><meta property="og:image" content="https://zurepick.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZurePick: free football predictions, odds and results"><meta name="twitter:image" content="https://zurepick.com/og.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&family=Unbounded:wght@600;700;800&display=swap"><link rel="manifest" href="ai-app.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/favicon.ico" sizes="48x48"><meta name="theme-color" content="#080e0c"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><script type="importmap">{"imports":{"./render.js":"./render.js?v=908e6464242d5484","./teams.js":"./teams.js?v=908e6464242d5484","./manual.mjs":"./manual.mjs?v=908e6464242d5484","./overrides.mjs":"./overrides.mjs?v=908e6464242d5484"}}</script><link rel="stylesheet" href="zp.css?v=908e6464242d5484"><link rel="stylesheet" href="xmas.css?v=908e6464242d5484"><script src="xmas.js?v=908e6464242d5484" defer></script>
+<script defer src="zp-fx.js?v=908e6464242d5484"></script><meta name="google-site-verification" content="1BmCB9xtaDwOYkdEFsl8EDYyoj47MzsnrTT83CygajY"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://zurepick.com/#site","name":"ZurePick","url":"https://zurepick.com/","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://zurepick.com/#org","name":"ZurePick","url":"https://zurepick.com/","logo":{"@type":"ImageObject","url":"https://zurepick.com/icon-512.png","width":512,"height":512},"sameAs":["https://t.me/zurepicks"],"founder":{"@type":"Person","name":"A. S. Jaye"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zurepick.com/"},{"@type":"ListItem","position":2,"name":"AI Betting Assistant","item":"https://zurepick.com/ai-betting-assistant.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Bet Slip Generator: Free AI Football Predictions Today","isPartOf":{"@id":"https://zurepick.com/#site"},"description":"Free AI bet slip generator for football: tap for a 2 or 3 odds slip or a single shot near 2.00, for today or tomorrow. Built from bookmaker odds, no sign-up.","url":"https://zurepick.com/ai-betting-assistant.html","inLanguage":"en","dateModified":"2026-11-20"}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<script>(function(){var t;try{t=localStorage.zpTheme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})()</script><header class="v2"><div class="w"><a class="logo" href="./"><span class="wm">Zure<b>Pick</b></span></a><details class="mm"><summary aria-label="Open categories"><span class="burger" aria-hidden="true"></span></summary><div class="mmp"><div class="mmw bt"><p class="mmh"><b>Categories</b><span>Pick a market to see its tips</span></p><section class="mms"><h3>Slips</h3><div class="mmc2"><a href="2-odds-predictions.html"><i class="mk" aria-hidden="true">×2</i><span>2 odds accumulator</span></a><a href="3-odds-predictions.html"><i class="mk" aria-hidden="true">×3</i><span>3 odds accumulator</span></a><a href="5-odds-predictions.html"><i class="mk" aria-hidden="true">×5</i><span>5 odds accumulator</span></a><a href="10-odds-predictions.html"><i class="mk" aria-hidden="true">×10</i><span>10 odds accumulator</span></a><a href="single-shot-predictions.html"><i class="mk" aria-hidden="true">1×</i><span>Single bet today</span></a></div></section><section class="mms"><h3>Popular today</h3><div class="mmc2"><a href="./"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><circle cx="12" cy="15" r="1.600" fill="currentColor"/></svg></i><span>All predictions today</span></a><a href="football-predictions-tomorrow.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M10 14.500l2.500 2-2.500 2"/></svg></i><span>Predictions tomorrow</span></a><a href="football-predictions-weekend.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 15h2M14 15h2"/></svg></i><span>Weekend predictions</span></a><a href="football-predictions-yesterday.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500"/><path d="M4 4v4.500h4.500M12 8v4.500l3 1.800"/></svg></i><span>Yesterday’s results</span></a><a href="safest-football-tips-today.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/></svg></i><span>Strongest tips today</span></a><a href="pick-of-the-day.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.500 2.600 5.300 5.800.8-4.200 4.100 1 5.800L12 16.800l-5.200 2.700 1-5.800-4.200-4.100 5.800-.8z"/></svg></i><span>Banker of the day</span></a><a href="jackpot-predictions.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4"/></svg></i><span>Jackpot predictions</span></a><a href="african-football-predictions.html"><i class="mk mi" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.600 3.500 5.600 3.500 9s-1 6.400-3.500 9c-2.500-2.600-3.500-5.600-3.500-9S9.500 5.600 12 3z"/></svg></i><span>African football</span></a></div></section><section class="mms"><h3>Match result</h3><div class="mmc2"><a href="1x2-predictions.html"><i class="mk" aria-hidden="true">1X2</i><span>1X2</span></a><a href="draw-predictions.html"><i class="mk" aria-hidden="true">X</i><span>Draw</span></a><a href="home-win-predictions.html"><i class="mk" aria-hidden="true">1</i><span>Home Win</span></a><a href="away-win-predictions.html"><i class="mk" aria-hidden="true">2</i><span>Away Win</span></a></div></section><section class="mms"><h3>Double chance</h3><div class="mmc2"><a href="double-chance-predictions.html"><i class="mk" aria-hidden="true">DC</i><span>Double Chance</span></a><a href="1x-double-chance-predictions.html"><i class="mk" aria-hidden="true">1X</i><span>1X</span></a><a href="x2-double-chance-predictions.html"><i class="mk" aria-hidden="true">X2</i><span>X2</span></a></div></section><section class="mms"><h3>Goals</h3><div class="mmc2"><a href="over-2-5-goals-predictions.html"><i class="mk" aria-hidden="true">O2.5</i><span>Over 2.5 goals</span></a><a href="over-1-5-goals-predictions.html"><i class="mk" aria-hidden="true">O1.5</i><span>Over 1.5 goals</span></a><a href="under-2-5-goals-predictions.html"><i class="mk" aria-hidden="true">U2.5</i><span>Under 2.5 goals</span></a><a href="over-3-5-goals-predictions.html"><i class="mk" aria-hidden="true">O3.5</i><span>Over 3.5 goals</span></a><a href="under-3-5-goals-predictions.html"><i class="mk" aria-hidden="true">U3.5</i><span>Under 3.5 goals</span></a></div></section><section class="mms"><h3>Both teams to score</h3><div class="mmc2"><a href="btts-predictions.html"><i class="mk" aria-hidden="true">GG</i><span>Both Teams to Score</span></a><a href="both-teams-not-to-score-predictions.html"><i class="mk" aria-hidden="true">NG</i><span>BTTS No</span></a></div></section></div><div class="mm-site"><b>Site</b><a href="./">Today</a><a href="football-predictions-tomorrow.html">Tomorrow</a><a href="2-odds-predictions.html">Slips</a><a href="live.html">Live</a><a href="ai-betting-assistant.html">AI Picker</a><a href="leagues.html">Leagues</a><a href="guides.html">Guides</a><a href="notebook.html">Notebook</a></div></div></details><nav aria-label="Main"><a href="./">Today</a><a href="football-predictions-tomorrow.html">Tomorrow</a><a href="2-odds-predictions.html">Slips</a><a href="live.html">Live</a><a href="ai-betting-assistant.html" aria-current="page">AI Picker</a><a href="leagues.html">Leagues</a><a href="guides.html">Guides</a><a href="notebook.html">Notebook</a></nav><button type="button" class="thm" aria-label="Switch light or dark theme" onclick="var r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.zpTheme=t}catch(e){}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button><a class="tgbtn" href="https://t.me/zurepicks" target="_blank" rel="noopener" aria-label="Join our Telegram channel"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 2.8 11.4c-.9.4-.9 1.2-.2 1.4l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.2-.4-1.8-1.2-1.4ZM9.2 13.8l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.9-4.4Z"/></svg></a></div></header>
+<div class="tick" id="tick" hidden aria-label="Live scores and next kick-offs"><a class="tk-l" id="tkl" href="live.html">Live</a><div class="tk-w"><div class="tk-r" id="tickr"></div></div></div>
+<main class="w hb" id="main"><p class="crumbs"><a href="https://zurepick.com/">Home</a> › AI Betting Assistant</p>
+<section class="hero"><div class="ht"><p class="eyebrow">Free · No sign-up · Built from bookmaker odds</p><h1>AI betting assistant: football picks in one tap</h1><p class="lead">Pick today or tomorrow, then tap 2, 3, 5 or 10 odds, type your own, or take a single shot near 2.00. Build around your team, save your slip and check how it did. Only games that have not kicked off are offered.</p></div></section>
+<style>:root{--g:var(--brand);--gi:#fff;--pu:var(--brand-d);--pk:var(--brand-soft)}.ai-hero{display:none}
+.zx,.zx *{box-sizing:border-box}
+.zx [hidden]{display:none!important}
+.zx button,.zx input{font:inherit}
+.zx button{cursor:pointer}
+.zx button:focus-visible,.zx input:focus-visible,.zx a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.zx-seg{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;padding:.25rem;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.zx .zx-seg button{border:0;background:transparent;color:var(--ink);border-radius:999px;padding:.55rem .4rem;font-weight:800;min-height:44px}
+.zx .zx-seg button[aria-pressed=true]{background:var(--brand);color:#04110b}
+.zx-seg small{display:block;font-weight:600;font-size:.7rem;opacity:.85}
+.zx-seg b{font-weight:800;font-size:.75rem;opacity:.85;margin-left:.3rem}
+.zx-h{margin:0 0 .45rem;font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.zx-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.zx .zx-targets button{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:.75rem .8rem;text-align:left;min-height:72px;transition:transform .15s,border-color .2s}
+.zx .zx-targets button:hover{border-color:var(--brand)}.zx .zx-targets button:active{transform:scale(.97)}
+.zx-targets b{display:block;font-size:1.15rem;line-height:1.2}.zx-targets small{display:block;font-size:.74rem;color:var(--mut)}
+.zx .zx-targets .zx-one{grid-column:1/-1;border-color:var(--brand);background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%,var(--bg)),var(--bg))}
+.zx-inline{display:flex;gap:.5rem;margin:0}
+.zx .zx-inline input,.zx .zx-find{flex:1;width:100%;min-width:0;min-height:46px;padding:.6rem .85rem;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.zx .zx-inline button{border:0;border-radius:14px;padding:.6rem 1rem;min-height:46px;background:var(--brand);color:#04110b;font-weight:800;white-space:nowrap}
+.zx-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.zx .zx-chips button{border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:.45rem .8rem;min-height:40px;font-size:.84rem;font-weight:700}
+.zx .zx-chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#04110b}
+.zx-tip{margin:.4rem 0 0;font-size:.8rem;color:var(--mut)}
+.zx-game{margin-top:.45rem;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.zx .zx-gh{display:block;width:100%;text-align:left;border:0;background:var(--bg);color:var(--ink);padding:.6rem .8rem;min-height:48px}
+.zx-gh b{display:block;font-size:.92rem}.zx-gh span{font-size:.76rem;color:var(--mut)}
+.zx-picks{display:grid;gap:.35rem;padding:.5rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.zx .zx-picks button{display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:.45rem .6rem;font-size:.8rem}
+.zx-picks small{display:block;color:var(--mut)}.zx-picks b{font-size:1rem;color:var(--brand)}
+.zx-picks a{grid-column:1/-1;font-size:.82rem;padding:.3rem .2rem}
+.zx-saved ul,.zx-ticket ol{list-style:none;margin:0;padding:0}
+.zx-row{display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap}
+.zx .zx-btn,.zx .zx-saved>button{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:.5rem .8rem;min-height:40px;font-weight:700;font-size:.82rem}
+#zxNote{margin:0;font-size:.9rem;font-weight:600;color:var(--ink)}#zxNote:empty{display:none}
+.zx-empty{border:1px dashed var(--line);border-radius:24px;padding:2rem 1.2rem;text-align:center;display:grid;gap:.3rem}.zx-empty span{color:var(--mut);font-size:.88rem}
+.zx-ticket{border:1px solid color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:22px;background:var(--card);overflow:hidden}
+.zx-ticket>header{display:block;position:static;padding:1rem 1.1rem;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand),#fff 35%));color:#04110b}
+.zx-ticket>header small{display:block;font-weight:700;font-size:.78rem}.zx-ticket>header h2{margin:.15rem 0 0;font-size:1.45rem;color:#04110b}
+.zx-leg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;margin:0;padding:.85rem 1.1rem;border-bottom:1px dashed var(--line)}
+.zx-lm em{display:block;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--brand)}
+.zx-lm b{display:block;line-height:1.3}.zx-lm b a{color:inherit}.zx-lm small{display:block;color:var(--mut);font-size:.76rem}.zx-lm span{display:block;margin-top:.2rem;font-weight:800;color:var(--brand);font-size:.92rem}
+.zx-leg>strong{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.zx-bar{grid-column:1/-1;height:5px;border-radius:9px;background:var(--bg);overflow:hidden}.zx-bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.zx-lf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.zx-lf small{color:var(--mut)}.zx-lf span{display:flex;gap:.3rem}
+.zx .zx-lf button{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:.35rem .65rem;min-height:36px;font-size:.76rem;font-weight:700}
+.zx .zx-lf button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+.zx-sum,.zx-stake{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;padding:.9rem 1.1rem 0;font-size:1rem}
+.zx-sum div,.zx-stake>div{background:var(--bg);border-radius:14px;padding:.6rem .8rem;min-width:0}
+.zx-sum small,.zx-stake small{display:block;font-size:.74rem;color:var(--mut)}.zx-sum b{font-size:1.7rem}.zx-stake b{font-size:1.25rem;overflow-wrap:anywhere}
+.zx-stake label{display:block;font-size:.74rem;color:var(--mut)}
+.zx .zx-stake input{display:block;width:100%;margin-top:.15rem;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:.4rem .7rem;font-size:16px;font-weight:700}
+.zx-info{margin:0;padding:.7rem 1.1rem 0;font-size:.82rem;color:var(--mut)}
+.zx-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.9rem 1.1rem 0}
+.zx .zx-acts button,.zx .zx-acts a{display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:.6rem;min-height:46px;font-weight:700;font-size:.86rem;text-decoration:none}
+.zx .zx-acts .zx-main{grid-column:1/-1;border:0;background:var(--brand);color:#04110b;font-weight:800}
+.zx-warn{margin:0;padding:.8rem 1.1rem 1.1rem;font-size:.74rem;color:var(--mut)}
+.zx-tally{margin:0;font-size:.86rem;color:var(--mut)}
+.zx-saved{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:.9rem 1rem}
+.zx-saved>header{display:flex;position:static;justify-content:space-between;align-items:flex-start;gap:.6rem;padding:0;background:none}.zx-saved small{display:block;color:var(--mut);font-size:.78rem}
+.zx-saved li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.6rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line);font-size:.82rem;margin:0}
+.zx-saved ul{margin:.6rem 0}.zx-saved li b{display:block;font-size:.88rem}.zx-saved li em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.zx-st{font-style:normal;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:.2rem .5rem;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.zx-st.won{background:var(--brand);border-color:var(--brand);color:#04110b}.zx-st.lost{background:#c62f2f;border-color:#c62f2f;color:#fff}.zx-st.live{border-color:#e0a100;color:#e0a100}
+.ai-hero{position:relative;overflow:hidden;border-radius:26px;padding:1.3rem 1.15rem 1.2rem;margin-top:.4rem;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--pu) 38%,transparent),transparent 60%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--g) 26%,transparent),transparent 60%),var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.ai-hero .eyebrow{margin:0 0 .6rem;display:block;background:none;border:0;padding:0;box-shadow:none;font-size:.74rem}.ai-hero .eyebrow::before{display:none}.ai-hero h1{font-size:clamp(1.55rem,6.4vw,2.4rem);line-height:1.1;margin:0 0 .6rem}.ai-hero .lead{margin:0;font-size:.95rem;color:var(--mut);max-width:60ch}
+.ai-orb{position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:conic-gradient(from 0deg,var(--g),var(--pu),var(--g));filter:blur(22px);opacity:.45;animation:orb 9s linear infinite;pointer-events:none}@keyframes orb{to{transform:rotate(360deg)}}
+.ai-steps{display:grid;gap:.6rem;margin:1rem 0 0;padding:0;list-style:none;counter-reset:s}
+.ai-steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:.7rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.ai-steps li::before{content:counter(s);width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--pk);color:var(--g)}
+.ai-steps b{display:block}.ai-steps span{font-size:.88rem;color:var(--mut)}
 
-  /* header */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
-  .mark{width:28px;height:28px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:var(--brand-ink);font-weight:800;font-size:14px}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
-  .pill select{background:transparent;border:0;color:var(--ink);font:inherit;outline:none}
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px rgba(88,237,171,.15)}
+html.zx-lock,html.zx-lock body{overflow:hidden}
+.zx-launch{margin-top:.9rem;border:1px solid color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:26px;padding:1.3rem 1.15rem;background:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--brand) 28%,transparent),transparent 65%),var(--card);box-shadow:var(--sh);text-align:center}
+.zx-launch[hidden]{display:none}
+.zx-launch i{width:62px;height:62px;margin:0 auto .7rem;border-radius:20px;background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#04110b;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.35rem;animation:zxfloat 3s ease-in-out infinite}
+@keyframes zxfloat{50%{transform:translateY(-6px)}}
+.zx-launch strong{display:block;font-size:1.3rem}.zx-launch p{margin:.2rem 0 1rem;color:var(--mut);font-size:.9rem}
+.zx-launch button{position:relative;overflow:hidden;display:block;width:100%;max-width:340px;margin:.5rem auto 0;min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.zx-launch button[hidden]{display:none}.zx-launch #zxOpen{border:0;background:var(--brand);color:#04110b;font-size:1.05rem}
+.zx.zx-app{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(3,8,6,.78);overscroll-behavior:contain}
+.zx[hidden]{display:none!important}
+.zx-win{position:relative;display:flex;flex-direction:column;width:100%;height:100%;height:100dvh;background:var(--bg);color:var(--ink);overflow:hidden}
+.zx-opening .zx-win{animation:zxopen .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes zxopen{from{clip-path:circle(0 at var(--ox) var(--oy));transform:scale(.96)}to{clip-path:circle(150% at var(--ox) var(--oy));transform:none}}
+.zx-splash{position:absolute;inset:0;z-index:20;display:none;place-content:center;justify-items:center;gap:.7rem;background:var(--bg);pointer-events:none}
+.zx-opening .zx-splash{display:grid;animation:zxsplash .75s ease forwards}
+.zx-splash i{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(135deg,#ff8a3d,#f2400c);color:#fff;font-style:normal;font-weight:800;font-size:2.4rem;animation:zxpop .45s cubic-bezier(.2,1.6,.4,1)}.zx-splash b{font-size:1.3rem}
+@keyframes zxsplash{55%{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes zxpop{from{transform:scale(.4);opacity:0}}
+.zx-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:.4rem;padding:calc(.5rem + env(safe-area-inset-top,0px)) .7rem .5rem;border-bottom:1px solid var(--line);background:var(--card)}
+.zx-top b{text-align:center;font-size:1.05rem}
+.zx .zx-top button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.3rem;line-height:1}
+.zx .zx-top button[hidden]{display:block!important;visibility:hidden}
+.zx-days{margin:.7rem .9rem 0}
+#zxNote{margin:.7rem .9rem 0;padding:.7rem .85rem;border-radius:14px;border:1px solid #e0a100;background:color-mix(in srgb,#e0a100 12%,var(--card));font-size:.86rem;font-weight:600;max-height:30vh;overflow:auto}#zxNote:empty{display:none}
+.zx-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:.9rem .9rem 1.4rem;overscroll-behavior:contain}
+.zx-view{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;align-content:start}
+.zx-view.zx-right{animation:zxright .28s ease}.zx-view.zx-left{animation:zxleft .28s ease}
+@keyframes zxright{from{opacity:0;transform:translateX(36px)}}@keyframes zxleft{from{opacity:0;transform:translateX(-36px)}}
+.zx .zx-view h2{margin:0;font-size:1.45rem;color:var(--ink)}.zx-plan{margin:0;color:var(--mut);font-size:.9rem}.zx-plan b{color:var(--brand)}
+.zx .zx-go{min-height:56px;border:0;border-radius:18px;background:var(--brand);color:#04110b;font-weight:800;font-size:1.08rem}
+.zx-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem;padding:.4rem .6rem calc(.45rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.zx .zx-tabs button{min-height:52px;border:0;border-radius:16px;background:transparent;color:var(--mut);font-weight:700;font-size:.76rem;display:grid;place-items:center;gap:0;transition:background .2s,color .2s}
+.zx-tabs i{font-style:normal;font-size:1.15rem;line-height:1.2}
+.zx .zx-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}
+.zx-tabs b{position:absolute;top:4px;left:calc(50% + 10px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--brand);color:#04110b;font-size:.66rem;line-height:18px}.zx-tabs b:empty{display:none}
+.zx-bump{animation:zxbump .45s ease}@keyframes zxbump{40%{transform:scale(1.7)}}
+.zx button{position:relative;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.zx button:active{transform:scale(.96)}
+.zx-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(0);animation:zxripple .5s ease-out forwards;pointer-events:none}
+@keyframes zxripple{to{transform:scale(1);opacity:0}}
+.zx-lockbox{border:1px dashed var(--brand);border-radius:16px;padding:.75rem}
+.zx-lockbox ul{list-style:none;margin:0;padding:0}.zx-lockbox li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.35rem 0;font-size:.84rem}.zx-lockbox li b{display:block}
+.zx .zx-lockbox li button{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.1rem}
+.zx .zx-solid{background:var(--brand);border-color:var(--brand);color:#04110b}
+.zx-empty button{justify-self:center;margin-top:.5rem}
+.zx-leg{background:var(--card);touch-action:pan-y;transition:transform .2s,opacity .2s}.zx-leg.zx-dragging{transition:none;cursor:grabbing;user-select:none}
+.zx-print{animation:zxfade .25s ease}@keyframes zxfade{from{opacity:0}}
+.zx-print .zx-leg{animation:zxdrop .42s var(--d) cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes zxdrop{from{opacity:0;transform:translateY(-22px) scale(.97)}}
+.zx-print .zx-bar i{animation:zxfill .6s calc(var(--d) + .2s) ease backwards;transform-origin:left}@keyframes zxfill{from{transform:scaleX(0)}}
+.zx-flip{animation:zxflip .5s ease}@keyframes zxflip{0%{transform:perspective(700px) rotateX(-90deg);background:color-mix(in srgb,var(--brand) 30%,var(--card))}60%{background:color-mix(in srgb,var(--brand) 18%,var(--card))}}
+.zx-sum .zx-chance{display:flex;align-items:center;gap:.6rem}.zx-chance svg{width:44px;height:44px;flex:none;transform:rotate(-90deg)}.zx-chance circle{fill:none;stroke:var(--line);stroke-width:4}.zx-chance .zx-arc{stroke:var(--brand);stroke-linecap:round}
+.zx-print .zx-arc{animation:zxarc .8s ease backwards}@keyframes zxarc{from{stroke-dasharray:0 100}}
+.zx-hint{margin:0;padding:.6rem 1.1rem 0;font-size:.74rem;color:var(--mut)}
+.zx-load{display:grid;place-items:center;gap:1rem;padding:3rem 1rem;font-weight:700}
+.zx-scan{position:relative;width:min(260px,80%);display:grid;gap:.55rem;overflow:hidden;padding:.8rem;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.zx-scan i{height:16px;border-radius:8px;background:var(--line);animation:zxblink .7s ease infinite alternate}.zx-scan i:nth-child(2){animation-delay:.1s;width:84%}.zx-scan i:nth-child(3){animation-delay:.2s;width:92%}.zx-scan i:nth-child(4){animation-delay:.3s;width:70%}@keyframes zxblink{to{opacity:.35}}
+.zx-scan b{position:absolute;left:0;right:0;top:0;height:3px;background:var(--brand);box-shadow:0 0 18px 6px color-mix(in srgb,var(--brand) 55%,transparent);animation:zxsweep .75s ease-in-out infinite alternate}@keyframes zxsweep{to{top:calc(100% - 3px)}}
+.zx-ghost{position:fixed;z-index:30;border-radius:18px;background:var(--brand);pointer-events:none}
+.zx-saved{animation:zxdrop .35s ease backwards}.zx-saved .zx-st.won{animation:zxpop .5s cubic-bezier(.2,1.8,.4,1)}.zx-st.won::before{content:"✓ "}.zx-st.lost::before{content:"✕ "}
+#zxMine{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.zx-fx{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}.zx-fx i{position:absolute;top:0;width:8px;height:13px;border-radius:2px}
+.zx-toast{position:absolute;z-index:25;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);display:flex;align-items:center;gap:.8rem;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:.65rem 1rem;border-radius:16px;font-size:.86rem;font-weight:700;opacity:0;visibility:hidden;transition:.25s}.zx-toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.zx .zx-toast button{border:0;border-radius:10px;background:var(--brand);color:#04110b;font-weight:800;padding:.4rem .8rem;min-height:36px}
+/* ===== matchday light redesign ===== */
+.zx{--bg:#edf3ef;--card:#ffffff;--ink:#0a1b13;--mut:#5b6f64;--line:#dbe6df;--brand:#0c9d60;--deep:#062a1d}
+.zx.zx-app{background:rgba(4,14,10,.72);backdrop-filter:blur(6px)}
+.zx-win{background:var(--bg)}
+.zx-top{position:relative;z-index:3;padding-bottom:1.1rem;border:0;border-radius:0 0 30px 30px;color:#fff;background:radial-gradient(circle at 88% -10%,rgba(61,220,151,.55),transparent 48%),radial-gradient(circle at 0 120%,rgba(90,184,255,.35),transparent 50%),linear-gradient(160deg,#08382a,#04180f);box-shadow:0 18px 40px -22px rgba(4,24,15,.9)}
+.zx-top::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.14;pointer-events:none;background:radial-gradient(circle at 50% 135%,transparent 38px,#fff 39px,#fff 41px,transparent 42px),linear-gradient(#fff,#fff) 0 calc(100% - 1px)/100% 1px no-repeat}
+.zx-top b{color:#fff;-webkit-text-fill-color:#fff;background:none;font-weight:800;letter-spacing:.01em}
+.zx .zx-top button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px)}
+.zx-days{margin:-.15rem .9rem 0;position:relative;z-index:4;transform:translateY(-1.1rem);margin-bottom:-1.1rem}
+.zx-days button{box-shadow:none}
+.zx .zx-seg,.zx-seg{background:#fff;border:1px solid var(--line);box-shadow:0 12px 26px -14px rgba(5,30,20,.5)}
+.zx-body{padding:1.9rem .9rem 108px!important}
+.zx-view>*{animation:zxrise .55s cubic-bezier(.2,.8,.2,1) backwards}.zx-view>*:nth-child(2){animation-delay:.07s}.zx-view>*:nth-child(3){animation-delay:.14s}.zx-view>*:nth-child(4){animation-delay:.21s}
+.zx .zx-view h2{font-size:1.7rem;letter-spacing:-.02em;font-weight:800}
+.zx-targets{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.zx-targets button{position:relative;overflow:hidden;display:grid;align-content:end;gap:.1rem;min-height:104px;padding:.9rem 1rem;text-align:left;border-radius:24px;border:0!important;color:#fff;background:linear-gradient(150deg,var(--a,#0c9d60),var(--b,#067a49))!important;box-shadow:0 16px 28px -16px var(--a,#0c9d60);animation:zxrise .55s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .25s cubic-bezier(.2,1.5,.4,1),box-shadow .25s}
+.zx-targets button::after{content:"";position:absolute;right:-26px;top:-26px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.16);transition:transform .5s cubic-bezier(.2,1.4,.4,1)}
+.zx-targets button:hover::after,.zx-targets button:focus-visible::after{transform:scale(1.5)}
+.zx-targets button:hover,.zx-targets button:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+.zx-targets button b{font-size:1.9rem;line-height:1;font-weight:800;letter-spacing:-.03em;color:#fff}.zx-targets button small{font-size:.76rem;font-weight:700;color:rgba(255,255,255,.86)}
+.zx-targets button:nth-child(1){--a:#0c9d60;--b:#056b3f}.zx-targets button:nth-child(2){--a:#2f7df6;--b:#1a4fb8}.zx-targets button:nth-child(3){--a:#8b5cf6;--b:#5a2fc2}.zx-targets button:nth-child(4){--a:#f59e0b;--b:#c25b00}.zx-targets button:nth-child(5){--a:#ec4899;--b:#a3125e}.zx-targets button:nth-child(6){--a:#0f172a;--b:#334155}
+.zx-targets button:nth-child(n+2){animation-delay:calc(var(--k,1)*.05s)}.zx-targets button:nth-child(2){--k:1}.zx-targets button:nth-child(3){--k:2}.zx-targets button:nth-child(4){--k:3}.zx-targets button:nth-child(5){--k:4}.zx-targets button:nth-child(6){--k:5}
+.zx-find,.zx input[type=search],.zx-stake input{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:18px}
+.zx .zx-go,.zx .zx-solid,.zx .zx-main,.zx-toast button{position:relative;overflow:hidden;color:#fff!important;border:0;background:linear-gradient(110deg,#0c9d60,#0a7fb8);box-shadow:0 16px 30px -14px rgba(12,157,96,.85)}
+.zx .zx-go::after,.zx .zx-main::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:zxshine 3.2s ease-in-out infinite}
+.zx-chips button,.zx .zx-chips button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:99px;transition:transform .2s cubic-bezier(.2,1.6,.4,1),background .2s}
+.zx .zx-chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep);transform:scale(1.05)}
+.zx-tabs{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:12;border:0;border-radius:28px;background:var(--deep);box-shadow:0 22px 40px -14px rgba(4,24,15,.8);padding:.3rem;gap:0;isolation:isolate}
+.zx-tabs::before{content:"";position:absolute;z-index:-1;top:.3rem;bottom:.3rem;left:.3rem;width:calc((100% - .6rem)/3);border-radius:22px;background:linear-gradient(120deg,#0c9d60,#2ec98a);box-shadow:0 8px 18px -8px #2ec98a;transform:translateX(calc(var(--ti,0)*100%));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.zx .zx-tabs button{color:rgba(255,255,255,.62)}.zx .zx-tabs button[aria-pressed=true]{background:transparent;color:#fff}.zx-tabs button[aria-pressed=true] i{animation:zxbounce .5s cubic-bezier(.2,1.8,.4,1)}
+.zx-tabs b{background:#ffb84d;color:#2a1700}
+.zx-ticket{position:relative;border:0!important;border-radius:28px!important;background:#fff!important;box-shadow:0 24px 44px -26px rgba(5,40,26,.55)!important;overflow:hidden;}
+.zx-ticket>header{background:radial-gradient(circle at 90% 0,rgba(61,220,151,.5),transparent 55%),linear-gradient(150deg,#08382a,#04180f)!important;color:#fff!important;padding-bottom:1.3rem!important}
+.zx-ticket>header h2,.zx-ticket>header small{color:#fff!important}.zx-ticket>header h2{font-size:2rem!important;letter-spacing:-.03em}
+.zx-leg{background:#fff!important;border-bottom:1px dashed var(--line)!important;color:var(--ink)}
+.zx-leg a{color:var(--ink);text-decoration:none!important}
+.zx-where{display:flex;flex-wrap:wrap;gap:.1rem .6rem;margin-top:.3rem;font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.zx-where time{color:var(--brand)}
+.zx .zx-leg small.zx-where,.zx small.zx-where{display:flex;font-size:.66rem;font-weight:800;color:var(--mut);margin-top:.3rem}.zx small.zx-where time{color:var(--brand)}
+.zx-leg button,.zx .zx-leg button{background:var(--bg);border:0;color:var(--ink);border-radius:12px}
+.zx-tl,.zx-dna{margin:1rem 1.1rem 0}
+.zx-tl{display:grid;grid-template-columns:auto 1fr auto;gap:.2rem .6rem;font-size:.68rem;color:var(--mut);font-weight:800}.zx-tl-line{grid-column:1/-1;position:relative;height:24px}.zx-tl-line::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;border-radius:3px;background:var(--line)}
+.zx-tl-line i{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 0 0 2px var(--brand),0 6px 12px -4px var(--brand);animation:zxpulse 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+.zx-tl>span:nth-child(3){text-align:center}.zx-tl>span:last-child{text-align:right}
+.zx-dna-bar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}.zx-dna-bar i{transform-origin:left;animation:zxgrow .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.12s)}
+.zx-dna p{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.55rem 0 0;font-size:.72rem;color:var(--mut);font-weight:800}.zx-dna u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem}
+.zx-sum b{font-size:2.3rem;letter-spacing:-.03em;color:var(--ink)}
+.zx-chance svg circle{stroke:var(--line)}
+.zx-info,.zx-hint,.zx-warn{color:var(--mut)}
+.zx-saved,.zx-card{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 14px 28px -20px rgba(5,40,26,.6)}
+.zx .zx-where span,.zx .zx-where time{display:inline;font-size:inherit!important;font-weight:inherit!important;line-height:1.3;color:inherit;margin:0}.zx .zx-where time{color:var(--brand)}
+.zx .zx-inline button,.zx button.zx-go,.zx button.zx-solid,.zx button.zx-main,.zx #zxGo,.zx .zx-targets+* button,.zx [data-own],.zx .zx-ask button,.zx .zx-solid{color:#fff!important}
+@keyframes zxrise{from{opacity:0;transform:translateY(18px) scale(.98)}}@keyframes zxshine{60%,100%{transform:translateX(120%)}}@keyframes zxpulse{50%{box-shadow:0 0 0 9px rgba(12,157,96,0),0 6px 12px -4px var(--brand)}}@keyframes zxgrow{from{transform:scaleX(0)}}@keyframes zxbounce{from{transform:translateY(6px) scale(.7)}}
+@media(min-width:640px){.zx-win{width:460px;height:min(880px,94vh);border-radius:30px;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6)}}
+@media(prefers-reduced-motion:reduce){.zx *,.zx-launch *{animation:none!important;transition:none!important}.zx-opening .zx-win{animation:none}.zx-opening .zx-splash{display:none}}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ZurePick AI Betting Assistant","url":"https://zurepick.com/ai-betting-assistant.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Builds 2 odds and 3 odds football slips, or a single shot near 2.00 odds, for today or tomorrow from bookmaker odds."}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zurepick.com/"},{"@type":"ListItem","position":2,"name":"AI Betting Assistant","item":"https://zurepick.com/ai-betting-assistant.html"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the AI betting assistant pick games?","acceptedAnswer":{"@type":"Answer","text":"It reads bookmaker odds, removes the bookmaker margin to get each outcome’s implied chance, then tries many combinations to land near the total odds you choose with the highest combined chance."}},{"@type":"Question","name":"Is the AI football picker accurate?","acceptedAnswer":{"@type":"Answer","text":"No tipster can promise wins. Slips it builds use picks the market rates at 75% or more for 2 and 3 odds, and as low as 60% for bigger or narrower slips, and every result is published on the track record page so you can judge for yourself."}},{"@type":"Question","name":"Will today’s slip include tomorrow’s games?","acceptedAnswer":{"@type":"Answer","text":"No. Pick Today or Tomorrow first and the assistant only uses games that kick off on that day and have not started."}},{"@type":"Question","name":"Is the AI betting assistant free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and needs no sign-up. Use the Shuffle button as often as you like for a different 2 odds or 3 odds slip."}},{"@type":"Question","name":"What is a single shot?","acceptedAnswer":{"@type":"Answer","text":"One game and one outcome priced near 2.00, picked from every market the assistant has, with a backup from a different game. It is never more than two games, and each is bet on its own."}},{"@type":"Question","name":"Can the single shot be at 3 odds?","acceptedAnswer":{"@type":"Answer","text":"We keep it near 2.00 on purpose. A single at 3.00 has about a one in three chance. For 3 odds, use the 3 odds slip, which spreads the risk across several shorter-priced games."}}]}</script>
+<div class="zx-launch" id="zxLaunch" hidden><i aria-hidden="true">AI</i><strong>ZurePick AI Picker</strong><p>Build, change, save and track slips in one app screen.</p><button type="button" id="zxOpen">Open AI Picker</button><button type="button" id="zxOpenMine">My saved slips</button><button type="button" id="zxInstall" hidden>Add to home screen</button></div>
+<div class="zx zx-app" id="zxApp" role="dialog" aria-modal="true" aria-label="ZurePick AI Picker" hidden>
+<div class="zx-win">
+<div class="zx-splash" aria-hidden="true"><i>Z</i><b>ZurePick</b></div>
+<div class="zx-top"><button type="button" id="zxBack" aria-label="Back">←</button><b id="zxTitle">AI Picker</b><button type="button" id="zxClose" aria-label="Close the AI Picker">×</button></div>
+<div class="zx-seg zx-days" id="zxDays" role="group" aria-label="Choose a day"><button type="button" id="zxToday" aria-pressed="true">Today<small id="zxTodayL"></small></button><button type="button" id="zxTomorrow" aria-pressed="false">Tomorrow<small id="zxTomorrowL"></small></button></div>
+<p id="zxNote" role="status" aria-live="polite"></p>
+<div class="zx-body" id="zxBody">
+<div class="zx-view" data-view="odds"><h2>How many odds?</h2><div class="zx-targets"><button type="button" data-n="2"><b>2 odds</b><small>Cautious slip</small></button><button type="button" data-n="3"><b>3 odds</b><small>A step bigger</small></button><button type="button" data-n="5"><b>5 odds</b><small>Higher risk</small></button><button type="button" data-n="10"><b>10 odds</b><small>Long shot</small></button><button type="button" data-n="1" class="zx-one"><b>Single shot</b><small>One game near 2.00, plus a backup</small></button></div><form class="zx-inline" id="zxCustom" novalidate><input id="zxNum" type="number" min="1.5" max="50" step="0.1" inputmode="decimal" placeholder="Your own odds, 1.5 to 50" aria-label="Your own total odds"><button type="submit">Build</button></form><div><p class="zx-h">Or just ask</p><form class="zx-inline" id="zxAsk" autocomplete="off"><input id="zxQ" type="text" maxlength="80" placeholder="5 odds goals tomorrow" aria-label="Ask the AI picker"><button type="submit">Send</button></form></div></div>
+<div class="zx-view" data-view="markets" hidden><h2>Which markets?</h2><p class="zx-plan">Building: <b id="zxPlan">2 odds</b></p><div class="zx-chips" id="zxMarkets"><button type="button" aria-pressed="true">All</button><button type="button" data-m="win" aria-pressed="false">Win</button><button type="button" data-m="dc" aria-pressed="false">Double chance</button><button type="button" data-m="goals" aria-pressed="false">Goals</button><button type="button" data-m="btts" aria-pressed="false">Both score</button></div><div class="zx-lockbox" data-at="markets" hidden></div><button type="button" class="zx-go" id="zxGo">Build my slip</button></div>
+<div class="zx-view" data-view="slip" hidden><div id="zxOut" aria-live="polite"></div></div>
+<div class="zx-view" data-view="games" hidden><h2>Build around your game</h2><input class="zx-find" id="zxFind" type="search" placeholder="Search a team or league" autocomplete="off" aria-label="Search a team or league"><div class="zx-lockbox" data-at="games" hidden></div><div id="zxFound"></div></div>
+<div class="zx-view" data-view="mine" hidden><div id="zxMine"></div></div>
+</div>
+<div class="zx-tabs"><button type="button" data-tab="odds" aria-pressed="true"><i aria-hidden="true">✦</i>Build</button><button type="button" data-tab="games" aria-pressed="false"><i aria-hidden="true">◎</i>Games<b id="zxPicks"></b></button><button type="button" data-tab="mine" aria-pressed="false"><i aria-hidden="true">▤</i>My slips<b id="zxCount"></b></button></div>
+<div class="zx-fx" id="zxFx" aria-hidden="true"></div>
+<div class="zx-toast" id="zxToast" role="status"><span id="zxToastText"></span><button type="button" id="zxUndo" hidden>Undo</button></div>
+</div>
+</div>
+<noscript><p>The picker needs JavaScript. You can still read the <a href="./">predictions for today</a>.</p></noscript>
+<p class="mut" style="font-size:.8rem;margin:.6rem .2rem">Picks are chances worked out from bookmaker odds, not guarantees. 18+ only. <a href="responsible-gambling.html">Play responsibly</a>.</p>
+<div class="prose"><h2>What you can do here</h2><ul><li><b>Choose your odds:</b> 2, 3, 5, 10, your own number or a single shot.</li><li><b>Choose markets:</b> win, double chance, goals or both teams to score.</li><li><b>Build around your game:</b> search a team, add your pick, and let the picker fill the rest.</li><li><b>Change any slip:</b> keep, swap or remove a game.</li><li><b>Track it:</b> save a slip and come back to see scores and won or lost.</li><li><b>Share it:</b> as a picture, a link or a message.</li><li><b>Use it like an app:</b> it opens full screen, and your phone’s back button moves one step back. Where your browser offers it, add it to your home screen.</li></ul></div>
+<h2 class="dh" style="margin-top:1.4rem">Three ways to play, one rule</h2><ol class="ai-steps"><li><div><b>2 odds</b><span>The cautious slip. Few games, each one the market rates highly, adding up to about 2.00.</span></div></li><li><div><b>3 odds</b><span>Same method with more room. It uses up to six games to reach about 3.00 without leaning on one risky leg.</span></div></li><li><div><b>Single shot</b><span>No slip at all. The AI searches every market for the single outcome closest to a coin flip that the bookmakers still favour, and gives you a backup from another game. Two games at most.</span></div></li></ol>
+<div class="prose"><h2>How the AI football picker works</h2><p>The assistant reads bookmaker odds for every game that has not kicked off and strips out the bookmaker’s margin. For 2 and 3 odds it uses outcomes the market rates at 75% or more. It then tests many combinations and returns one that lands near your total odds with the best combined chance. For 5 odds, 10 odds, your own number, or a narrow choice of markets, it may go down to 60%, and the slip tells you when the risk is higher. Legs from the same league are slightly marked down, because games in one competition tend to move together.</p><h2>What the single shot does differently</h2><p>A slip needs every leg to land. A single shot needs one thing to go right. For the single shot the AI skips the slip search and reads every market it has for each game: match result, double chance, goals lines, both teams to score, plus extras like team goals and first-half goals. It keeps outcomes priced between 1.90 and 2.20 (widening to 1.85–2.30 if the day is thin), then ranks them by chance and takes the best one per game. You get a shot and a backup. We stop at two because a longer list is a menu, not a pick.</p><p>Be realistic about it. At odds of 2.00 the market itself says about 50%, so a single shot loses nearly as often as it wins. The value is in picking the best-priced coin flip rather than in any promise. Read the <a href="single-shot-predictions.html">single shot page</a> for the replay of earlier days, wins and losses together.</p><h2>AI betting tips today and tomorrow</h2><p>Today’s slips use only today’s games and tomorrow’s slips use only tomorrow’s. Nothing from another day is mixed in. Prices for games further ahead appear as bookmakers publish them, so tomorrow’s slips get stronger through the day. See the full lists on <a href="./">predictions today</a> and <a href="football-predictions-tomorrow.html">predictions tomorrow</a>, or check our <a href="track-record.html">track record</a>.</p></div>
+<div class="prose"><h2>AI betting assistant FAQ</h2><details><summary>How does the AI betting assistant pick games?</summary><p>It turns odds into implied chances, then searches combinations for the total odds you choose with the highest combined chance.</p></details><details><summary>Is the AI football picker accurate?</summary><p>No tipster can promise wins. A 70% pick still loses about three times in ten. Every result is published on the <a href="track-record.html">track record</a> page so you can judge for yourself.</p></details><details><summary>Will today’s slip include tomorrow’s games?</summary><p>No. Choose Today or Tomorrow first and the assistant only uses games that kick off that day and have not started.</p></details><details><summary>What is a single shot?</summary><p>One game and one outcome priced near 2.00, picked from every market the assistant has, with a backup from a different game. It is never more than two games, and you bet them separately.</p></details><details><summary>Can the single shot be at 3 odds?</summary><p>We keep it near 2.00 on purpose. A single at 3.00 has about a one in three chance, so it loses twice as often as it wins. For 3 odds, use the slip, which spreads the risk across several shorter-priced games.</p></details><details><summary>Is it free?</summary><p>Yes, free with no sign-up. Shuffle as often as you like for a different slip, or the next-best single shot.</p></details></div>
 
-  /* controls */
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-  .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
-  .profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);border-radius:12px;padding:4px;position:relative}
-  .profiles button{all:unset;cursor:pointer;text-align:center;padding:9px 4px;border-radius:9px;font-weight:600;color:var(--muted);transition:background .25s var(--ease),color .25s var(--ease)}
-  .profiles button small{display:block;font-size:11px;font-weight:500;opacity:.8}
-  .profiles button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
-  .note{font-size:13px;color:var(--muted);margin:10px 2px 0;min-height:2.6em}
-  .targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;padding:2px}
-  .targets button{min-width:0;padding:9px 4px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:all .2s var(--ease)}
-  .targets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .targets button:disabled{opacity:.3;cursor:not-allowed}
-  .markets{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
-  .chip[aria-pressed=true]{color:var(--ink);border-color:var(--brand);background:rgba(88,237,171,.08)}
-  .actions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;margin-top:14px}
-  .btn{font:inherit;font-weight:600;font-size:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:11px 10px;cursor:pointer;transition:transform .15s var(--ease),background .2s}
-  .btn:active{transform:scale(.98)}
-  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-  .btn:disabled{opacity:.4;cursor:not-allowed}
-  .status{min-height:1.4em;font-size:13px;color:var(--warn);margin:10px 2px 0}
-  .status.bad{color:var(--danger)}
 
-  /* ticket */
-  .ticket{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .ticket-head{padding:18px 18px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-bottom:1px dashed var(--line)}
-  .odds-big{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-  .odds-big small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;display:block;margin-bottom:6px}
-  .ring{width:84px;height:84px;position:relative}
-  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-  .ring circle{fill:none;stroke-width:7}
-  .ring .track{stroke:var(--line)}
-  .ring .val{stroke:var(--brand);transition:stroke-dasharray .6s var(--ease)}
-  .ring .txt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px}
-  .ring .txt small{display:block;font-size:10px;color:var(--muted);font-weight:500}
-  .risk-tag{display:inline-block;margin-top:10px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
-  .legs{padding:6px 18px}
-  .empty{padding:26px 6px;color:var(--muted);text-align:center;font-size:14px}
-  .leg{padding:14px 0;border-bottom:1px solid var(--line-soft);animation:in .45s var(--ease) both}
-  .leg:last-child{border-bottom:0}
-  .leg-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
-  .leg-name{font-weight:650}
-  .leg-meta{font-size:12px;color:var(--muted);margin-top:2px}
-  .leg-odds{font-weight:800;font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:8px;padding:5px 9px;font-size:14px}
-  .bar{height:4px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#9bf7cf);border-radius:4px;transition:width .5s var(--ease)}
-  .leg-tools{display:flex;gap:6px;margin-top:10px}
-  .mini{font:inherit;font-size:12px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 9px;cursor:pointer}
-  .mini:hover{color:var(--ink)}
-  .mini:disabled{opacity:.35;cursor:not-allowed}
-  .mini.bad:hover{color:var(--danger)}
-  .why{font-size:12px;color:var(--muted);margin-top:8px;display:none}
-  .leg.open .why{display:block}
-  .closed{color:var(--danger);font-weight:600}
-  .stripe{position:relative;height:14px;margin:0 -1px}
-  .stripe::before,.stripe::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--bg);transform:translateY(-50%)}
-  .stripe::before{left:-7px} .stripe::after{right:-7px}
-  .stripe span{position:absolute;left:14px;right:14px;top:50%;border-top:1px dashed var(--line)}
-  .money{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:0}
-  .money div{background:var(--surface);padding:14px 18px}
-  .money span{font-size:12px;color:var(--muted);display:block}
-  .money b{font-size:19px;font-variant-numeric:tabular-nums}
-  .stake{display:flex;align-items:center;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
-  .stake .step{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:18px;cursor:pointer}
-  .stake input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-weight:600;padding:9px 10px;text-align:center;font-variant-numeric:tabular-nums}
-  .stake label{font-size:12px;color:var(--muted);white-space:nowrap}
-  .stress{padding:14px 18px 18px;border-top:1px solid var(--line)}
-  .stress-bars{display:flex;align-items:flex-end;gap:4px;height:56px;margin:10px 0 6px}
-  .stress-bars i{flex:1;background:var(--surface-2);border-radius:4px 4px 2px 2px;min-height:3px;transition:height .5s var(--ease)}
-  .stress-bars i.hit{background:var(--brand)}
-  .stress-txt{font-size:12px;color:var(--muted)}
-  .banner{font-size:13px;border-radius:12px;padding:10px 12px;margin-top:10px;background:rgba(245,194,103,.08);color:var(--warn);border:1px solid rgba(245,194,103,.25)}
-  .banner[hidden]{display:none}
-  .foot{font-size:12px;color:var(--muted);text-align:center;margin:4px 0 0;line-height:1.6}
-  .foot a{color:var(--brand)}
-
-  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-</style>
-</head>
-<body>
-<main class="wrap">
-
-  <header class="top">
-    <div class="brand"><span class="mark">Z</span><span>AI slip builder</span></div>
-    <span class="pill" id="clock"><span class="dot"></span><span id="clockTxt">--:--</span></span>
-  </header>
-
-  <section class="panel" aria-label="Setup">
-    <div class="label">Day</div>
-    <div class="markets" style="margin-bottom:12px">
-      <button type="button" class="chip" data-day="today" aria-pressed="true">Today</button>
-      <button type="button" class="chip" data-day="tomorrow" aria-pressed="false">Tomorrow</button>
-      <button type="button" class="chip" data-day="mixed" aria-pressed="false">Mixed</button>
-    </div>
-
-    <div class="label">Profile</div>
-    <div class="profiles" role="group" aria-label="Profile">
-      <button type="button" data-p="soft" aria-pressed="false">Soft<small>80% picks</small></button>
-      <button type="button" data-p="hard" aria-pressed="true">Hard<small>75% picks</small></button>
-      <button type="button" data-p="bold" aria-pressed="false">Bold<small>60% picks</small></button>
-    </div>
-    <p class="note" id="note"></p>
-
-    <div class="label">Target odds</div>
-    <div class="targets" role="group" aria-label="Target odds" id="targets"></div>
-
-    <div class="label" style="margin-top:14px">Markets</div>
-    <div class="markets" id="markets">
-      <button type="button" class="chip" data-m="win" aria-pressed="true">Win</button>
-      <button type="button" class="chip" data-m="goals" aria-pressed="true">Goals</button>
-      <button type="button" class="chip" data-m="btts" aria-pressed="true">Both score</button>
-      <button type="button" class="chip" data-m="dc" aria-pressed="true">Double chance</button>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="btn primary" id="build">Build slip</button>
-      <button type="button" class="btn" id="shuffle">Shuffle</button>
-      <button type="button" class="btn" id="undo">Undo</button>
-    </div>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
-  </section>
-
-  <section class="ticket" aria-label="Your slip">
-    <div class="ticket-head">
-      <div>
-        <div class="odds-big"><small>Total odds</small><span id="total">-</span></div>
-        <span class="risk-tag" id="risk">No slip yet</span>
-      </div>
-      <div class="ring" aria-hidden="false" role="img" id="ring" aria-label="Combined chance 0 percent">
-        <svg viewBox="0 0 84 84">
-          <circle class="track" cx="42" cy="42" r="36"></circle>
-          <circle class="val" id="ringVal" cx="42" cy="42" r="36" stroke-dasharray="0 226"></circle>
-        </svg>
-        <div class="txt"><div><span id="chance">-</span><small>chance</small></div></div>
-      </div>
-    </div>
-
-    <div class="legs" id="legs"></div>
-
-    <div class="stripe" aria-hidden="true"><span></span></div>
-    <div class="money">
-      <div><span>Return</span><b id="ret">-</b></div>
-      <div><span>Profit</span><b id="profit">-</b></div>
-    </div>
-
-    <div class="stake">
-      <label for="stake">Stake</label>
-      <button type="button" class="step" id="minus" aria-label="Lower stake">−</button>
-      <input type="number" id="stake" value="1000" min="0" step="100" inputmode="numeric" aria-label="Stake in naira">
-      <button type="button" class="step" id="plus" aria-label="Raise stake">+</button>
-    </div>
-    <div class="stake" style="border-top:0;padding-top:0">
-      <label for="goal">Want profit</label>
-      <input type="number" id="goal" min="0" step="100" placeholder="e.g. 50000" aria-label="Profit you want">
-      <button type="button" class="chip" id="useGoal">Use</button>
-    </div>
-
-    <div class="stress">
-      <div class="label" style="margin:0">How it can land</div>
-      <div class="stress-bars" id="stressBars" aria-hidden="true"></div>
-      <div class="stress-txt" id="stressTxt">Build a slip to see how it can land.</div>
-    </div>
-
-    <div style="padding:0 18px 18px;display:grid;gap:8px">
-      <div class="banner" id="boldWarn" hidden>Bold: each pick is less certain, so the combined chance is much lower. Stake only what you can afford to lose.</div>
-      <div class="banner" id="limitWarn" hidden></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
-        <button type="button" class="btn" id="copy">Copy text</button>
-        <button type="button" class="btn" id="img">Image</button>
-        <button type="button" class="btn" id="link">Share link</button>
-      </div>
-    </div>
-  </section>
-
-  <p class="foot">18+ only. Chances are estimates from bookmaker odds, not guarantees. Only stake what you can afford to lose. <a href="https://zurepick.com/responsible-gambling.html">Responsible gambling</a></p>
+<script src="api-config.js"></script>
+<script type="module" src="ai-picker.js?v=908e6464242d5484"></script>
+<div class="prose kw"><h2>Which button should I press? A quick guide to the AI bet slip generator</h2><ul class="mk"><li><b>You want a ready-made bet slip today:</b> press 2 odds or 3 odds. The picker searches the games that have not kicked off and returns the combination with the best combined chance for that target.</li><li><b>You want one clean bet:</b> use the single shot, one game near 2.00 with a backup from another game.</li><li><b>You want a different slip:</b> press shuffle. You get the next-best combination, not a random one.</li><li><b>You want to plan ahead:</b> switch to Tomorrow. Prices fill in through the day, so tomorrow’s slips get stronger by the evening.</li></ul><p>This is the fastest way to turn the day’s fixtures into a slip without doing the sums yourself. It is a free AI bet slip generator, but the maths behind it is the same maths you can check on the <a href="accumulator-calculator.html">accumulator calculator</a>.</p><h2>AI football predictions today: what to expect, and what not to</h2><p>A tool like this is good at three things: reading many prices quickly, removing the bookmaker’s margin and testing combinations you would not have time to test. It is not good at news the bookmakers have not priced in, such as a player who warmed up badly or a pitch that flooded an hour ago.</p><p>So use it as a starting point. Look at the slip, check the team news for each game, and drop any leg you are not happy with. If you want to see how the picks have done, the <a href="track-record.html">track record</a> lists wins and losses side by side.</p></div>
 </main>
+<footer class="site f2"><div class="w"><div class="ftop"><div class="fbrand"><a class="logo" href="./"><span class="wm">Zure<b>Pick</b></span></a><p>Free football predictions, tips and ready-made slips.</p></div><div class="fcon" aria-label="Contact ZurePick"><a href="contact.html" aria-label="Email ZurePick" title="Email"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 5.500 8-5.500"/></svg><span>Email</span></a><a href="https://t.me/Aiam_B" target="_blank" rel="noopener" aria-label="Message us on Telegram" title="Telegram"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.9 4.1 2.8 11.4c-.9.4-.9 1.2-.2 1.4l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.2-.4-1.8-1.2-1.4ZM9.2 13.8l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.9-4.4Z"/></svg><span>Telegram</span></a><a href="https://t.me/zurepicks" target="_blank" rel="noopener" aria-label="Join the Telegram channel" title="Channel"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><span>Channel</span></a><a href="https://wa.me/2347026294759?text=Hi%20ZurePick" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" title="WhatsApp"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><path d="M9.200 8.800c.3 2.400 2.300 4.400 4.800 4.800l1.200-1.200-1.800-1-.8.8c-.9-.4-1.600-1.100-2-2l.8-.8-1-1.800z"/></svg><span>WhatsApp</span></a></div></div><div class="fgs"><details class="fgp" open><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><b>Predictions</b></summary><div><a href="live.html">Live scores & results</a><a href="./">Predictions today</a><a href="football-predictions-tomorrow.html">Predictions tomorrow</a><a href="football-predictions-weekend.html">Weekend predictions</a><a href="football-predictions-yesterday.html">Yesterday’s results</a><a href="safest-football-tips-today.html">Strongest tips today</a><a href="pick-of-the-day.html">Banker of the day</a><a href="jackpot-predictions.html">Jackpot predictions</a><a href="african-football-predictions.html">African football</a><a href="ai-betting-assistant.html">AI Betting Assistant</a></div></details><details class="fgp" open><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg><b>Odds & tools</b></summary><div><a href="2-odds-predictions.html">2 odds accumulator</a><a href="3-odds-predictions.html">3 odds accumulator</a><a href="5-odds-predictions.html">5 odds accumulator</a><a href="10-odds-predictions.html">10 odds accumulator</a><a href="single-shot-predictions.html">Single bet prediction</a><a href="odds-converter.html">Odds converter</a><a href="accumulator-calculator.html">Accumulator calculator</a><a href="stake-size-calculator.html">Stake size calculator</a><a href="asian-handicap-calculator.html">Asian handicap calculator</a><a href="margin-remover-calculator.html">Margin remover</a><a href="kelly-staking-calculator.html">Kelly calculator</a><a href="tools.html">All odds tools</a></div></details><details class="fgp" open><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v14H6a1 1 0 0 0-1 1z"/><path d="M5 20a1 1 0 0 1 1-1h13"/></svg><b>Guides & results</b></summary><div><a href="past-predictions.html">Past predictions</a><a href="guides.html">Betting guides</a><a href="notebook.html">The Notebook</a><a href="how-to-read-football-odds.html">How to read odds</a><a href="football-betting-glossary.html">Betting glossary</a><a href="are-sure-odds-real.html">Are sure odds real?</a><a href="single-bet-vs-accumulator.html">Single vs accumulator</a><a href="over-3-5-goals-explained.html">Over/Under 3.5 explained</a><a href="pick-of-the-day.html">Pick of the day record</a><a href="weekly-review.html">Weekly review</a><a href="archive.html">Results archive</a><a href="track-record.html">Track record</a></div></details><details class="fgp" open><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><b>About</b></summary><div><a href="about.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>About ZurePick</a><a href="how-it-works.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>How it works</a><a href="how-we-pick.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>How we pick</a><a href="contact.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 5.500 8-5.500"/></svg>Contact us</a><a href="partner.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>Advertise & partner</a><a href="https://t.me/zurepicks" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.9 4.1 2.8 11.4c-.9.4-.9 1.2-.2 1.4l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15.1c.3-1.2-.4-1.8-1.2-1.4ZM9.2 13.8l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.9-4.4Z"/></svg>Telegram channel</a><a href="responsible-gambling.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></svg>Responsible gambling</a><a href="privacy.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Privacy policy</a><a href="terms.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>Terms of use</a><a href="disclaimer.html"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Disclaimer</a></div></details></div><div class="fxs"><details class="fx"><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><b>All bet types</b></summary><div><a href="1x2-predictions.html">1X2 Predictions</a><a href="double-chance-predictions.html">Double Chance Predictions</a><a href="over-2-5-goals-predictions.html">Over 2.5 Goals Predictions</a><a href="over-1-5-goals-predictions.html">Over 1.5 Goals Predictions</a><a href="btts-predictions.html">Both Teams to Score Predictions</a><a href="draw-predictions.html">Draw Predictions</a><a href="home-win-predictions.html">Home Win Predictions</a><a href="away-win-predictions.html">Away Win Predictions</a><a href="1x-double-chance-predictions.html">1X Predictions</a><a href="x2-double-chance-predictions.html">X2 Predictions</a><a href="under-2-5-goals-predictions.html">Under 2.5 Goals</a><a href="over-3-5-goals-predictions.html">Over 3.5 Goals</a><a href="under-3-5-goals-predictions.html">Under 3.5 Goals</a><a href="both-teams-not-to-score-predictions.html">BTTS No Predictions</a></div></details><details class="fx"><summary><svg class="ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M6.300 6.300a8 8 0 0 0 0 11.400M17.700 6.300a8 8 0 0 1 0 11.400"/></svg><b>All leagues</b></summary><div><a href="premier-league-predictions.html">Premier League</a><a href="la-liga-predictions.html">La Liga</a><a href="serie-a-predictions.html">Serie A</a><a href="bundesliga-predictions.html">Bundesliga</a><a href="ligue-1-predictions.html">Ligue 1</a><a href="champions-league-predictions.html">UEFA Champions League</a><a href="europa-league-predictions.html">UEFA Europa League</a><a href="conference-league-predictions.html">UEFA Conference League</a><a href="championship-predictions.html">Championship</a><a href="eredivisie-predictions.html">Eredivisie</a><a href="primeira-liga-predictions.html">Primeira Liga</a><a href="scottish-premiership-predictions.html">Scottish Premiership</a><a href="mls-predictions.html">MLS</a><a href="segunda-division-predictions.html">Segunda División</a><a href="ligue-2-predictions.html">Ligue 2</a><a href="serie-b-predictions.html">Serie B</a><a href="2-bundesliga-predictions.html">2. Bundesliga</a><a href="allsvenskan-predictions.html">Allsvenskan</a><a href="liga-profesional-predictions.html">Liga Profesional</a><a href="categoria-primera-a-predictions.html">Categoría Primera A</a><a href="league-one-predictions.html">League One</a><a href="ekstraklasa-predictions.html">Ekstraklasa</a><a href="pro-league-predictions.html">Pro League</a><a href="eliteserien-predictions.html">Eliteserien</a><a href="npfl-predictions.html">Nigeria Premier Football League</a><a href="caf-champions-league-predictions.html">CAF Champions League</a><a href="botola-pro-predictions.html">Botola Pro</a><a href="tunisian-ligue-1-predictions.html">Tunisian Ligue 1</a><a href="super-lig-predictions.html">Süper Lig</a><a href="brasileirao-predictions.html">Brasileirão Serie A</a><a href="liga-mx-predictions.html">Liga MX</a><a href="african-football-predictions.html">African Football</a><a href="saudi-pro-league-predictions.html">Saudi Pro League</a><a href="j1-league-predictions.html">J1 League</a></div></details></div><div class="fbot"><p class="fine"><span class="ic age" aria-hidden="true">18+</span><span><b>18+ only.</b> Percentages are estimates worked out from bookmaker odds, not guarantees, and no pick is a “sure” win. Only stake what you can afford to lose and check that betting is legal where you live. <a href="responsible-gambling.html">Get help</a>.</span></p><p class="fine">© 2026 ZurePick · Times shown in WAT (Africa/Lagos)</p></div></div></footer>
+<script>(function(){if(matchMedia('(max-width:899px)').matches)document.querySelectorAll('footer.f2 .fgp').forEach(function(d){d.open=false})})()</script>
 
-<script>
-let DATA = {today:[], tomorrow:[]};
-
-// ===== ENGINE START (pure functions; no page code) =====
-const TARGETS = [2,3,5,10,20,60,100];
-const PROFILES = {
-  soft: {label:'Soft', floors:[80], targets:[2,3,5,10], note:'Soft: each pick needs at least an 80% chance from the market. Fewer slips, safer picks. If none fit, the builder skips rather than weakening picks.'},
-  hard: {label:'Hard', floors:[75,70], targets:TARGETS, note:'Hard: each pick needs at least 75%. If no slip fits, it tries picks at 70%, then stops.'},
-  bold: {label:'Bold', floors:[75,70,65,60], targets:TARGETS, note:'Bold: picks down to 60% are allowed, so big targets are possible. Each pick is less certain, so the combined chance is much lower.'},
-};
-const LOCK_MIN = 15;
-const MARKETS = {o:['Home win','Draw','Away win'], dc:['Home or draw','Home or away','Draw or away'], ou:['Over 2.5 goals','Under 2.5 goals'], o15:['Over 1.5 goals','Under 1.5 goals'], bt:['Both teams to score','Both teams not to score']};
-const GROUP = {o:'win', dc:'dc', ou:'goals', o15:'goals', bt:'btts'};
-const KEYS = ['o','ou','o15','bt','dc'];
-const isLocked = (m, now) => (m.kick + 1440*(m.d||0)) - now <= LOCK_MIN;   // true within 15 minutes of kick-off, or after it
-const ok = (a) => Array.isArray(a) && a.length > 1 && a.every(x => x > 1);
-// Power-method margin removal: turns bookmaker odds into fair chances (they add up to 100%).
-function removeMargin(odds){ const p = odds.map(x=>1/x); let lo=1, hi=10; for(let n=0;n<40;n++){ const k=(lo+hi)/2; p.reduce((t,x)=>t+x**k,0)>1?(lo=k):(hi=k); } const k=(lo+hi)/2; return p.map(x=>x**k); }
-const gid = (g) => g.id;
-// Every market outcome whose chance reaches the floor, for open games in the chosen markets.
-function legs(ms, floor, now, allowed){
-  const out = [];
-  for (const m of ms){
-    if (isLocked(m, now)) continue;
-    for (const k of KEYS){
-      if (allowed && !allowed.includes(GROUP[k])) continue;
-      const od = m[k]; if (!ok(od)) continue;
-      const q = removeMargin(od), i = q.indexOf(Math.max(...q)), c = q[i]*100;
-      if (c >= floor && od[i] >= 1.05) out.push({id:m.id, m, k, i, c, od:od[i], lb:MARKETS[k][i], lg:m.lg});
-    }
-  }
-  return out;
-}
-// League spread: keep only the two strongest games per league.
-function cap(a){ const by={}; a.forEach(g=>{ const l=(by[g.lg]=by[g.lg]||{}); l[gid(g)]=Math.max(l[gid(g)]||0,g.c); }); const keep=new Set(); for(const l in by) Object.entries(by[l]).sort((x,y)=>y[1]-x[1]).slice(0,2).forEach(e=>keep.add(e[0])); return a.filter(g=>keep.has(gid(g))); }
-// One leg per game, total odds in [lo,hi], lowest combined risk. Log-space dynamic programming.
-function dpPick(pool, lo, hi, maxL, minL, shuffle, rng){
-  const S=200, W=Math.ceil(Math.log(hi)*S), B={};
-  if (W<1||maxL<1) return null;
-  const noise=new Map();
-  pool.forEach(g=>{ noise.set(g, shuffle? rng()*0.5 : 0); (B[gid(g)]=B[gid(g)]||[]).push(g); });
-  let dp=Array.from({length:maxL+1},()=>new Array(W+1).fill(null));
-  dp[0][0]={c:0,p:null,g:null};
-  for (const id in B){
-    const nx=dp.map(r=>r.slice());
-    for (let k=0;k<maxL;k++) for (let w=0;w<=W;w++){
-      const s=dp[k][w]; if(!s) continue;
-      for (const g of B[id]){
-        const w2=w+Math.round(Math.log(g.od)*S); if (w2>W) continue;
-        const c=s.c-Math.log(g.c/100)*(1+noise.get(g)), t=nx[k+1][w2];
-        if(!t||c<t.c) nx[k+1][w2]={c,p:s,g};
-      }
-    }
-    dp=nx;
-  }
-  let best=null;
-  for (let k=minL;k<=maxL;k++) for (let w=0;w<=W;w++){
-    let s=dp[k][w]; if(!s) continue;
-    const lg=[]; for(;s&&s.g;s=s.p) lg.push(s.g);
-    const prod=lg.reduce((t,g)=>t*g.od,1);
-    if (prod<lo||prod>hi) continue;
-    let pr=1, pen=1; const lc={};
-    lg.forEach(g=>{ pr*=g.c/100; lc[g.lg]=(lc[g.lg]||0)+1; if(lc[g.lg]>1) pen*=0.98; });
-    pr*=pen;
-    const sc=pr*(0.9+0.2*Math.min(...lg.map(g=>g.c/100)));
-    if(!best||sc>best.sc) best={legs:lg,prod,pr,sc};
-  }
-  return best;
-}
-// Odds band for a target. Targets above 3 allow more legs.
-function plan(target){
-  if (target===2) return {ranges:[[1.95,2.15],[1.85,2.3]], max:4, min:2};
-  if (target===3) return {ranges:[[2.9,3.2],[2.7,3.4]], max:6, min:3};
-  return {ranges:[[target*0.97,target*1.08],[target*0.9,target*1.18]], max:Math.min(15, Math.ceil(Math.log(target)/Math.log(1.25))+2), min: target<1.8?1:2};
-}
-const product = (ls) => ls.reduce((t,g)=>t*g.od,1);
-const slipKey = (ls) => ls.map(g=>gid(g)+g.k+g.i).sort().join();
-// Builds a slip. locked = picks the user chose; banned = game ids to skip; avoid = key of the slip on screen.
-function buildSlip(ms, {profile, target, now, allowed=null, locked=[], banned=[], shuffle=false, avoid='', rng=Math.random}){
-  const pr = PROFILES[profile];
-  if (!pr.targets.includes(target)) return {error:'target'};
-  const p = plan(target), have = product(locked);
-  if (locked.length && have > p.ranges[1][1]) return {error:'over'};
-  if (locked.length && have >= p.ranges[1][0]) return {legs: locked.slice(), floor:null};
-  const used = new Set([...locked.map(gid), ...banned.map(String)]);
-  const maxL = Math.max(p.max, locked.length+3) - locked.length;
-  const minL = Math.max(1, p.min - locked.length);
-  let same = null;
-  for (const floor of pr.floors){
-    const pool = cap(legs(ms, floor, now, allowed).filter(g=>!used.has(gid(g))));
-    if (!pool.length) continue;
-    for (const [lo,hi] of p.ranges){
-      for (let t=0; t<(shuffle?5:1); t++){
-        const r = dpPick(pool, lo/have, hi/have, maxL, minL, shuffle, rng);
-        if (!r) break;
-        const all = [...locked, ...r.legs];
-        const out = {legs: all, floor};
-        if (!shuffle || slipKey(all)!==avoid) return out;
-        same = same || out;
-      }
-      if (same) break;
-    }
-  }
-  return same || {error:'none'};
-}
-// Largest odds the profile can reach from the open games right now (best leg per game, at most 15 picks).
-function maxPossible(ms, profile, now, allowed){
-  const floor = PROFILES[profile].floors.slice(-1)[0];
-  const best = {};
-  legs(ms, floor, now, allowed).forEach(g=>{ if(!best[g.id] || g.od>best[g.id].od) best[g.id]=g; });
-  const top = Object.values(best).sort((a,b)=>b.od-a.od).slice(0,15);
-  return {odds: product(top), games: Object.keys(best).length};
-}
-// Chance that exactly k legs land (legs treated as independent).
-function landDist(ps){ let d=[1]; for(const p of ps){ const n=new Array(d.length+1).fill(0); d.forEach((v,k)=>{ n[k]+=v*(1-p); n[k+1]+=v*p; }); d=n; } return d; }
-// ===== ENGINE END
-
-// ===== PAGE =====
-const $ = (s) => document.querySelector(s);
-const fmt = (m) => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const money = (n) => '₦'+Math.round(n).toLocaleString('en-NG');
-const pct = (x) => Math.round(x*100)+'%';
-const S = { profile:'hard', target:2, day:'today', now:0, slip:null, history:[], allowed:['win','goals','btts','dc'], loaded:false };
-let DAYS = {today:[], tomorrow:[], mixed:[]};
-const LAGOS = 'Africa/Lagos';
-const lagosKey = (off) => new Intl.DateTimeFormat('en-CA',{timeZone:LAGOS,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+off*86400000));
-const lagosMin = (iso) => { const p=new Intl.DateTimeFormat('en-GB',{timeZone:LAGOS,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)); return (+p.find(x=>x.type==='hour').value)*60 + (+p.find(x=>x.type==='minute').value); };
-const nowMinutes = () => lagosMin(new Date().toISOString());
-// Turns one daily file from the site into builder games. Only games not yet played, and only with prices.
-function toGames(json, dayOffset){
-  return (json.matches||[]).filter(m => m.st==='NS' && KEYS.some(k=>ok(m[k]))).map(m=>({
-    id:String(m.id), h:m.h, a:m.a, lg:m.lg, d:dayOffset, kick:lagosMin(m.d),
-    o:m.o, ou:m.ou, o15:m.o15, bt:m.bt, dc:m.dc,
-  }));
-}
-async function loadDay(off){
-  const key = lagosKey(off);
-  try { const r = await fetch('data/'+key+'.json', {cache:'no-store'}); if (!r.ok) return []; return toGames(await r.json(), off); }
-  catch { return []; }
-}
-async function refreshData(){
-  const [t, m] = await Promise.all([loadDay(0), loadDay(1)]);
-  DAYS = {today:t, tomorrow:m, mixed:[...t, ...m]};
-  return {t, m};
-}
-const matches = () => DAYS[S.day];
-const byId = (id) => matches().find(m=>m.id===id);
-const GROUP_OF = {o:'win', dc:'dc', ou:'goals', o15:'goals', bt:'btts'};
-
-function say(msg, bad){ say.msg = msg; const el=$('#status'); el.textContent=msg; el.classList.toggle('bad', !!bad); }
-function commit(next, msg){ S.history.push(S.slip); S.slip = next; writeHash(); render(); if(msg) say(msg); }
-
-function build(opts = {}){
-  const avoid = opts.shuffle && S.slip ? slipKey(S.slip.legs) : '';
-  const r = buildSlip(matches(), {profile:S.profile, target:S.target, now:S.now, allowed:S.allowed, shuffle:!!opts.shuffle, avoid});
-  if (r.error){
-    const mp = maxPossible(matches(), S.profile, S.now, S.allowed);
-    const why = {
-      none:`No slip passes ${PROFILES[S.profile].label} at ${S.target} odds for ${S.day}. Open games can reach about ${mp.odds.toFixed(1)} odds at this profile. Try a smaller target, another profile, or more markets.`,
-      target:`${PROFILES[S.profile].label} does not offer ${S.target} odds. Pick another target or profile.`,
-    }[r.error];
-    return say(why, true);
-  }
-  commit({legs:r.legs, profile:S.profile, target:S.target, day:S.day}, opts.shuffle?'Shuffled. A different slip.':'Slip built.');
-}
-function swapLeg(gameId){
-  // Keep the other picks and rebuild only the swapped game's slot.
-  const keep = S.slip.legs.filter(g=>g.id!==gameId);
-  const alt = buildSlip(matches(), {profile:S.profile, target:S.target, now:S.now, allowed:S.allowed, locked:keep, banned:[gameId]});
-  if (alt.error || alt.legs.length <= keep.length) return say('No replacement for that game in '+PROFILES[S.profile].label+'. Remove it instead.', true);
-  commit({...S.slip, legs:alt.legs}, 'Swapped the pick.');
-}
-function dropLeg(gameId){
-  const left = S.slip.legs.filter(g=>g.id!==gameId);
-  if (!left.length) return commit(null, 'Slip cleared.');
-  commit({...S.slip, legs:left}, 'Pick removed.');
-}
-function undo(){ if(!S.history.length) return; S.slip = S.history.pop(); writeHash(); render(); say('Undone.'); }
-
-function writeHash(){
-  if (!S.slip || !S.slip.legs.length) return history.replaceState(null,'',location.pathname+location.search);
-  const packed = [S.slip.day, S.slip.profile, S.slip.target, S.slip.legs.map(g=>g.id+':'+g.k+':'+g.i).join(',')].join('|');
-  history.replaceState(null,'','#'+packed);
-}
-function readHash(){
-  const raw = decodeURIComponent(location.hash.slice(1)); if (!raw) return;
-  const [day, profile, target, picks] = raw.split('|');
-  if (!DAYS[day] || !PROFILES[profile] || !picks) return;
-  const legs = picks.split(',').map(x=>{ const [id,k,i]=x.split(':'); const m=DAYS[day].find(g=>g.id===id); if(!m) return null; const ii=+i, q=removeMargin(m[k]); return {id, m, k, i:ii, c:q[ii]*100, od:m[k][ii], lb:MARKETS[k][ii], lg:m.lg}; }).filter(Boolean);
-  if (!legs.length) return;
-  S.day=day; S.profile=profile; S.target=+target; S.slip={legs, profile, target:+target, day};
-}
-
-// After a refresh, keep the slip's picks but use the newest prices; drop any pick whose game has gone.
-function reattach(){
-  if (!S.slip) return;
-  const ms = DAYS[S.slip.day] || [];
-  const legs = S.slip.legs.map(g=>{ const m = ms.find(x=>x.id===g.id); if(!m || !ok(m[g.k])) return null; const q=removeMargin(m[g.k]), i=g.i; return {id:m.id, m, k:g.k, i, c:q[i]*100, od:m[g.k][i], lb:MARKETS[g.k][i], lg:m.lg}; }).filter(Boolean);
-  if (!legs.length) { S.slip = null; return; }
-  S.slip = {...S.slip, legs};
-}
-function totals(){
-  const legs = S.slip ? S.slip.legs : [];
-  const odds = product(legs), ch = legs.reduce((t,g)=>t*(g.c/100),1);
-  const stake = +$('#stake').value || 0;
-  return {n:legs.length, odds, ch, ret: legs.length? stake*odds : 0, profit: legs.length? stake*odds-stake : 0};
-}
-const riskLabel = (ch, n) => !n ? 'No slip yet' : ch>=0.30 ? 'Cautious' : ch>=0.10 ? 'Balanced' : 'Long shot';
-
-// Tween the big number so changes feel alive; respects reduced motion.
-let shown = 0;
-function tweenOdds(to){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) { shown = to; $('#total').textContent = to ? to.toFixed(2) : '-'; return; }
-  const from = shown, t0 = performance.now(), dur = 380;
-  (function step(now){
-    const k = Math.min(1,(now-t0)/dur), v = from + (to-from)*(1-Math.pow(1-k,3));
-    $('#total').textContent = v ? v.toFixed(2) : '-';
-    if (k<1) requestAnimationFrame(step); else shown = to;
-  })(t0);
-}
-
-function renderSlip(){
-  const legs = S.slip ? S.slip.legs : [];
-  const t = totals();
-  tweenOdds(t.n ? t.odds : 0);
-  $('#risk').textContent = riskLabel(t.ch, t.n);
-  $('#chance').textContent = t.n ? pct(t.ch) : '-';
-  const C = 2*Math.PI*36;
-  $('#ringVal').setAttribute('stroke-dasharray', (t.ch*C).toFixed(1)+' '+C.toFixed(1));
-  $('#ring').setAttribute('aria-label', 'Combined chance '+(t.n?pct(t.ch):'not available'));
-  $('#ret').textContent = t.n ? money(t.ret) : '-';
-  $('#profit').textContent = t.n ? money(t.profit) : '-';
-  $('#boldWarn').hidden = !(S.slip && S.slip.profile==='bold');
-  const stake = +$('#stake').value || 0, limit = 5000;
-  $('#limitWarn').hidden = !(stake > limit);
-  $('#limitWarn').textContent = `Stake is above the ${money(limit)} daily limit shown on this page. Lower it to stay inside your own plan.`;
-  $('#legs').innerHTML = legs.length ? legs.map((g,idx)=>{
-    const m = g.m, closed = isLocked(m, S.now);
-    return `<div class="leg" style="animation-delay:${idx*60}ms">
-      <div class="leg-row">
-        <div><div class="leg-name">${m.h} v ${m.a}</div>
-          <div class="leg-meta">${g.lb} · ${g.lg} · ${m.d?'Tomorrow ':''}${fmt(m.kick)}${closed?' · <span class="closed">Closed</span>':''}</div></div>
-        <span class="leg-odds">${g.od.toFixed(2)}</span>
-      </div>
-      <div class="bar" title="Chance ${g.c.toFixed(1)}%"><i style="width:${Math.min(100,g.c).toFixed(1)}%"></i></div>
-      <div class="leg-tools">
-        <button type="button" class="mini" data-why="${g.id}">Why</button>
-        <button type="button" class="mini" data-swap="${g.id}" ${closed?'disabled':''}>Swap</button>
-        <button type="button" class="mini bad" data-drop="${g.id}" ${closed?'disabled':''}>Remove</button>
-      </div>
-      <div class="why">Chance from the market, margin removed: ${g.c.toFixed(1)}%. Bookmaker odds ${g.od.toFixed(2)}. Max two picks per league.</div>
-    </div>`;
-  }).join('') : '<div class="empty">No picks yet.<br>Choose a profile and target, then build.</div>';
-  document.querySelectorAll('[data-why]').forEach(b=>b.onclick=()=>b.closest('.leg').classList.toggle('open'));
-  $('#copy').disabled = !legs.length; $('#img').disabled = !legs.length; $('#link').disabled = !legs.length;
-  $('#undo').disabled = !S.history.length;
-  renderStress(legs);
-}
-function renderStress(legs){
-  const bars = $('#stressBars');
-  if (!legs.length){ bars.innerHTML=''; $('#stressTxt').textContent='Build a slip to see how it can land.'; return; }
-  const d = landDist(legs.map(g=>g.c/100)), n = legs.length;
-  const most = d.reduce((a,v,k)=> v>d[a]?k:a, 0), mx = Math.max(...d);
-  bars.innerHTML = d.map((v,k)=>`<i class="${k===most?'hit':''}" style="height:${Math.max(4,(v/mx)*100).toFixed(0)}%" title="${k} of ${n} land: ${pct(v)}"></i>`).join('');
-  $('#stressTxt').textContent = `All ${n} land: ${pct(d[n])}. None land: ${pct(d[0])}. Most likely: ${most} of ${n} land (${pct(d[most])}).`;
-}
-
-function renderControls(){
-  const pr = PROFILES[S.profile];
-  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.p===S.profile));
-  $('#note').textContent = pr.note;
-  if (!pr.targets.includes(S.target)) S.target = 2;
-  $('#targets').innerHTML = TARGETS.map(t=>{
-    const ok = pr.targets.includes(t);
-    return `<button type="button" data-t="${t}" aria-pressed="${t===S.target}" ${ok?'':'disabled'}>${t}</button>`;
-  }).join('');
-  document.querySelectorAll('[data-day]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.day===S.day));
-  document.querySelectorAll('#markets [data-m]').forEach(b=>b.setAttribute('aria-pressed', S.allowed.includes(b.dataset.m)));
-}
-function render(){ renderControls(); renderSlip(); }
-
-// ===== EVENTS =====
-document.addEventListener('click', e=>{
-  const p = e.target.closest('[data-p]'); if (p){ S.profile=p.dataset.p; render(); return say('Profile: '+PROFILES[S.profile].label+'.'); }
-  const t = e.target.closest('[data-t]'); if (t && !t.disabled){ S.target=+t.dataset.t; return render(); }
-  const d = e.target.closest('[data-day]'); if (d){ if(!S.loaded) return say('Still loading games…'); S.day=d.dataset.day; S.slip=null; S.history=[]; writeHash(); render(); return say('Showing '+S.day+'.'); }
-  const m = e.target.closest('#markets [data-m]'); if (m){
-    const v = m.dataset.m; const on = S.allowed.includes(v);
-    const next = on ? S.allowed.filter(x=>x!==v) : S.allowed.concat(v);
-    if (!next.length) return say('Keep at least one market on.', true);
-    S.allowed = next; render(); return say('Markets updated.');
-  }
-  const sw = e.target.closest('[data-swap]'); if (sw && !sw.disabled) return swapLeg(sw.dataset.swap);
-  const dr = e.target.closest('[data-drop]'); if (dr && !dr.disabled) return dropLeg(dr.dataset.drop);
-});
-$('#build').addEventListener('click', ()=>build());
-$('#shuffle').addEventListener('click', ()=>{ if(!S.slip) return build(); build({shuffle:true}); });
-$('#undo').addEventListener('click', undo);
-
-$('#stake').addEventListener('input', renderSlip);
-$('#minus').addEventListener('click', ()=>{ $('#stake').value = Math.max(0, (+$('#stake').value||0)-100); renderSlip(); });
-$('#plus').addEventListener('click', ()=>{ $('#stake').value = (+$('#stake').value||0)+100; renderSlip(); });
-$('#useGoal').addEventListener('click', ()=>{
-  const t = totals(), goal = +$('#goal').value || 0;
-  if (!t.n || t.odds <= 1) return say('Build a slip first, then enter the profit you want.', true);
-  $('#stake').value = Math.ceil(goal/(t.odds-1)/100)*100;
-  renderSlip(); say('Stake set so a win returns '+money(goal)+' profit.');
-});
-$('#copy').addEventListener('click', async ()=>{
-  const t = totals();
-  const txt = ['My ZurePick slip', ...S.slip.legs.map(g=>g.m.h+' v '+g.m.a+': '+g.lb+' @ '+g.od.toFixed(2)), 'Total odds '+t.odds.toFixed(2), 'Chance '+pct(t.ch), 'Stake '+money(+$('#stake').value)+', return '+money(t.ret)].join('\n');
-  try { await navigator.clipboard.writeText(txt); say('Slip copied.'); } catch { say('Copy blocked here. Select the text instead.', true); }
-});
-$('#link').addEventListener('click', async ()=>{
-  writeHash();
-  try { await navigator.clipboard.writeText(location.href); say('Share link copied. Anyone who opens it sees this slip.'); }
-  catch { say('Copy blocked here. The link is in the address bar.', true); }
-});
-$('#img').addEventListener('click', ()=>{
-  const t = totals(), c = document.createElement('canvas'); c.width=800; c.height=200+S.slip.legs.length*56;
-  const g = c.getContext('2d');
-  g.fillStyle='#0a0f0c'; g.fillRect(0,0,c.width,c.height);
-  g.fillStyle='#58edab'; g.font='bold 34px sans-serif'; g.fillText('ZurePick slip', 40, 62);
-  S.slip.legs.forEach((p,i)=>{ const y=130+i*56; g.fillStyle='#eef6f1'; g.font='24px sans-serif'; g.fillText(p.m.h+' v '+p.m.a, 40, y); g.fillStyle='#8fa298'; g.fillText(p.lb+'  @ '+p.od.toFixed(2), 40, y+26); });
-  g.fillStyle='#eef6f1'; g.font='bold 30px sans-serif';
-  g.fillText('Total odds '+t.odds.toFixed(2)+'   Chance '+pct(t.ch), 40, c.height-64);
-  g.fillStyle='#8fa298'; g.font='18px sans-serif'; g.fillText('18+ · estimates, not guarantees · zurepick.com', 40, c.height-26);
-  c.toBlob(blob=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='zurepick-slip.png'; a.click(); say('Slip image saved.'); });
-});
-
-function paintClock(){ S.now = nowMinutes(); $('#clockTxt').textContent = fmt(S.now); }
-function paintDayCounts(){
-  document.querySelectorAll('[data-day]').forEach(b=>{ const n = DAYS[b.dataset.day].length; b.textContent = (b.dataset.day==='today'?'Today':b.dataset.day==='tomorrow'?'Tomorrow':'Mixed') + ' · ' + n; });
-}
-async function boot(){
-  say('Loading today\'s games…');
-  const {t, m} = await refreshData();
-  paintClock(); paintDayCounts(); S.loaded = true;
-  readHash();
-  if (!t.length && !m.length) say('No games with prices yet. Prices usually appear a day or two before kick-off.', true);
-  render();
-  if (t.length || m.length) say('Ready. Pick a profile and target, then build.');
-  setInterval(async ()=>{ paintClock(); await refreshData(); reattach(); paintDayCounts(); render(); }, 60000);
-}
-boot();
-</script>
-</body>
-</html>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.bt[open],details.mm[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>
+<script type="module" src="ticker.js?v=908e6464242d5484"></script></body></html>
