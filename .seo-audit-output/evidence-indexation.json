@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 167,
+  "considered": 169,
   "indexed": [
     "prediction-real-sociedad-vs-real-madrid-2026-12-02.html",
     "prediction-bournemouth-vs-brighton-and-hove-albion-2026-12-02.html",
@@ -61,15 +61,15 @@
     "prediction-besiktas-jk-vs-galatasaray-2026-11-30.html",
     "prediction-krc-genk-vs-lommel-sk-2026-12-27.html",
     "prediction-dundee-fc-vs-celtic-2026-12-02.html",
-    "prediction-heart-of-midlothian-vs-hibernian-2026-12-27.html",
     "prediction-mansfield-town-vs-leyton-orient-2026-12-22.html",
     "prediction-kv-kortrijk-vs-cercle-brugge-2026-12-26.html",
     "prediction-leicester-city-vs-afc-wimbledon-2026-12-26.html",
-    "prediction-club-africain-vs-cs-hammam-lif-2026-12-27.html",
     "prediction-cd-toluca-vs-cruz-azul-2026-12-03.html",
     "prediction-kv-mechelen-vs-sv-zulte-waregem-2026-12-27.html",
     "prediction-ca-bizertin-vs-ps-sakiet-eddaier-2026-12-25.html",
+    "prediction-club-africain-vs-cs-hammam-lif-2026-12-27.html",
     "prediction-peterborough-united-vs-wycombe-wanderers-2026-12-26.html",
+    "prediction-heart-of-midlothian-vs-hibernian-2026-12-27.html",
     "prediction-wydad-sportive-temara-vs-ittihad-tanger-2026-12-27.html",
     "prediction-huddersfield-town-vs-blackpool-2026-12-26.html",
     "prediction-notts-county-vs-cambridge-united-2026-12-26.html",
@@ -106,8 +106,8 @@
     "prediction-cesena-vs-pisa-2026-12-27.html"
   ],
   "skipped": {
-    "depth": 14,
-    "evidence": 24,
-    "leagueIndexable": 58
+    "depth": 15,
+    "evidence": 25,
+    "leagueIndexable": 60
   }
 }
