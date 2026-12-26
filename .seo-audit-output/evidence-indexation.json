@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 186,
+  "considered": 174,
   "indexed": [
     "prediction-real-sociedad-vs-real-madrid-2026-12-02.html",
     "prediction-bournemouth-vs-brighton-and-hove-albion-2026-12-02.html",
@@ -32,7 +32,6 @@
     "prediction-santos-vs-botafogo-2026-12-03.html",
     "prediction-hull-city-vs-nottingham-forest-2026-12-02.html",
     "prediction-hull-city-vs-liverpool-fc-2026-12-26.html",
-    "prediction-sporting-cp-vs-estoril-praia-2026-12-22.html",
     "prediction-coventry-city-vs-chelsea-2026-12-27.html",
     "prediction-wolverhampton-vs-swansea-city-2026-12-26.html",
     "prediction-lincoln-city-vs-west-bromwich-albion-2026-12-26.html",
@@ -43,7 +42,6 @@
     "prediction-everton-vs-sunderland-2026-12-26.html",
     "prediction-casa-pia-vs-sporting-braga-2026-11-30.html",
     "prediction-wiliete-sc-vs-atletico-petroleos-de-luanda-2026-12-23.html",
-    "prediction-esperance-sportive-de-tunis-vs-es-zarzis-2026-12-22.html",
     "prediction-atletico-nacional-vs-independiente-santa-fe-2026-12-03.html",
     "prediction-maghreb-fes-vs-moghreb-atletico-tetuan-2026-12-23.html",
     "prediction-moghreb-atletico-tetuan-vs-as-far-rabat-2026-12-26.html",
@@ -58,7 +56,6 @@
     "prediction-new-england-revolution-vs-philadelphia-union-2026-12-03.html",
     "prediction-standard-liege-vs-royale-union-saint-gilloise-2026-12-26.html",
     "prediction-union-touarga-sport-vs-renaissance-zemamra-2026-12-26.html",
-    "prediction-sporting-braga-vs-academico-viseu-fc-2026-12-22.html",
     "prediction-st-louis-city-vs-los-angeles-fc-2026-12-03.html",
     "prediction-club-brugge-kv-vs-rc-sporting-charleroi-2026-12-26.html",
     "prediction-besiktas-jk-vs-galatasaray-2026-11-30.html",
@@ -81,7 +78,6 @@
     "prediction-luton-town-vs-bromley-2026-12-26.html",
     "prediction-codm-meknes-vs-maghreb-fes-2026-12-26.html",
     "prediction-rsc-anderlecht-vs-sint-truidense-vv-2026-12-27.html",
-    "prediction-mansfield-town-vs-leyton-orient-2026-12-22.html",
     "prediction-oud-heverlee-leuven-vs-kvc-westerlo-2026-12-26.html",
     "prediction-mansfield-town-vs-barnsley-2026-12-26.html",
     "prediction-doncaster-rovers-vs-wigan-athletic-2026-12-26.html",
@@ -110,8 +106,8 @@
     "prediction-catanzaro-vs-empoli-2026-12-27.html"
   ],
   "skipped": {
-    "depth": 16,
-    "evidence": 28,
-    "leagueIndexable": 73
+    "leagueIndexable": 65,
+    "depth": 13,
+    "evidence": 23
   }
 }
