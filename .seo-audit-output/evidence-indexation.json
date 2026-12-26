@@ -196,6 +196,7 @@
     "prediction-fc-bayern-munchen-vs-sc-paderborn-07-2026-12-04.html",
     "prediction-brighton-and-hove-albion-vs-ipswich-town-2026-12-20.html",
     "prediction-angers-vs-rc-strasbourg-2026-12-12.html",
+    "prediction-hull-city-vs-nottingham-forest-2026-12-02.html",
     "prediction-birmingham-city-vs-west-ham-united-2026-12-19.html",
     "prediction-ipswich-town-vs-brentford-2026-12-26.html",
     "prediction-liverpool-fc-vs-fc-porto-2026-12-09.html",
@@ -247,7 +248,6 @@
     "prediction-bournemouth-vs-hull-city-2026-12-05.html",
     "prediction-cardiff-city-vs-lincoln-city-2026-12-05.html",
     "prediction-frosinone-vs-lazio-2026-12-18.html",
-    "prediction-hull-city-vs-nottingham-forest-2026-12-02.html",
     "prediction-frosinone-vs-inter-2026-12-05.html",
     "prediction-lincoln-city-vs-norwich-city-2026-12-13.html",
     "prediction-sporting-cp-vs-estoril-praia-2026-12-22.html",
@@ -383,6 +383,7 @@
     "prediction-fc-luanda-vs-fc-bravos-do-maquis-2026-12-18.html",
     "prediction-nec-nijmegen-vs-ado-den-haag-2026-12-20.html",
     "prediction-real-racing-club-vs-deportivo-de-a-coruna-2026-12-05.html",
+    "prediction-kilmarnock-vs-rangers-2026-12-26.html",
     "prediction-olympique-de-marseille-vs-celta-vigo-2026-12-10.html",
     "prediction-salford-city-vs-grimsby-town-2026-12-26.html",
     "prediction-standard-liege-vs-royale-union-saint-gilloise-2026-12-26.html",
@@ -405,8 +406,7 @@
     "prediction-club-africain-vs-cs-hammam-lif-2026-12-27.html",
     "prediction-fleetwood-town-vs-crewe-alexandra-2026-12-26.html",
     "prediction-fc-lugano-vs-sint-truidense-vv-2026-12-17.html",
-    "prediction-universitatea-craiova-vs-fc-k-benhavn-2026-12-17.html",
-    "prediction-club-brugge-kv-vs-kvc-westerlo-2026-12-13.html"
+    "prediction-universitatea-craiova-vs-fc-k-benhavn-2026-12-17.html"
   ],
   "skipped": {
     "depth": 12,
