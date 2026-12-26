@@ -92,8 +92,9 @@ export async function collect({ dataDir = path.resolve(env('DATA_DIR', path.join
     const m = day.matches.find((x) => String(x.bid) === String(e.id) || x.id === 'bsd:' + e.id) || day.matches.find((x) => Math.abs(Date.parse(x.d) - t) < 3 * 36e5 && sameTeam(x.h, e.home_team) && sameTeam(x.a, e.away_team));
     if (m) { m.bid = e.id; if (m.hid == null) m.hid = tid(e, 'home'); if (m.aid == null) m.aid = tid(e, 'away'); if (advance(m, e)) moved++; } else { day.matches.push(toMatch(e, L)); fresh++; }
   }
-  // Odds: one call per game, soonest kick-offs first. Far-away games have no prices yet, so they are retried every 4 hours (every 30 minutes close to kick-off).
-  const cand = Object.values(days).flatMap((d) => d.matches).filter((m) => m.bid && !FINAL.includes(m.st) && Date.parse(m.d) > now - 3 * 36e5 && Date.parse(m.d) < now + 72 * 36e5 && (!m.oa || now - m.oa > (Date.parse(m.d) - now < 3 * 36e5 ? 30 * 6e4 : 4 * 36e5)))
+  // Odds: only for games that have NOT kicked off, so the stored price is always the pre-match price.
+  // One call per game, soonest kick-offs first. Far-away games have no prices yet, so they are retried every 4 hours (every 30 minutes close to kick-off).
+  const cand = Object.values(days).flatMap((d) => d.matches).filter((m) => m.bid && rank(m.st) === 0 && Date.parse(m.d) > now && Date.parse(m.d) < now + 72 * 36e5 && (!m.oa || now - m.oa > (Date.parse(m.d) - now < 3 * 36e5 ? 30 * 6e4 : 4 * 36e5)))
     .sort((a, b) => (a.li >= 100000) - (b.li >= 100000) || Date.parse(a.d) - Date.parse(b.d)).slice(0, maxOdds); // big leagues first, then soonest
   let filled = 0;
   for (const m of cand) {
