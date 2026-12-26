@@ -2202,3 +2202,13 @@ html body .cbx.tk:not(#_):not(#_):not(#_):not(#_) :is(b,span,small,time,p){color
 html body .cbx.tk:not(#_):not(#_):not(#_):not(#_) :is(.cb,.tg),html body .cbx.tk:not(#_):not(#_):not(#_):not(#_) :is(.cb,.tg) span{background-color:transparent;color:#fff!important}
 html body .cbx.tk:not(#_):not(#_):not(#_):not(#_) :is(.cb,.tg){background:#15803d!important}
 html body .slipsw a[aria-current]:not(#_):not(#_):not(#_):not(#_){background:#0369a1!important;border-color:#0369a1!important;color:#fff!important}
+
+/* ==== Fixes 26 Dec: no result stamp, readable dark text, cards stay light on tap ==== */
+html body article.row:not(#_):not(#_):not(#_)::after{content:none!important;display:none!important}
+html[data-theme=dark] body :is(.prose p,.prose li,.mx-story p,.mx-story li,.mx-story b,.mx-story strong,.ocard-bio,.faq-i p):not(#_):not(#_):not(#_):not(#_){color:#c3ccd4!important}
+html[data-theme] body article.row:is(.win,.loss):is(:hover,:active,:focus,:focus-within):not(#_):not(#_):not(#_):not(#_){background:var(--card)!important}
+html[data-theme=light] body article.row:is(.win,.loss):not(#_):not(#_):not(#_):not(#_) :is(.sc,.score,[class*=score]){color:var(--ink)!important}
+html[data-theme=dark] body :is(.mx-ring b,.mx-ring small,.mx-ring span,.mmh span,.row .tm b+b,.row .tm a):not(#_):not(#_):not(#_):not(#_){color:#c3ccd4!important}
+html[data-theme=dark] body .mx-ring b:not(#_):not(#_):not(#_):not(#_):not(#_){color:#fff!important}
+html[data-theme=dark] body .hl:is(td):not(#_):not(#_):not(#_):not(#_),html[data-theme=dark] body .hl td:not(#_):not(#_):not(#_):not(#_){color:#4ade80!important}
+html[data-theme] body .rc-lg em:not(#_):not(#_):not(#_):not(#_){color:#17202a!important}
