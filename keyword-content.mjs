@@ -87,12 +87,8 @@ KW['pick-of-the-day.html'] = { s: [
 
 // ============ SLIPS ============
 KW['2-odds-predictions.html'] = { s: [
-  ['2 odds daily predictions: how the slip is built',
-   'A 2 odds slip aims for a total price of about 2.00, which means doubling your stake if it lands. We get there by choosing the fewest games that can reach 2.00 with the best combined chance, so you usually see two legs, sometimes three. Each leg is a market the odds rate as likely, and the combined chance is shown next to the price so you can see what you are really backing.',
+  ['Sure 2 odds today: what the arithmetic says',
    'Searching for “sure 2 odds today” will turn up a lot of promises. Here is the arithmetic instead: two 70% picks land together about 49% of the time. That is roughly a coin flip, which is exactly what 2.00 odds should be. Anyone offering a guaranteed double is offering you something the maths does not allow.'],
-  ['Free 2 odds rollover tips: be careful with rollovers',
-   'A rollover means taking the whole return from one 2 odds win and staking it on the next day’s slip. It is exciting and it is dangerous. Start with 10 and win five days running and you reach 320. But the chance of five straight winning days at 49% each is under 3%. One loss on day four and you are back to nothing.',
-   'If you like the idea, treat the rollover as entertainment with money you can lose, never as a plan. A calmer alternative is a fixed stake each day and a rule to stop after a loss.'],
   ['Safe 2 odds accumulator today',
    'Nothing is safe, but some builds are safer than others. Two games from different leagues, each priced near 1.40, have less hidden correlation than two games in the same league on the same night. Avoid adding a third or fourth leg just to push the price up. Every extra leg is one more way to lose. You can check the sums on the <a href="accumulator-calculator.html">accumulator calculator</a>.']
 ], faq: [
@@ -370,11 +366,21 @@ export const NEW_GUIDES = [
 
 // ============ HOOK used by build-pages.mjs ============
 // Appends the keyword section + extra FAQs to an INDEXED page. Noindex pages (match pages, dated archives, non-top team pages) are never touched.
+// Only these copy pages get their keyword sections back. Other pages are left as they are until the redesign is reviewed.
+const RESTORE_SECTIONS = ['2-odds-predictions.html', '3-odds-predictions.html'];
+
 export function applyKeywordContent(file, o) {
   const k = KW[file], t = TITLES[file], r = REL[file];
   if (o.noindex || (!k && !t && !r)) return o;
   const out = { ...o };
   if (k?.s && !o.copy) out.body = (o.body || '') + render(k.s);
+  // Copy pages (slips, markets) keep their own text, but keyword sections they lack are still added.
+  // A section is skipped when its heading already appears in the page, so nothing is duplicated.
+  if (k?.s && o.copy) {
+    const have = (o.body || '').toLowerCase();
+    const missing = k.s.filter(([h]) => !have.includes(String(h).toLowerCase()));
+    if (missing.length) out.body = (o.body || '') + render(missing);
+  }
   if (r) out.body = (out.body || o.body || '') + `<p class="rel"><b>Related reading:</b> ${r.map(([h, l]) => `<a href="${h}">${l}</a>`).join(' · ')}</p>`;
   if (k?.faq && !o.copy) {
     const seen = new Set((o.faq || []).map(([q]) => String(q).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));

@@ -99,6 +99,21 @@ function recentFormProfile(team, games) {
   return { team, rows, n: rows.length, wins, draws, losses, gf, ga, points, cleanSheets, scored, over25, ppg: points / rows.length };
 }
 
+// How the market favourite (1X2) has done in our tracked matches for these teams and this league, before kick-off.
+function recordBox({ m, done = [] }) {
+  const t = Date.parse(m.d);
+  const past = done.filter((x) => Date.parse(x.d) < t && pick(x, 'o'));
+  const row = (label, list, min) => {
+    if (list.length < min) return '';
+    const w = list.filter((x) => won(x, 'o', pick(x, 'o'))).length;
+    return `<tr><td>${esc(label)}</td><td>${w} of ${list.length}</td><td>${Math.round((w / list.length) * 100)}%</td></tr>`;
+  };
+  const team = (n) => past.filter((x) => teamKey(x.h) === teamKey(n) || teamKey(x.a) === teamKey(n));
+  const rows = row(`${m.h} games`, team(m.h), 3) + row(`${m.a} games`, team(m.a), 3) + row(`All ${m.lg || 'league'} games`, past.filter((x) => x.li === m.li), 10);
+  if (!rows) return '';
+  return `<section class="mx-card" id="record"><h2>Our record here</h2><p>How often the match result favourite in the odds won, in games we tracked before this one. A small count tells you little.</p><div class="sc"><table><thead><tr><th>Games</th><th>Won</th><th>Rate</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
 export function renderMatch(c) {
   const { m, L, hr, ar, H, SITE, file, D } = c, h = m.h, a = m.a, M = c.M, st = c.state; // st: pre | live | post
   const t = D.t, ps = c.ps, p1 = pick(m, 'o');
@@ -124,7 +139,8 @@ export function renderMatch(c) {
     ['Games with 3+ goals', `${fhProfile.over25}/${fhProfile.n}`, `${faProfile.over25}/${faProfile.n}`],
   ].map(([label, hv, av]) => `<tr><td>${label}</td><td>${hv}</td><td>${av}</td></tr>`).join('')}</tbody></table></div><p>${fhProfile.ppg > faProfile.ppg ? `${esc(h)} collected more points per game in this sample (${fhProfile.ppg.toFixed(2)} against ${faProfile.ppg.toFixed(2)}).` : faProfile.ppg > fhProfile.ppg ? `${esc(a)} collected more points per game in this sample (${faProfile.ppg.toFixed(2)} against ${fhProfile.ppg.toFixed(2)}).` : `Both clubs averaged the same points per game in this sample (${fhProfile.ppg.toFixed(2)}).`} ${fhProfile.gf - fhProfile.ga > faProfile.gf - faProfile.ga ? `${esc(h)} also had the stronger goal difference across those games.` : faProfile.gf - faProfile.ga > fhProfile.gf - fhProfile.ga ? `${esc(a)} also had the stronger goal difference across those games.` : 'Their goal differences were level across those games.'}</p><p class="mut">Sample sizes: ${fhProfile.n} for ${esc(h)} and ${faProfile.n} for ${esc(a)}. Results are drawn from ZurePick’s stored match records; missing games are not treated as defeats.</p></section>` : '';
   mod.h2h = renderH2H({ h, a, H, tlink: c.tlink });
-  mod.context = renderTeamContext({ m, h, a, L, now: m.d });
+  mod.context = renderTeamContext({ m, h, a, L, now: m.d, standings: !mod.table });
+  mod.record = recordBox(c);
   mod.movement = renderOddsMovement({ m, h, a });
   mod.news = renderTeamNews({ h, a, kickoff: m.d });
   mod.goals = M.o25 != null || M.bt != null ? `<section class="mx-card" id="goals"><h2>Goals</h2><div class="mx-gauges">${[['Over 1.5', M.o15], ['Over 2.5', M.o25], ['Both score', M.bt]].filter(([, v]) => v != null).map(([l, v]) => `<div class="mx-g"><i style="${ringStyle(v)}"><b>${v}%</b></i><span>${l}</span></div>`).join('')}</div>${M.eh != null ? `<p>Season numbers suggest about ${f1(M.eh + M.ea)} goals. ${M.eh + M.ea >= 2.8 ? 'That leans towards a game with goals.' : M.eh + M.ea <= 2.2 ? 'That leans towards a tight game.' : 'That is a middling total.'}</p>` : ''}</section>` : '';
@@ -171,7 +187,7 @@ export function renderMatch(c) {
   const nav = `<nav class="mx-jump" aria-label="Jump to">${jump.map(([id, l]) => `<a href="#${id}">${l}</a>`).join('')}</nav>`;
   const share = `<section class="mx-card"><h2>Share this ${st == 'post' ? 'report' : 'preview'}</h2><p><a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(h + ' vs ' + a + (st == 'post' ? ' ' + m.sc[0] + '-' + m.sc[1] : ' prediction') + ' ' + SITE + '/' + file)}" target="_blank" rel="noopener">WhatsApp</a> <a class="btn alt" href="https://t.me/share/url?url=${encodeURIComponent(SITE + '/' + file)}" target="_blank" rel="noopener">Telegram</a></p></section>`;
   const more = `<section class="mx-card"><h2>More on this game</h2><p>${L.slug ? `All <a href="${L.slug}-predictions.html">${esc(L.name)} predictions</a> · ` : ''}${c.tlink(h)} · ${c.tlink(a)} · ${c.sibs && c.sibs.length ? ' · Also around this date: ' + c.sibs.map((s) => `<a href="${s.file}">${esc(s.h)} v ${esc(s.a)}</a>`).join(' · ') + ' · ' : ' · '}<a href="ai-betting-assistant.html">AI slip builder</a> · <a href="how-to-read-football-odds.html">How to read the odds</a></p></section>`;
-  const rest = [st == 'post' ? '' : picksList, mod.context || '', mod.news || '', ...order.filter((k) => k != 'form' && k != 'h2h').map((k) => mod[k]), st == 'post' ? picksList : mod.change].join('');
+  const rest = [st == 'post' ? '' : picksList, mod.record, mod.context || '', mod.news || '', ...order.filter((k) => k != 'form' && k != 'h2h').map((k) => mod[k]), st == 'post' ? picksList : mod.change].join('');
   const past = mod.h2h || '<section class="mx-card" id="h2h"><h2>Past meetings</h2><p>We have no earlier meeting between these two in our records.</p></section>';
   const markets = `<section class="mx-card" id="markets"><h2>Other markets</h2><div class="tiles">${[['1x2', 'Win or draw'], ['over-2-5-goals', 'Goals'], ['under-2-5-goals', 'Under goals'], ['btts', 'Both score'], ['double-chance', 'Double chance'], ['jackpot', 'Jackpot']].map(([f, t]) => `<a href="${f}-predictions.html">${t}</a>`).join('')}</div></section>`;
   const body = `<div class="mx pv">${verdict}${live}${st == 'post' ? report : ''}${story}${mod.form || ''}${past}${markets}${more}<details class="allnum"><summary>All the numbers for this game</summary>${rest}</details>${share}</div>`;

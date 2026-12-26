@@ -50,8 +50,8 @@ export function homeCopy({ day, banker, r60, r70 }) {
 export function tomorrowCopy({ day, longDay }) {
   return {
     copy: true,
-    title: `Football Predictions Tomorrow, ${day}: Free Tips`,
-    desc: 'Football predictions tomorrow, ready tonight. Get early match tips and odds, shape your acca and stay ahead of kick-off. Free on ZurePick.',
+    title: `Tomorrow Football Predictions, ${day}: Free Tips & Odds`,
+    desc: 'Free football tips for tomorrow: match predictions, odds and the chance behind each pick. See tomorrow’s games early on ZurePick. No sign-up.',
     h1: 'Football predictions <em>tomorrow</em>',
     lead: `Get ahead of ${longDay}. Our early calls are in, so study the card tonight, shortlist your games and return before kick-off for the final prices.`,
     body: prose(

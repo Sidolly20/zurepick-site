@@ -73,15 +73,15 @@ function fixturesHtml(team, list) {
   return `<p><b>Next for ${esc(team)}:</b></p><ul>${list.map((x) => `<li>${esc(x.h)} v ${esc(x.a)}, ${when(x.d)}${x.lg ? `, ${esc(x.lg)}` : ''}</li>`).join('')}</ul>`;
 }
 
-export function renderTeamContext({ m, h, a, L, now }) {
+export function renderTeamContext({ m, h, a, L, now, standings = true }) {
   const parts = [];
   const table = findTable(L, h, a);
-  if (table) parts.push(standingsHtml(table, h, a));
+  if (table && standings) parts.push(standingsHtml(table, h, a));
   const kickoff = m?.d || now;
   const nh = kickoff ? nextFixtures(h, kickoff) : [], na = kickoff ? nextFixtures(a, kickoff) : [];
   if (nh.length || na.length) {
     parts.push(`<h3>What comes next</h3>${fixturesHtml(h, nh)}${fixturesHtml(a, na)}`);
   }
   if (!parts.filter(Boolean).length) return '';
-  return `<section class="mx-card" id="context"><h2>Where the two sides stand</h2>${parts.filter(Boolean).join('')}</section>`;
+  return `<section class="mx-card" id="context"><h2>${table && standings ? 'Where the two sides stand' : 'Fixtures ahead'}</h2>${parts.filter(Boolean).join('')}</section>`;
 }

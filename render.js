@@ -71,7 +71,7 @@ const tlink = (n) => { const h = teamHref(n); return h ? `<a class="tl" href="${
 export let PREVIEWS = {}; export const setPreviews = (p) => { PREVIEWS = p || {}; };
 const hue = (n) => { let h = 0; for (const c of teamKey(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 // Every team gets a badge: the real crest when we have one, otherwise a coloured monogram (same colour for the same team every time).
-const badge = (m, name) => { const id = name === m.h ? m.hid : name === m.a ? m.aid : null, c = CRESTS[teamKey(name)] || (id ? 'https://sports.bzzoiro.com/img/team/' + id + '/' : ''), H = hue(name); return c ? `<img class="bd" src="${esc(c)}" alt="${esc(name)} badge" width="18" height="18" loading="lazy" referrerpolicy="no-referrer" onerror="var i=document.createElement('i');i.className='bd mn';i.style.setProperty('--h','${H}');i.textContent='${esc(mono(name))}';this.replaceWith(i)">` : `<i class="bd mn" style="--h:${H}">${esc(mono(name))}</i>`; };
+export const badge = (m, name) => { const id = name === m.h ? m.hid : name === m.a ? m.aid : null, c = CRESTS[teamKey(name)] || (id ? 'https://sports.bzzoiro.com/img/team/' + id + '/' : ''), H = hue(name); return c ? `<img class="bd" src="${esc(c)}" alt="${esc(name)} badge" width="18" height="18" loading="lazy" referrerpolicy="no-referrer" onerror="var i=document.createElement('i');i.className='bd mn';i.style.setProperty('--h','${H}');i.textContent='${esc(mono(name))}';this.replaceWith(i)">` : `<i class="bd mn" style="--h:${H}">${esc(mono(name))}</i>`; };
 const dcFrom = (o) => [1 / (1 / o[0] + 1 / o[1]), 1 / (1 / o[0] + 1 / o[2]), 1 / (1 / o[1] + 1 / o[2])];
 // One short line under the pick while the game is live: how far the pick is from winning.
 function liveHint(m, k, pk, st) {
@@ -414,3 +414,6 @@ export function liveHtml(ms, now = Date.now()) {
     + seg('live-soon', soon.length || !later.length ? 'Kicking off in the next 4 hours' : 'Later today', soon.length || !later.length ? 'Not started yet, with our published picks and their chance.' : 'Nothing starts in the next 4 hours, so here are the next games on the list.', soon.length ? soon : later, 'Nothing is lined up in the next 4 hours.')
     + seg('live-done', 'Finished recently', `Final scores from the last day${pickN ? `, with every published pick graded: ${wonN} of ${pickN} won so far` : ''}. A game still waiting for its final score shows “Awaiting result”.`, fin, 'No games have finished yet.', 'fn');
 }
+
+// Badge for a heading (team page): just the crest, larger, with the team name as alt text.
+export const teamBadge = (name) => { const c = CRESTS[teamKey(name)] || ''; return c ? `<img class=\"bd hb\" src=\"${esc(c)}\" alt=\"${esc(name)} badge\" width=\"36\" height=\"36\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.replaceWith(Object.assign(document.createElement('i'),{className:'bd mn',textContent:'${esc(mono(name))}'}))\">` : `<i class=\"bd mn\" style=\"--h:${hue(name)}\">${esc(mono(name))}</i>`; };
