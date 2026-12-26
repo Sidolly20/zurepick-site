@@ -1,7 +1,7 @@
 // Match page engine. One page = one angle. The angle (the most newsworthy fact in the data) decides the headline,
 // the opening story and the order of the modules. After full time the page becomes a match report that checks
 // the pre-match call against what happened. Everything is plain HTML so Google can index it.
-import { MK, MIN, pick, won, settled, esc } from './render.js';
+import { MK, MIN, pick, won, settled, esc, badge } from './render.js';
 import { teamKey } from './teams.js';
 import { renderGoalModel } from './goal-model.mjs';
 import { renderEvidence } from './match-evidence.mjs';
@@ -117,7 +117,7 @@ function recordBox({ m, done = [] }) {
 export function renderMatch(c) {
   const { m, L, hr, ar, H, SITE, file, D } = c, h = m.h, a = m.a, M = c.M, st = c.state; // st: pre | live | post
   const t = D.t, ps = c.ps, p1 = pick(m, 'o');
-  const form = (team, f) => `<div class="mx-frm"><b>${esc(team)}</b><span class="mx-chips">${f.length ? f.slice(0, 5).reverse().map((x) => `<i class="fm ${x.r}"${x.s ? ` title="${esc(x.s + ' ' + (x.ha == 'H' ? 'v' : 'at') + ' ' + x.opp)}"` : ''}>${x.r}</i>`).join('') : '<small class="mut">nothing tracked yet</small>'}</span>${f.some((x) => x.s) ? `<small class="mut">${f.filter((x) => x.s).slice(0, 3).map((x) => `${x.s} ${x.ha == 'H' ? 'v' : 'at'} ${esc(x.opp)}`).join(' · ')}</small>` : ''}</div>`;
+  const form = (team, f) => `<div class="mx-frm"><b>${badge(m, team)}${esc(team)}</b><span class="mx-chips">${f.length ? f.slice(0, 5).reverse().map((x) => `<i class="fm ${x.r}"${x.s ? ` title="${esc(x.s + ' ' + (x.ha == 'H' ? 'v' : 'at') + ' ' + x.opp)}"` : ''}>${x.r}</i>`).join('') : '<small class="mut">nothing tracked yet</small>'}</span>${f.some((x) => x.s) ? `<small class="mut">${f.filter((x) => x.s).slice(0, 3).map((x) => `${x.s} ${x.ha == 'H' ? 'v' : 'at'} ${esc(x.opp)}`).join(' · ')}</small>` : ''}</div>`;
   const mod = {};
   const stripe = (pct, cls) => `<span class="${cls}" style="width:${Math.max(pct, 3)}%">${pct}%</span>`;
   mod.prob = `<section class="mx-card" id="odds"><h2>What the market thinks</h2><div class="mx-pbar" role="img" aria-label="Win probabilities">${stripe(M.ph, 'ph')}${stripe(M.pd, 'pd')}${stripe(M.pa, 'pa')}</div><div class="mx-pl"><span>${esc(h)}</span><span>Draw</span><span>${esc(a)}</span></div>` +
@@ -126,7 +126,7 @@ export function renderMatch(c) {
     const hp = hr.pts / hr.p, ap = ar.pts / ar.p, hgf = hr.gf / hr.p, agf = ar.gf / ar.p, hga = hr.ga / hr.p, aga = ar.ga / ar.p;
     const R = [['League position', hr.pos, ar.pos, true, ord(hr.pos), ord(ar.pos)], ['Points per game', hp, ap, false, hp.toFixed(2), ap.toFixed(2)], ['Record W-D-L', 0, 0, null, `${hr.w}-${hr.d}-${hr.l}`, `${ar.w}-${ar.d}-${ar.l}`], ['Scored per game', hgf, agf, false, f1(hgf), f1(agf)], ['Conceded per game', hga, aga, true, f1(hga), f1(aga)], ['Goal difference', hr.gd, ar.gd, false, sgn(hr.gd), sgn(ar.gd)]];
     const cell = (v, o, low, x) => `<td${low === null || v === o ? '' : (low ? v < o : v > o) ? ' class="bt"' : ''}>${x}</td>`;
-    return `<section class="mx-card" id="table"><h2>${esc(h)} and ${esc(a)} side by side</h2><div class="sc"><table class="cmp"><thead><tr><th>${esc(h)}</th><th></th><th>${esc(a)}</th></tr></thead><tbody>${R.map(([l, hv, av, low, ht, at]) => `<tr>${cell(hv, av, low, ht)}<td class="lb">${l}</td>${cell(av, hv, low, at)}</tr>`).join('')}</tbody></table></div>${M.eh != null ? `<p>Blending how often each side scores with how often the other concedes gives roughly <b>${f1(M.eh)}</b> goals for ${esc(h)} and <b>${f1(M.ea)}</b> for ${esc(a)}, about ${f1(M.eh + M.ea)} in total.</p>` : ''}<p class="mut">${c.tableNote}</p></section>`;
+    return `<section class="mx-card" id="table"><h2>${esc(h)} and ${esc(a)} side by side</h2><div class="sc"><table class="cmp"><thead><tr><th>${badge(m, h)}${esc(h)}</th><th></th><th>${badge(m, a)}${esc(a)}</th></tr></thead><tbody>${R.map(([l, hv, av, low, ht, at]) => `<tr>${cell(hv, av, low, ht)}<td class="lb">${l}</td>${cell(av, hv, low, at)}</tr>`).join('')}</tbody></table></div>${M.eh != null ? `<p>Blending how often each side scores with how often the other concedes gives roughly <b>${f1(M.eh)}</b> goals for ${esc(h)} and <b>${f1(M.ea)}</b> for ${esc(a)}, about ${f1(M.eh + M.ea)} in total.</p>` : ''}<p class="mut">${c.tableNote}</p></section>`;
   })() : '';
   mod.form = `<section class="mx-card" id="form"><h2>Recent form</h2>${form(h, c.formH)}${form(a, c.formA)}<p class="mut">Latest result on the right. Form comes from finished games in our daily records${c.fbH ? ' and the league’s own form guide' : ''}.</p></section>`;
   const fhProfile = recentFormProfile(h, c.formH), faProfile = recentFormProfile(a, c.formA);
@@ -190,6 +190,6 @@ export function renderMatch(c) {
   const rest = [st == 'post' ? '' : picksList, mod.record, mod.context || '', mod.news || '', ...order.filter((k) => k != 'form' && k != 'h2h').map((k) => mod[k]), st == 'post' ? picksList : mod.change].join('');
   const past = mod.h2h || '<section class="mx-card" id="h2h"><h2>Past meetings</h2><p>We have no earlier meeting between these two in our records.</p></section>';
   const markets = `<section class="mx-card" id="markets"><h2>Other markets</h2><div class="tiles">${[['1x2', 'Win or draw'], ['over-2-5-goals', 'Goals'], ['under-2-5-goals', 'Under goals'], ['btts', 'Both score'], ['double-chance', 'Double chance'], ['jackpot', 'Jackpot']].map(([f, t]) => `<a href="${f}-predictions.html">${t}</a>`).join('')}</div></section>`;
-  const body = `<div class="mx pv">${verdict}${live}${st == 'post' ? report : ''}${story}${mod.form || ''}${past}${markets}${more}<details class="allnum"><summary>All the numbers for this game</summary>${rest}</details>${share}</div>`;
+  const body = `<div class="mx pv">${verdict}${live}${st == 'post' ? report : ''}${story}${mod.form || ''}${past}${markets}${more}${rest}${share}</div>`;
   return body;
 }

@@ -149,7 +149,7 @@ export function makePreviews({ page, snaps, TABLES, LG, leagueTest, dstr, TZ, SI
     },
     banker() { const d = updateHist(null).filter((x) => x.res); return { n: d.length, w: d.filter((x) => x.res == 'won').length }; },
     recordStrip() {
-      const ds = [...Array(7)].map((_, i) => dstr(-(7 - i))), cells = ds.map((d) => { const S = summary(rec(snaps[d] || [])); return `<a title="${S.w} of ${S.n} won" href="predictions-${d}.html" class="${S.n ? (S.r >= 60 ? 'dw' : 'dl') : 'dz'}"><small>${D(d + 'T12:00:00Z', { weekday: 'short', day: 'numeric' })}</small><b>${S.n ? S.r + '%' : '–'}</b></a>`; }).join('');
+      const ds = [...Array(7)].map((_, i) => dstr(-(7 - i))), cells = ds.map((d) => { const S = summary(rec(snaps[d] || [])); return `<a title="${S.w} of ${S.n} won" href="predictions-${d}.html" class="${S.n ? (S.r >= 60 ? 'dw' : 'dl') : 'dz'}"><small>${D(d + 'T12:00:00Z', { weekday: 'short', day: 'numeric' })}</small><b>${S.n ? S.r + '%' : '–'}</b><small>${S.n ? S.w + ' of ' + S.n : ''}</small></a>`; }).join('');
       return `<section class="mx-card" id="record"><h2>Last 7 days</h2><div class="mx-days">${cells}</div><p class="mut">Tap a day to see how it went. <a href="weekly-review.html">Read the weekly review</a> or the <a href="track-record.html">track record</a>.</p></section>`;
     },
     leagueTiles() {

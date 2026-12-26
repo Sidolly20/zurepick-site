@@ -32,7 +32,7 @@ if (B) {
     mark();
   }
   // Redraw without flicker: skip if nothing changed, swap only the rows that changed, and rebuild everything only when the list of games changes.
-  function paintPotd() { const el = $('a.potd-hero') || $('a.potd'); if (!el || !S.data) return; const m = S.data.find((x) => x.id === el.dataset.id); if (!m) return; const slot = el.querySelector('.pp'), i = +el.dataset.i; let tag = ''; if (settled(m)) tag = won(m, 'o', { i }) ? `<span class="pr w">✓ Won ${m.sc[0]}–${m.sc[1]}</span>` : `<span class="pr l">✗ Lost ${m.sc[0]}–${m.sc[1]}</span>`; else { const q = state(m); if (q.k == 'live') tag = `<span class="pr">● Live ${q.big} · ${q.sm}</span>`; } const old = el.querySelector('.pr'); if (old && old.textContent == (tag ? tag.replace(/<[^>]+>/g, '') : '')) return; if (old) old.remove(); if (tag) slot.insertAdjacentHTML('beforeend', tag); }
+  function paintPotd() { const el = $('a.potd-hero') || $('a.potd'); if (!el || !S.data) return; const m = S.data.find((x) => x.id === el.dataset.id); if (!m) return; const slot = el.querySelector('.pp') || el.querySelector('.pe') || el, i = +el.dataset.i; let tag = ''; if (settled(m)) tag = won(m, 'o', { i }) ? `<span class="pr w">✓ Won ${m.sc[0]}–${m.sc[1]}</span>` : `<span class="pr l">✗ Lost ${m.sc[0]}–${m.sc[1]}</span>`; else { const q = state(m); if (q.k == 'live') tag = `<span class="pr">● Live ${q.big} · ${q.sm}</span>`; } const old = el.querySelector('.pr'); if (old && old.textContent == (tag ? tag.replace(/<[^>]+>/g, '') : '')) return; if (old) old.remove(); if (tag) slot.insertAdjacentHTML('beforeend', tag); }
   function paint(status) {
     paintPotd();
     if (LMODE) return paintLeague(status);
@@ -41,7 +41,7 @@ if (B) {
     paintTop();
     const bn = $('#bn-n'); if (bn && S.off == 0) bn.textContent = visible(S.data, S.k, { lg: S.lg }).length; const bh = $('#bn-h'); if (bh && S.hit) bh.textContent = S.hit.r + '%';
     const st = $('#status'); if (st && status && st.textContent !== status) st.textContent = status;
-    const kp = $('#kp'); if (kp) { const h = statsHtml(visible(S.data, S.k, { lg: S.lg, q: S.q, min: S.min, sel: S.sel }), S.hit); if (h !== S.lastKp) { S.lastKp = h; kp.innerHTML = h; } }
+    const kp = $('#kp'); if (kp) { const h = statsHtml(visible(S.data, S.k, { lg: S.lg, q: S.q, min: S.min, sel: S.sel }), S.hit, /yesterday/.test(location.pathname) ? 'Picks yesterday' : 'Picks today'); if (h !== S.lastKp) { S.lastKp = h; kp.innerHTML = h; } }
     mark();
   }
   // The combo slips use upcoming games from today, tomorrow and the day after, whichever day is selected below.
