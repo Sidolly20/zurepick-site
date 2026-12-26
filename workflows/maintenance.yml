@@ -1,0 +1,37 @@
+name: Maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        type: choice
+        default: check-markets
+        options: [check-markets, preview-odds-repair, apply-odds-repair]
+permissions:
+  contents: write
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: inputs.task == 'check-markets'
+        run: node check-markets.mjs
+        env:
+          BZZOIRO_KEY: ${{ secrets.BZZOIRO_KEY }}
+      - if: inputs.task == 'preview-odds-repair'
+        run: node repair-odds.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: inputs.task == 'apply-odds-repair'
+        run: |
+          node repair-odds.mjs --apply | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "match-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Restore pre-match odds" && git pull --rebase && git push)
