@@ -41,6 +41,11 @@ jobs:
       # Runs at most every 6 hours, even though this workflow ticks every 10 minutes.
       - run: node news-sync.mjs
         continue-on-error: true
+      # One short post a day when there is a story to tell.
+      - run: node match-notes.mjs
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
       # Pages are built separately so a problem here can never block the data update.
       - run: node build-pages.mjs
         continue-on-error: true
