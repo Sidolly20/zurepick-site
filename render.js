@@ -52,7 +52,7 @@ export function state(m, now = Date.now()) {
   if (settled(m)) return { k: 'fin', big: sc[0] + '–' + sc[1], sm: m.st == 'FT' ? 'Full time' : m.st };
   if (END.includes(m.st)) return { k: 'pst', big: '–', sm: 'Postponed' };
   if (LIVE.includes(m.st) && age < 175 * 6e4) { const behind = m.el && m.st != 'HT' && age / 6e4 - m.el > 38; if (behind) return { k: 'ko', big: (sc[0] ?? 0) + '–' + (sc[1] ?? 0), sm: 'Updating score' }; return { k: 'live', big: (sc[0] ?? 0) + '–' + (sc[1] ?? 0), sm: m.st == 'HT' ? 'Half time' : m.el ? m.el + '′' : 'Live' }; }
-  if (age > 0) return { k: 'ko', big: sc[0] != null ? sc[0] + '–' + sc[1] : '?–?', sm: age > 135 * 6e4 ? 'Awaiting result' : 'Kicked off' };
+  if (age > 0) return { k: 'ko', big: sc[0] != null ? sc[0] + '–' + sc[1] : (age > 135 * 6e4 ? 'Result pending' : 'In play'), sm: age > 135 * 6e4 ? '' : 'Kicked off' };
   return { k: 'ns', big: '–', sm: 'Not started' };
 }
 export function stats(ms, now = Date.now()) {
@@ -95,6 +95,23 @@ function detailsHtml(m, pk, canAdd) {
   const page = pv ? `<a class="rd-pg" href="${esc(pv)}">Match page and form →</a>` : '';
   return `<details class="rd"><summary>Match details</summary><div class="rd-b">${add}${save}${page}</div></details>`;
 }
+// Each market draws its own shape, from the real pick and real odds only.
+function shape(m, k, pk, mix) {
+  if (!pk || mix) return '';
+  const c = pk.c;
+  if (k == 'o' && m.o && m.o.every((x) => x > 1)) {
+    const p = m.o.map((x) => 1 / x), t = p[0] + p[1] + p[2];
+    return `<div class="sh sh-wd">${[m.h, 'Draw', m.a].map((n, i) => `<span class="${i == pk.i ? 'on' : ''}" style="flex:${Math.max(22, Math.round((p[i] / t) * 100))}">${esc(n)}</span>`).join('')}</div>`;
+  }
+  if (k == 'dc') return `<div class="sh sh-ring" style="--p:${c}%"><i>${c}%</i><span>${esc(MK.dc.n[pk.i])}</span></div>`;
+  if (k == 'bt') return `<div class="sh sh-vs"><span>${esc(m.h)}</span><span>${esc(m.a)}</span><b>${esc(MK.bt.n[pk.i])}</b></div>`;
+  if (/^(ou|o15|o35)$/.test(k)) {
+    const line = k == 'o15' ? 1.5 : k == 'o35' ? 3.5 : 2.5;
+    return pk.i == 0 ? `<div class="sh sh-ladder"><b>${c}%</b><span><i style="width:${c}%"></i></span><small>over ${line} goals</small></div>`
+      : `<div class="sh sh-cap">${[0, 1, 2, 3].map((i) => `<i class="${i < Math.floor(line) ? 'f' : ''}"></i>`).join('')}<span>${Math.floor(line)} goals at most</span></div>`;
+  }
+  return '';
+}
 export function row(m, k, o = {}) {
   let pk = pick(m, k); if (o.bar && pk && pk.c < (MIN[k] ?? 60)) pk = null; // league pages list every game but only show picks that clear the quality bar
   const M = MK[k], od = m[k] || [], st = state(m);
@@ -111,7 +128,8 @@ export function row(m, k, o = {}) {
   const sb = st.k == 'ns' ? '<span class="up">Upcoming</span>' : st.k == 'pst' ? '<span class="pp">Postponed</span>' : `${st.k == 'live' ? '<span class="lvp"><i></i>Live</span>' : ''}<strong>${st.big}</strong><small>${st.sm}</small>`;
   const xs = o.mix && pk ? otherPicks(m, k) : [];
   const strip = xs.length ? `<div class="xp" aria-label="Other predictions for this match">${xs.map(({ kk, p }) => `<span class="xc"><small>${XS[kk]}</small>${esc(MK[kk].s[p.i])}<b>${p.c}%</b></span>`).join('')}</div>` : '';
-  return `<article class="row ${st.k}${w}${pk ? '' : ' nopk'}" data-id="${m.id}"><time datetime="${esc(m.d)}" title="Kick-off, West Africa Time">${hm(m.d)}<small>WAT</small></time><div class="sb">${sb}</div>${PREVIEWS[m.id] ? `<a class="tm" href="${esc(PREVIEWS[m.id])}" title="Match preview and prediction">` : '<div class="tm">'}<b>${badge(m, m.h)}<span>${PREVIEWS[m.id] ? esc(m.h) : tlink(m.h)}</span></b><b>${badge(m, m.a)}<span>${PREVIEWS[m.id] ? esc(m.a) : tlink(m.a)}</span></b>${PREVIEWS[m.id] ? '</a>' : '</div>'}<div class="ods c${M.s.length}">${o.mix ? `<span class="mkt">${esc(M.l)}</span>` : ''}${bar}${hint ? `<p class="nt">${esc(hint)}</p>` : ''}</div>${strip}${o.mix ? detailsHtml(m, pk, live && !eo) : ''}</article>`;
+  const say = pk ? `<p class="say">Our pick: ${esc(M.n[pk.i])}${w ? ` <b>${w == ' win' ? '✓ Won' : '✕ Lost'}</b>` : ''}</p>` : '';
+  return `<article class="row mk-${k}${o.mix ? ' mx' + 'r' : ''} ${st.k}${w}${pk ? '' : ' nopk'}" data-id="${m.id}"><time datetime="${esc(m.d)}" title="Kick-off, West Africa Time">${hm(m.d)}<small>WAT</small></time><div class="sb">${sb}</div>${PREVIEWS[m.id] ? `<a class="tm" href="${esc(PREVIEWS[m.id])}" title="Match preview and prediction">` : '<div class="tm">'}<b>${badge(m, m.h)}<span>${PREVIEWS[m.id] ? esc(m.h) : tlink(m.h)}</span></b><b>${badge(m, m.a)}<span>${PREVIEWS[m.id] ? esc(m.a) : tlink(m.a)}</span></b>${PREVIEWS[m.id] ? '</a>' : '</div>'}${say}<div class="ods c${M.s.length}">${o.mix ? `<span class="mkt">${esc(M.l)}</span>` : ''}${bar}${hint ? `<p class="nt">${esc(hint)}</p>` : ''}</div>${shape(m, k, pk, o.mix)}${strip}${o.mix ? detailsHtml(m, pk, live && !eo) : ''}</article>`;
 }
 const lgSrc = (m) => m.lo || CRESTS['lg:' + normName(m.cn) + ':' + normName(m.lg)] || CRESTS['lg::' + normName(m.lg)] || '';
 const lgLogo = (m) => { const s = lgSrc(m); return s ? `<img src="${esc(s)}" alt="${esc(m.lg)} logo" width="20" height="20" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ''; };

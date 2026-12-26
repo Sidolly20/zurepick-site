@@ -5,7 +5,20 @@
 <meta name="theme-color" content="#0b8a52"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><meta property="og:title" content="ZurePick Pick Lab: one slip, twelve layouts"><meta property="og:description" content="Build a football slip to any target odds and see it as a pitch, a heat grid, duels, stories and a simulator."><meta property="og:image" content="https://zurepick.com/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ZurePick Pick Lab","url":"https://zurepick.com/pick-lab.html","applicationCategory":"SportsApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Builds football slips to any target odds from 1.5 to 50 and shows them in twelve layouts."}</script>
-<link rel="stylesheet" href="lab.css"></head><body>
+<link rel="stylesheet" href="lab.css"><style id="matchday">:root{--g:#1d3f99;--gd:#0e1b3d;--gl:#e6eaf4;--bg:#eef1f7;--ink:#0e1b3d;--line:#dfe4ef;--org:#ffd21f;--org-d:#e6b800}button[style],.go,.build{color:#0e1b3d}
+#lab{display:flex;flex-direction:column}#lab>*{min-width:0}
+#lbCtl::before{content:'1 · Choose your target';display:block;font:italic 800 1.25rem system-ui,sans-serif;margin:0 0 10px;padding-bottom:6px;border-bottom:4px solid #ffd21f;color:#0e1b3d}
+#lbHero,#lbStage{background:#fff8dc!important;color:#222!important;margin-bottom:0!important}
+#lbHero{display:flex;flex-wrap:wrap;gap:10px;border-radius:14px 14px 0 0!important;border-bottom:4px dashed #0e1b3d;box-shadow:none!important;padding:16px!important}
+#lbHero::before{content:'2 · Your ticket';display:block;font:italic 800 1.25rem system-ui,sans-serif;margin:0 0 10px;padding-bottom:6px;border-bottom:4px solid #ffd21f;flex-basis:100%}
+#lbHero *{color:#222!important}#lbStage{border-radius:0 0 14px 14px;border-bottom:8px dotted #0e1b3d;padding:8px!important;order:0}
+#lbStage .tk-row{background:transparent!important;border:0!important;border-bottom:1px solid #d8cfa8!important;box-shadow:none!important;border-radius:0!important}
+#lbViews{order:1}#lbViews::before{content:'See it another way';flex:none;align-self:center;font-weight:800;margin-right:8px}
+
+#lbStage .tk-main{flex-wrap:wrap;row-gap:4px}#lbStage .tk-main .tk-t{flex:1 1 100%;order:3;min-width:0}#lbStage .tk-t *{white-space:normal!important;overflow:visible!important}#lbStage .lb-ic{width:30px;min-width:30px;padding:0}
+
+#lbStage .tk-row{display:flex!important;flex-direction:column;align-items:stretch}#lbStage .tk-main{width:100%}#lbStage .tk-act{display:flex;justify-content:flex-end;gap:6px}
+</style></head><body>
 <header class="lb-top"><a class="lb-brand" href="index.html"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0f6b45"/><circle cx="32" cy="32" r="17" fill="#fff"/><polygon points="32,24 39,29 36,38 28,38 25,29" fill="#0f6b45"/></svg><span>ZurePick</span></a><nav aria-label="Site"><a href="index.html">Predictions</a><a href="ai-betting-assistant.html">Classic AI Picker</a></nav></header>
 <div id="lab" class="lab">
   <div class="lb-intro"><p class="lb-eyebrow">Pick Lab</p><h1>One slip. <em>Twelve ways</em> to see it.</h1><p>Set any target odds from 1.5 to 50. The Lab builds a slip from today's or tomorrow's prices, then shows it as a ticket, a team sheet, a heat grid, duels and more.</p></div>
