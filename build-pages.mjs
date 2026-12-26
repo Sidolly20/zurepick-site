@@ -158,6 +158,8 @@ import { NEW_GUIDES, applyKeywordContent, SURE_FAQ } from './keyword-content.mjs
 import { SETTINGS } from './site-settings.mjs';
 import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy, marketCopy, jackpotCopy, howWePickCopy, singleCopy, SINGLE_VS_ACCA, SINGLE_FAQ, yesterdayCopy, howCopy, africanCopy } from './page-copy.mjs';
 import { buildNotes } from './notes.mjs';
+import { addMenu } from './newmenu.mjs';
+import { homeNotes } from './notes-pages.mjs';
 GUIDES.push(...MORE, ...MORE2, ...NEW_GUIDES);
 for (const g of GUIDES) { const d = DEEP[g.slug] || DEEP2[g.slug]; if (d) { g.body += d.body; g.faq = [...(g.faq || []), ...d.faq]; } }
 
@@ -401,7 +403,7 @@ ${footerHtml()}
 
 <script>document.addEventListener('click',function(e){document.querySelectorAll('details.bt[open],details.mm[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})</script>
 ${o.scripts || ''}<script type="module" src="ticker.js?v=${BUILD}"></script>${b ? '<script defer src="api-config.js"></script><script type="module" src="app.js?v=' + BUILD + '"></script>' : ''}${o.cta ? `<script>(()=>{const e=document.getElementById('aiType');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const P=['Build me a 3 odds slip for tomorrow','2 odds, today’s games only','Shuffle me something bolder','Is there a safe-ish 5 odds today?'];let i=0,j=0,d=0;(function t(){const s=P[i];j+=d?-1:1;e.textContent=s.slice(0,j);let w=d?24:46;if(!d&&j===s.length){d=1;w=1500}else if(d&&j===0){d=0;i=(i+1)%P.length;w=380}setTimeout(t,w)})()})();</script>` : ''}</body></html>`;
-  fs.writeFileSync(file, html.replace(/href="index\.html"/g, 'href="./"')); BUILT.add(file); if (!o.noindex && (!/^prediction-/.test(file) || APPROVED_MATCH_PAGES.has(file))) PAGES.push(file);
+  fs.writeFileSync(file, addMenu(html, FOOT).replace(/href="index\.html"/g, 'href="./"')); BUILT.add(file); if (!o.noindex && (!/^prediction-/.test(file) || APPROVED_MATCH_PAGES.has(file))) PAGES.push(file);
 }
 
 let PV = { linksFor: () => '', featured: () => '', write() {} };
@@ -435,7 +437,7 @@ const dayPage = (file, off, h1, lead, extra = {}) => page(file, { title: extra.t
 {
   const C = homeCopy({ day: shortDay(short(0)), banker: PV.banker(), r60: rate('o', 30, 60, 70), r70: rate('o', 30, 70, 80) });
   dayPage('index.html', 0, C.h1, 'Welcome in. We love a good matchday, so here are our picks, with the wins and the losses left where you can see them.', { ...C, pre: `${CAP}${TICKETS()}<nav class="short" aria-label="Shortcuts">${[['predictions.html', 'Markets'], ['leagues.html', 'Leagues'], ['teams.html', 'Teams'], ['tools.html', 'Tools'], ['football-predictions-yesterday.html', 'Results'], ['live.html', 'Live']].filter(([h]) => h != 'predictions.html').map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav><div class="mx">${PV.radarAll()}</div>`,
-    body: `${PV.safe(8, { h2: 'Strongest tips today', sub: 'Chance 75%+ · odds 1.15+', more: true })}<div class="mx">${PV.recordStrip()}${PV.leagueTiles()}</div>${PV.featured()}${C.body}` });
+    body: `${PV.safe(8, { h2: 'Strongest tips today', sub: 'Chance 75%+ · odds 1.15+', more: true })}${homeNotes(esc)}<div class="mx">${PV.recordStrip()}${PV.leagueTiles()}</div>${PV.featured()}${C.body}` });
 }
 dayPage('football-predictions-today.html', 0, 'Football predictions <em>today</em>', 'Here’s what we fancy today, in kick-off order. Take your time and pick only what makes sense to you.', { canon: 'index.html', title: `Football Predictions Today (${short(0)}) | ZurePick`, desc: `Free football predictions for ${short(0)}: match tips, bookmaker odds and win chance for every game, plus today’s banker. Updated through the day.`, crumb: 'Predictions today' });
 {

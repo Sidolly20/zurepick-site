@@ -162,3 +162,46 @@ body .lgc b{display:block;font-size:13px;line-height:1.25}body .lgc small{font-s
 body .lgc .lgo{width:26px;height:26px;flex:none;object-fit:contain}
 body .lgc i.lgo,body .mx-lt i.lgo{place-items:center;border-radius:50%;background:#17522f;color:#fff;font-style:normal;font-size:9px;font-weight:700}
 body .lgc i.lgo:not([style*=none]){display:grid}
+
+/* menu and Match Day Notes */
+.mm nav.zm,#zs nav.zm{display:flex;flex-direction:column;gap:12px;padding:14px;max-height:80vh;overflow:auto}
+.zm details{border:1px solid var(--ink);border-radius:10px;flex:none}
+.zm summary{display:flex;gap:10px;align-items:center;padding:12px;cursor:pointer;list-style:none}
+.zm summary b{flex:1}.zm details[open] summary{border-bottom:3px double var(--ink)}
+.zm details>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:10px}
+.mm nav.zm a,#zs nav.zm a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;text-align:center;font:600 13px/1.25 inherit;border:1px solid var(--line);border-radius:8px}
+.mm nav.zm a,#zs nav.zm a{font-family:inherit;font-size:13px}
+.zm i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 13px system-ui,sans-serif}
+.zm svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+#zs{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;padding:0 0 env(safe-area-inset-bottom);background:var(--bg);color:var(--ink)}
+#zs>button{position:sticky;top:0;width:100%;padding:14px;text-align:right;font-weight:700;background:var(--bg);color:var(--ink);border:0;border-bottom:3px double var(--ink)}
+#zs nav.zm{max-height:none}
+.zbar{z-index:2147483000}
+.mdn{margin:24px 0}.mdn>h2{border-top:3px double var(--ink);padding-top:10px}
+.mdn-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.mdn-c{display:flex;flex-direction:column;gap:6px}.mdn-c>strong{font-size:19px;line-height:1.3}.mdn-c>span{font-size:13px}
+.mdn-b{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:130px;padding:10px 12px;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.mdn-k,.mdn-f{font-size:13px}.mdn-n{font-size:44px;line-height:1}.mdn-n small{font-size:15px;margin-left:8px}
+.mdn-b.big{min-height:180px;text-align:center;margin-bottom:18px}.big .mdn-n{font-size:64px}.big .mdn-f{font-size:20px;font-weight:700}
+.mdn-a{max-width:680px}.mdn-a aside{border-top:3px double var(--ink);margin-top:24px}
+
+/* compact cards on every category page */
+body #board .row{padding-top:9px;padding-bottom:9px;row-gap:2px;position:relative}
+body #board .row .say{margin:2px 0}
+body #board .row .ods .mkt{display:none}
+body #board .row [class*=star],body #board .row>button{position:absolute;left:0;bottom:9px;width:34px;height:30px;min-height:0;padding:0}
+/* live page: every match in its own card */
+.lc{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0 0 12px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px}
+.lc .lh{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:12px;opacity:.75}
+.lc .lt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lc .lt b{display:flex;gap:8px;align-items:center;font-size:15px}
+.lc .lx{display:flex;flex-direction:column;align-items:flex-end;justify-content:center}.lc .lx strong{font-size:22px}.lc .lx small{font-size:11px}
+.lc .lps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.lc .lp{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:4px}
+.lc .lp b{margin-right:4px}.lc .lp em{margin-left:4px}.lc .ls{width:100%;font-size:12px;font-weight:700}
+.lc.fin:has(.lp.ok){border-left-color:#1f7a4d}.lc.fin:has(.lp.bad){border-left-color:#b3261e}
+.lcf{display:flex;gap:8px;margin:0 0 12px}
+.lcf button{padding:8px 14px;border:1px solid var(--ink);border-radius:20px;background:var(--bg);color:var(--ink);font-weight:700}
+.lcf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html[data-lcf=won] .lc.fin:has(.lp.bad),html[data-lcf=lost] .lc.fin:not(:has(.lp.bad)){display:none}
+#board .row .tm,#board .row .tm span{font-size:14px;line-height:1.3}#board .row{padding-top:8px;padding-bottom:8px}#board .row .oc{min-height:0;padding-top:6px;padding-bottom:6px}
