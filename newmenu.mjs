@@ -21,7 +21,7 @@ const menu = (FOOT, html) => {
   // leagues live only in the footer HTML, so read them from there
   const foot = html.split('<footer')[1] || '';
   const lg = list([...foot.matchAll(/<a href="([a-z0-9-]+-predictions\.html)"[^>]*>([^<]+)<\/a>/g)].map((x) => [x[1], x[2]]));
-  if (lg.length) groups.splice(3, 0, ['Leagues', [['leagues.html', 'All leagues'], ...lg]]);
+  if (lg.length) groups.splice(3, 0, ['Leagues', [['leagues.html', 'All leagues'], ['teams.html', 'Teams'], ...lg]]);
   return groups.map(([t, l], i) => `<details${i < 3 ? ' open' : ''}><summary>${icon(t === 'Accumulators' ? 'slip' : SEC[t] || 'ball')}<b>${t === 'Markets' ? 'Categories' : t}</b><small>${l.length}</small></summary><div>${l.map(item).join('')}</div></details>`).join('');
 };
 export const addMenu = (html, FOOT) => html

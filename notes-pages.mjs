@@ -3,8 +3,31 @@ import fs from 'node:fs';
 const read = () => { try { return JSON.parse(fs.readFileSync('data/match-notes.json', 'utf8')).posts; } catch { return []; } };
 const nice = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ (fc|afc|cf)$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const banner = (p, esc, big) => `<div class="mdn-b${big ? ' big' : ''}"><span class="mdn-k">${esc(p.league || 'Football')}</span><b class="mdn-n">${esc(p.big[0])}<small>${esc(p.big[1])}</small></b><span class="mdn-f">${esc(p.home)} v ${esc(p.away)}</span></div>`;
-const card = (p, esc) => `<a class="mdn-c" href="note-${p.date}.html">${banner(p, esc)}<strong>${esc(p.title)}</strong><span>${nice(p.date)}</span></a>`;
+let ids;
+function teams() { // name -> { id, lg }, from the saved match days
+  if (ids) return ids; ids = new Map(); const seen = new Map();
+  const add = (n, v) => { const k = n + '|' + v.lg + '|' + v.cn, c = (seen.get(k) || 0) + (/cup|copa|pokal/i.test(v.lg) ? 0.1 : 1); seen.set(k, c); if (!ids.has(n) || c >= ids.get(n).c) ids.set(n, { ...v, c }); };
+  for (const f of fs.readdirSync('data').filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x)).sort()) {
+    try { for (const x of JSON.parse(fs.readFileSync('data/' + f, 'utf8')).matches) { add(x.h, { id: x.hid, lg: x.lg, cn: x.cn }); add(x.a, { id: x.aid, lg: x.lg, cn: x.cn }); } } catch {}
+  }
+  return ids;
+}
+const crest = (n, esc) => { const t = teams().get(n); return `<span class="cr"><i>${esc(n.slice(0, 2).toUpperCase())}</i>${t?.id ? `<img src="https://sports.bzzoiro.com/img/team/${t.id}/" alt="${esc(n)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`; };
+const banner = (p, esc) => `<div class="mdn-h">${crest(p.home, esc)}<b>${esc(p.big[0])}<small>${esc(p.big[1])}</small></b>${crest(p.away, esc)}<em>${esc(p.home)} v ${esc(p.away)}</em></div>`;
+const card = (p, esc) => `<a class="mdn-r" href="note-${p.date}.html"><span class="mdn-t">${crest(p.home, esc)}${crest(p.away, esc)}</span><span><small>${esc(p.league || 'Football')} · ${nice(p.date)}</small><strong>${esc(p.title)}</strong></span></a>`;
+function buildTeams(page, esc) {
+  const by = new Map();
+  for (const [name, t] of teams()) {
+    const file = `team-${slug(name)}.html`;
+    if (!fs.existsSync(file)) continue;
+    const k = `${t.cn ? t.cn + ' · ' : ''}${t.lg}`;
+    if (!by.has(k)) by.set(k, new Map());
+    by.get(k).set(file, name);
+  }
+  if (!by.size) return;
+  page('teams.html', { title: 'Football Teams: Fixtures, Form and Predictions', desc: 'Find a team to see its recent results, coming fixtures and our predictions.', h1: 'Teams', lead: 'Find your side for its form, fixtures and our picks.',
+    body: `<input id="tq" class="tq" type="search" placeholder="Search for a team" aria-label="Search for a team">${[...by].sort().map(([k, l]) => `<div class="ztg"><h2>${esc(k)}</h2><div>${[...l].sort((a, b) => a[1].localeCompare(b[1])).map(([f, n]) => `<a href="${f}">${crest(n, esc)}<span>${esc(n)}</span></a>`).join('')}</div></div>`).join('')}<script>document.getElementById('tq').oninput=function(){var q=this.value.toLowerCase();document.querySelectorAll('.ztg').forEach(function(s){var n=0;s.querySelectorAll('a').forEach(function(a){var on=a.textContent.toLowerCase().indexOf(q)>-1;a.hidden=!on;n+=on});s.hidden=!n})}</script>` });
+}
 function links(p) {
   const l = p.links || { h: p.home, a: p.away, lg: p.league, d: '' }, out = [];
   const add = (f, t) => { if (fs.existsSync(f)) out.push([f, t]); };
@@ -15,11 +38,12 @@ function links(p) {
   add('how-to-read-football-odds.html', 'How to read odds');
   return out;
 }
-export const homeNotes = (esc) => { const p = read().slice(0, 3); return p.length ? `<section class="mdn"><h2><a href="match-day-notes.html">Match Day Notes</a></h2><div class="mdn-g">${p.map((x) => card(x, esc)).join('')}</div></section>` : ''; };
+export const homeNotes = (esc) => { const p = read().slice(0, 4); return p.length ? `<section class="mdn"><h2><a href="match-day-notes.html">Match Day Notes</a></h2><div class="mdn-l">${p.map((x) => card(x, esc)).join('')}</div></section>` : ''; };
 export function buildMatchNotes({ page, esc }) {
   const posts = read();
+  buildTeams(page, esc);
   for (const p of posts) page(`note-${p.date}.html`, { mod: p.date, article: true, title: `${p.title} | Match Day Notes`, desc: p.body[0], h1: esc(p.title), lead: nice(p.date), crumb: 'Match Day Notes',
-    body: `<article class="prose mdn-a">${banner(p, esc, true)}${(p.sec || [['', p.body.join(' ')]]).map(([h, t]) => `${h ? `<h2>${esc(h)}</h2>` : ''}<p>${esc(t)}</p>`).join('')}<aside><h2>Read next</h2><ul>${[...links(p), ...posts.filter((x) => x !== p).slice(0, 2).map((x) => [`note-${x.date}.html`, x.title]), ['match-day-notes.html', 'All Match Day Notes']].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></aside></article>` });
+    body: `<article class="prose mdn-a">${banner(p, esc)}${(p.sec || [['', p.body.join(' ')]]).map(([h, t]) => `${h ? `<h2>${esc(h)}</h2>` : ''}<p>${esc(t)}</p>`).join('')}<aside><h2>Read next</h2><ul>${[...links(p), ...posts.filter((x) => x !== p).slice(0, 2).map((x) => [`note-${x.date}.html`, x.title]), ['match-day-notes.html', 'All Match Day Notes']].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></aside></article>` });
   page('match-day-notes.html', { title: 'Match Day Notes: Football Runs, Streaks and Talking Points', desc: 'Short daily notes on unbeaten runs, streaks and matches worth watching, written from recorded results.', h1: 'Match Day Notes', lead: 'Runs, streaks and matches worth talking about.',
-    body: posts.length ? `<div class="mdn-g">${posts.map((p) => card(p, esc)).join('')}</div>` : '<p>The first note appears when there is a story to tell.</p>' });
+    body: posts.length ? `<div class="mdn-l">${posts.map((p) => card(p, esc)).join('')}</div>` : '<p>The first note appears when there is a story to tell.</p>' });
 }
