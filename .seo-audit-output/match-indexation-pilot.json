@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:02:30.137Z",
+  "generatedAt": "2026-12-26T21:38:32.564Z",
   "policy": "small reviewed allow-list; all other prediction pages remain noindex,follow",
   "approvedInRegister": 25,
   "indexedCount": 25,
@@ -606,7 +606,7 @@
       "date": "2026-11-30",
       "title": "Beşiktaş JK 1–1 Galatasaray: Match Report (30 Nov)",
       "h1": "Beşiktaş JK 1–1 Galatasaray: match report",
-      "visibleWords": 1543,
+      "visibleWords": 1549,
       "headingCount": 23,
       "structuredDataTypes": [
         "BreadcrumbList",
