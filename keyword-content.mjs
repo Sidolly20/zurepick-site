@@ -429,7 +429,7 @@ Object.assign(TITLES, {
   'kelly-staking-calculator.html': { title: 'Kelly Criterion Stake Calculator for Football Betting' },
   'track-record.html': { title: 'Football Tipster Track Record: Every Win & Loss Shown', desc: 'A transparent football tipster track record: hit rates for every market over 30 days, and how often higher-chance picks really win. Losses included.' },
   'tools.html': { title: 'Football Betting Calculators: Odds, Acca, Stake & Margin', desc: 'Free football betting calculators: odds converter, accumulator, stake size, margin remover and Kelly. No sign-up, works on your phone.' },
-  'ai-betting-assistant.html': { title: 'AI Bet Slip Generator: Free AI Football Predictions Today', desc: 'Free AI bet slip generator for football: tap for a 2 or 3 odds slip or a single shot near 2.00, for today or tomorrow. Built from bookmaker odds, no sign-up.' }
+  'ai-betting-assistant.html': { title: 'Football Bet Slip Builder: 2 to 100 Odds | ZurePick', desc: 'Pick your odds and get a football slip for today, tomorrow or both, with the real chance of winning before you play.' }
 });
 
 // ============ AI PICKER PAGE (its own FAQ schema already exists, so only a text section is added) ============

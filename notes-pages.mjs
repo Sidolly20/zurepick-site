@@ -1,4 +1,5 @@
 // Match Day Notes pages, newspaper style: small banner cards, full article, home page block.
+import { EARLIER } from './note-story.mjs';
 import fs from 'node:fs';
 const read = () => { try { return JSON.parse(fs.readFileSync('data/match-notes.json', 'utf8')).posts; } catch { return []; } };
 const nice = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -14,7 +15,7 @@ function teams() { // name -> { id, lg }, from the saved match days
 }
 const crest = (n, esc) => { const t = teams().get(n); return `<span class="cr"><i>${esc(n.slice(0, 2).toUpperCase())}</i>${t?.id ? `<img src="https://sports.bzzoiro.com/img/team/${t.id}/" alt="${esc(n)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`; };
 const banner = (p, esc) => `<div class="mdn-h">${crest(p.home, esc)}<b>${esc(p.big[0])}<small>${esc(p.big[1])}</small></b>${crest(p.away, esc)}<em>${esc(p.home)} v ${esc(p.away)}</em></div>`;
-const card = (p, esc) => `<a class="mdn-r" href="note-${p.date}.html"><span class="mdn-t">${crest(p.home, esc)}${crest(p.away, esc)}</span><span><small>${esc(p.league || 'Football')} · ${nice(p.date)}</small><strong>${esc(p.title)}</strong></span></a>`;
+const card = (p, esc) => `<a class="mdn-r" href="note-${p.slug || p.date}.html"><span class="mdn-t">${crest(p.home, esc)}${crest(p.away, esc)}</span><span><small>${esc(p.league || 'Football')} · ${nice(p.date)}</small><strong>${esc(p.title)}</strong></span></a>`;
 function buildTeams(page, esc) {
   const by = new Map();
   for (const [name, t] of teams()) {
@@ -42,8 +43,11 @@ export const homeNotes = (esc) => { const p = read().slice(0, 4); return p.lengt
 export function buildMatchNotes({ page, esc }) {
   const posts = read();
   buildTeams(page, esc);
-  for (const p of posts) page(`note-${p.date}.html`, { mod: p.date, article: true, title: `${p.title} | Match Day Notes`, desc: p.body[0], h1: esc(p.title), lead: nice(p.date), crumb: 'Match Day Notes',
-    body: `<article class="prose mdn-a">${banner(p, esc)}${(p.sec || [['', p.body.join(' ')]]).map(([h, t]) => `${h ? `<h2>${esc(h)}</h2>` : ''}<p>${esc(t)}</p>`).join('')}<aside><h2>Read next</h2><ul>${[...links(p), ...posts.filter((x) => x !== p).slice(0, 2).map((x) => [`note-${x.date}.html`, x.title]), ['match-day-notes.html', 'All Match Day Notes']].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></aside></article>` });
+  for (const p of posts) page(`note-${p.slug || p.date}.html`, { mod: p.date, article: true, title: `${p.title} | Match Day Notes`, desc: parasOf(p)[0].slice(0, 155), h1: esc(p.title), lead: nice(p.date), crumb: 'Match Day Notes',
+    body: `<article class="prose mdn-a">${banner(p, esc)}${parasOf(p).map((t) => `<p>${esc(t)}</p>`).join('')}<aside><h2>Read next</h2><ul>${[...links(p), ...posts.filter((x) => x !== p).slice(0, 2).map((x) => [`note-${x.slug || x.date}.html`, x.title]), ['match-day-notes.html', 'All Match Day Notes']].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></aside></article>` });
   page('match-day-notes.html', { title: 'Match Day Notes: Football Runs, Streaks and Talking Points', desc: 'Short daily notes on unbeaten runs, streaks and matches worth watching, written from recorded results.', h1: 'Match Day Notes', lead: 'Runs, streaks and matches worth talking about.',
     body: posts.length ? `<div class="mdn-l">${posts.map((p) => card(p, esc)).join('')}</div>` : '<p>The first note appears when there is a story to tell.</p>' });
 }
+
+// flowing paragraphs: new posts carry their own, older ones are rewritten or joined without headings
+function parasOf(p) { return p.paras || EARLIER[`${p.date}|${p.team}`] || (p.sec ? p.sec.map((x) => x[1]) : p.body); }

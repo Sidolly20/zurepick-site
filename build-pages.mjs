@@ -1,6 +1,8 @@
 import {atomicJsonText,readJson} from './storage.mjs';
 // Builds the whole ZurePick website from data/*.json: history, every page (SEO pre-rendered), sitemap and robots.
 // Run after generate.mjs. Set SITE_URL when you move to your own domain.
+import { careFor } from './care-card.mjs';
+import { introFor, describe, longFor } from './intros.mjs';
 import fs from 'node:fs';
 import { resolveAssetVersion, isIndexableSelfCanonicalHtml } from './release-governance.mjs';
 import { renderAccountability } from './audit-predictions.mjs';
@@ -288,7 +290,7 @@ const footerHtml = () => `<footer class="site f2"><div class="w"><div class="fto
 <script>(function(){if(matchMedia('(max-width:899px)').matches)document.querySelectorAll('footer.f2 .fgp').forEach(function(d){d.open=false})})()</script>`;
 
 const FOOT = [
-  ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Strongest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'AI Betting Assistant']]],
+  ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Strongest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'Slip builder'], ['how-to-use-slip-builder.html', 'Slip builder guide']]],
   ['Odds & tools', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['10-odds-predictions.html', '10 odds accumulator'], ['single-shot-predictions.html', 'Single bet prediction'], ['odds-converter.html', 'Odds converter'], ['accumulator-calculator.html', 'Accumulator calculator'], ['stake-size-calculator.html', 'Stake size calculator'], ['asian-handicap-calculator.html', 'Asian handicap calculator'], ['margin-remover-calculator.html', 'Margin remover'], ['kelly-staking-calculator.html', 'Kelly calculator'], ['tools.html', 'All odds tools']]],
   ['Guides & results', [['past-predictions.html', 'Past predictions'], ['guides.html', 'Betting guides'], ['match-day-notes.html', 'Match Day Notes'], ['notebook.html', 'The Notebook'], ['how-to-read-football-odds.html', 'How to read odds'], ['football-betting-glossary.html', 'Betting glossary'], ['are-sure-odds-real.html', 'Are sure odds real?'], ['single-bet-vs-accumulator.html', 'Single vs accumulator'], ['over-3-5-goals-explained.html', 'Over/Under 3.5 explained'], ['pick-of-the-day.html', 'Pick of the day record'], ['weekly-review.html', 'Weekly review'], ['archive.html', 'Results archive'], ['track-record.html', 'Track record']]],
   ['Markets', [...Object.values(MKT).map((x) => [x[0], x[1]]), ['draw-predictions.html', 'Draw Predictions'], ...SEL_LINKS]],
@@ -357,18 +359,22 @@ const ORG = () => ({ '@type': 'Organization', '@id': SITE + '/#org', name: 'Zure
 const longDate = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso + 'T12:00:00Z'));
 const INTRO = { '1x2': 'These are the sides we back to take it.', 'home-win': 'Home crowd, home pitch. These are the hosts we fancy.', 'away-win': 'Some sides travel well. Here are the visitors we like.', 'double-chance': 'Two ways to stay in the game.', 'over-1-5-goals': 'For those who come to see the net shake.', 'over-2-5-goals': 'Open games for people who love goals at both ends.', 'under-2-5-goals': 'Tight games, patient fans. These are for you.', 'both-teams-to-score': 'Two sides that like to trade blows.', 'both-teams-not-to-score': 'One side shuts the door. Here is where we see it.', jackpot: 'A long coupon for the dreamers. Most will miss, so play small.', tools: 'Do your sums before you play. We’ve put the handy ones in one place.', guides: 'New to a market or just curious? Pull up a chair and we’ll walk through it.' };
 const welcome = (file, o) => {
+  const own = introFor(file);
+  if (own) return `<p class="lead">${own}</p>`;
   const key = file.replace(/(-predictions)?\.html$/, '');
   const mark = /^(privacy|terms|disclaimer|responsible-gambling|cookie-policy)\.html$/.test(file) ? 'rules' : /^(about|contact)\.html$/.test(file) ? 'club' : '';
   if (mark) return `<p class="lead">${o.lead}</p><i class="pg-${mark}"></i>`;
   if (INTRO[key]) return `<p class="lead">${INTRO[key]}</p>`;
   const w = file.startsWith('prediction-') ? 'Our call comes first, then the story behind it: form, past meetings and the other ways to play.'
-    : file.startsWith('team-') ? 'Following this side? Here’s their recent run, what’s coming and what we think.'
     : /class="lgo/.test(o.h1) ? 'Settle in with this league: who plays next, how the table looks and where we lean.' : '';
   return w ? `<p class="lead">${w}</p><p class="lead lead2">${String(o.lead).replace(/ The market rates it [\d% /]+\./, '')}</p>` : `<p class="lead">${o.lead}</p>`;
 };
 const bylineHtml = (day = CONTENT_DATE) => `<p class="by">Written by <a href="about.html">${esc(SETTINGS.ownerName || 'the ZurePick team')}</a>${SETTINGS.ownerRole ? `, ${esc(SETTINGS.ownerRole.toLowerCase())}` : ''} · Reviewed ${longDate(day)}</p>`;
 
 function page(file, o) {
+  const own = introFor(file);
+  if (own) o = { ...o, desc: describe(own) };
+  if (longFor(file) || careFor(file)) o = { ...o, body: (o.body || '') + longFor(file) + careFor(file) };
   // Dated archive pages go stale like match pages: keep them crawlable but out of the index and the sitemap.
   if (/^(predictions|weekly-review|week-in-review)-\d{4}-\d\d-\d\d\.html$/.test(file)) o = { ...o, noindex: true };
   o = applyKeywordContent(file, o); // keyword sections + FAQs from keyword-content.mjs (skips noindex pages)
@@ -430,7 +436,11 @@ const DBAR = (cur) => `<nav class="dbar" aria-label="Match days">${[['football-p
 const ticket = (n, ms, now) => {
   const c = slipList(ms, now, n)[0], legs = c?.legs || [];
   const rows = legs.map((x) => `<li><time>${hm(x.m.d)}</time><span class="g">${esc(x.m.h)} v ${esc(x.m.a)}<small>${esc(x.label || MK[x.k]?.n[x.i] || '')}</small></span><b>${x.od.toFixed(2)}</b></li>`).join('');
-  return `<a class="hslip" href="${n}-odds-predictions.html"><span class="hs-h"><b>${n} odds</b><span>${legs.length ? 'Total ' + c.od.toFixed(2) : ''}</span></span>${legs.length ? `<ul>${rows}</ul><span class="hs-f"><span>${legs.length} games · ${c.chanceText || c.chance + '%'} chance</span><em>Open slip ›</em></span>` : '<span class="hs-f"><span>Still being prepared</span><em>Open slip ›</em></span>'}</a>`;
+  // long slips (10 odds) stay short on the home page: the games are on the slip page
+  const foot = (text, cta) => `<span class="hs-f"><span>${text}</span><em>${cta} ›</em></span>`;
+  const info = legs.length ? `${legs.length} games · ${c.chanceText || c.chance + '%'} chance` : 'Still being prepared';
+  const body = !legs.length ? foot(info, 'Open slip') : n >= 10 ? foot(info, 'Open slip to see games') : `<ul>${rows}</ul>${foot(info, 'Open slip')}`;
+  return `<a class="hslip" href="${n}-odds-predictions.html"><span class="hs-h"><b>${n} odds</b><span>${legs.length ? 'Total ' + c.od.toFixed(2) : ''}</span></span>${body}</a>`;
 };
 const TICKETS = () => { const now = Date.now(); return `<nav class="slips" aria-label="Today’s slips">${[2, 3, 5, 10].map((n) => ticket(n, snapFor(0), now)).join('')}</nav>`; };
 const dayPage = (file, off, h1, lead, extra = {}) => page(file, { title: extra.title, desc: extra.desc, h1, lead, crumb: extra.crumb, canon: extra.canon, kp: kpFor(snapFor(off), 'o'), board: { k: 'mix', off, ms: snapFor(off) }, top: off >= 0, faq: extra.faq || faqCommon, copy: extra.copy, body: extra.body, art: extra.art, eyebrow: extra.eyebrow, cta: extra.cta, pre: (file === 'index.html' ? DBAR('Today') : '') + (off === -1 ? '<i class="sbd"></i>' : '') + (extra.pre || '') });
@@ -909,10 +919,12 @@ const today = dstr(0);
   const style = g(/<style>([\s\S]*?)<\/style>/), ld = (src.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).join('');
   const heroEnd = src.indexOf('</section>', src.indexOf('<section class="ai-hero"')) + 10, mainEnd = src.indexOf('</main>');
   const inner = src.slice(heroEnd, mainEnd).replace(/<footer>[\s\S]*?<\/footer>/, '');
-  const tail = src.slice(mainEnd + 7).replace(/<\/body>[\s\S]*$/, '').replace('ai-picker.js"', `ai-picker.js?v=${BUILD}"`);
+  const tail = src.slice(mainEnd + 7).replace(/<\/body>[\s\S]*$/, '').replace('slip.js"', `slip.js?v=${BUILD}"`);
   const alias = ':root{--g:var(--brand);--gi:#fff;--pu:var(--brand-d);--pk:var(--brand-soft)}.ai-hero{display:none}';
   page('ai-betting-assistant.html', { title: g(/<title>([\s\S]*?)<\/title>/).replace(/&amp;/g, '&'), desc: g(/<meta name="description" content="([^"]*)"/), h1: g(/<h1>([\s\S]*?)<\/h1>/), lead: g(/<p class="lead">([\s\S]*?)<\/p>/), crumb: 'AI Betting Assistant', eyebrow: g(/<p class="eyebrow">([\s\S]*?)<\/p>/),
     body: `<style>${alias}${style}</style>${ld}${inner}${tail}` });
+  page('how-to-use-slip-builder.html', { title: 'How to Use the Football Slip Builder | ZurePick', desc: 'Build, check, change and track a football slip from 1.5 to 100 odds in five simple steps.', h1: 'How to use the <em>slip builder</em>', lead: 'Five steps from a number in your head to a slip you have checked.', crumb: 'Slip builder guide',
+    body: '<div class="prose"><h2>1. Choose the day</h2><p>Today, Tomorrow, or Mixed for games from both.</p><h2>2. Set your odds and risk</h2><p>Slide to any number from 1.5 to 100, then pick Safe, Balanced or Bold.</p><h2>3. Read the chance</h2><p>The chance is for every game winning together. At 100 odds it is often under 1 in 100, so most slips that size lose.</p><h2>4. Change what you do not like</h2><p>Swap a game, remove it, or swap the weakest one. Removing a game lowers the total odds. Split slip divides the games into two or three shorter slips, each needing its own stake.</p><h2>5. Save and follow</h2><p>Saved slips stay in this browser and show Won, Lost or Waiting as our results update. Check prices in your betting app before you stake.</p><p><a href="ai-betting-assistant.html">Open the slip builder</a>. 18+ only.</p></div>' });
   // the picker has its own home-screen app entry, so its icon opens straight into it
   fs.writeFileSync('ai-betting-assistant.html', fs.readFileSync('ai-betting-assistant.html', 'utf8').replace('href="manifest.webmanifest"', 'href="ai-app.webmanifest"'));
 }
@@ -930,3 +942,5 @@ console.log('Sitemap dates (kept / moved / new): ' + JSON.stringify(applyHonestL
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('Built', PAGES.length, 'pages; history', HV.length, 'matches');
 try { fs.writeFileSync('.built-files.json', JSON.stringify([...BUILT].sort())); } catch {}
+
+await import('./fix-links.mjs');

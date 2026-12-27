@@ -1,6 +1,8 @@
 // Match Day Notes: writes at most one post a day from real events. No AI. Saved posts never change.
 import fs from 'node:fs';
 import { sameTeam } from './teams.mjs';
+import { story } from './note-story.mjs';
+import { addResults } from './result-notes.mjs';
 const TZ = 'Africa/Lagos', STORE = 'data/match-notes.json', NOW = Date.now();
 const read = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const day = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(t);
@@ -13,8 +15,9 @@ const fixtures = [0, 1].flatMap((o) => read(`data/${day(NOW + o * 864e5)}.json`,
 const first = {}; for (const m of fixtures) if (m.o) first[m.id] = S.first[m.id] || m.o; S.first = first;
 
 const today = day(NOW);
-const redo = S.posts.find((p) => p.date === today && !(p.v >= 3));
-if (!redo && (S.posts.some((p) => p.date === today) || hour < 7 || NOW - S.tried < 3 * 36e5)) { save(); process.exit(0); }
+addResults(S);
+const redo = S.posts.find((p) => !p.kind && p.date === today && !(p.v >= 3));
+if (!redo && (S.posts.some((p) => !p.kind && p.date === today) || hour < 7 || NOW - S.tried < 3 * 36e5)) { save(); process.exit(0); }
 S.tried = NOW;
 
 const tables = read('data/tables.json', { tables: {} }).tables;
@@ -77,7 +80,7 @@ for (const m of fixtures) {
 }
 
 // pick the strongest story, but not the same team or story type as recently
-const recent = S.posts.filter((p) => p !== redo).slice(0, 10);
+const recent = S.posts.filter((p) => p !== redo && !p.kind).slice(0, 10);
 const best = found.filter((c) => !recent.some((p) => p.team === c.team))
   .map((c) => ({ ...c, score: c.score - recent.slice(0, 3).filter((p) => p.type === c.type).length * 5 - (c.m.li >= 100000 ? 4 : 0) }))
   .sort((a, b) => b.score - a.score)[0];
@@ -120,10 +123,14 @@ if (best) {
     sec.push(['Past meetings', `In the last ${r.length} meetings on our record, going back to ${past.list.at(-1)[0].slice(0, 4)}, ${team} have won ${r.filter((v) => v > 0).length}, drawn ${r.filter((v) => v === 0).length} and lost ${r.filter((v) => v < 0).length}.`]); }
   if (m.o) { const i = team === m.h ? 0 : 2, inv = m.o.map((x) => 1 / x), t = inv[0] + inv[1] + inv[2], pc = (k) => Math.round((inv[k] / t) * 100);
     sec.push(['What the odds say', `${team} are priced at ${m.o[i].toFixed(2)}, the draw at ${m.o[1].toFixed(2)} and ${f.opp} at ${m.o[2 - i].toFixed(2)}. With the bookmaker’s margin removed, that is roughly ${pc(i)}% for ${team}, ${pc(1)}% for a draw and ${pc(2 - i)}% for ${f.opp}. A price is only an estimate, so none of these results is certain.`]); }
-  const body = sec.map((x) => x[1]);
+  const r = past?.list.length >= 3 && type !== 'h2h' ? past.list.map((x) => (sameTeam(x[1], team) ? x[3] - x[4] : x[4] - x[3])) : null;
+  const side = team === m.h ? 0 : 2, inv = m.o?.map((x) => 1 / x);
+  const body = story({ key: today + team, type, team, opp: f.opp, home: m.h === team, when: when.replace(/ (\d)/, ' at $1'), f, opening: sec[0][1],
+    past: r && { n: r.length, since: past.list.at(-1)[0].slice(0, 4), w: r.filter((v) => v > 0).length, d: r.filter((v) => v === 0).length, l: r.filter((v) => v < 0).length },
+    odds: m.o && { price: m.o[side].toFixed(2), pc: Math.round((inv[side] / (inv[0] + inv[1] + inv[2])) * 100) } });
   const big = { unbeaten: [f.n, 'games unbeaten'], wins: [f.n, 'wins in a row'], winless: [f.n, 'games without a win'], scoring: [f.n, 'games scoring'], shutouts: [f.n, 'clean sheets in a row'], mismatch: [f.gap, 'points apart'], h2h: [f.n, 'meetings unbeaten'], move: [f.to, 'to win, was ' + f.from] }[type];
   S.posts = S.posts.filter((p) => p !== redo);
-  S.posts.unshift({ v: 3, sec, links: { h: m.h, a: m.a, lg: f.league || m.lg, d: day(Date.parse(m.d)) }, odds: m.o || null, league: f.league || m.lg, date: today, type, team, home: m.h, away: m.a, title, body, big, form: f.form || '', used: chosen });
-  S.posts = S.posts.slice(0, 120);
+  S.posts.unshift({ v: 3, paras: body, links: { h: m.h, a: m.a, lg: f.league || m.lg, d: day(Date.parse(m.d)) }, odds: m.o || null, league: f.league || m.lg, date: today, type, team, home: m.h, away: m.a, title, body, big, form: f.form || '', used: chosen });
+  S.posts = S.posts.slice(0, 200);
 }
 save();

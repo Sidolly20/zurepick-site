@@ -30,6 +30,7 @@ export function applyManualCombos(list, ms, now, { isOpen, combos, dayOf = (m) =
   if (!SLIP_TARGETS.some((t) => Object.keys(o.slips[t] || {}).length)) return list;
   const open = ms.filter((m) => isOpen(m, now));
   const days = [...new Set(open.map(dayOf))].sort();
+  // targets that cannot be hand-edited (10 odds) keep their automatic slip
   const out = [];
   for (const T of SLIP_TARGETS) {
     const cur = list.filter((c) => c.target === T);
@@ -42,6 +43,7 @@ export function applyManualCombos(list, ms, now, { isOpen, combos, dayOf = (m) =
     }
     if (out.length === before) out.push(...cur);
   }
+  out.push(...list.filter((c) => !SLIP_TARGETS.includes(c.target)));
   return out;
 }
 
