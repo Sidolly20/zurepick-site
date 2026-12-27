@@ -14,7 +14,12 @@ function teams() { // name -> { id, lg }, from the saved match days
   return ids;
 }
 const crest = (n, esc) => { const t = teams().get(n); return `<span class="cr"><i>${esc(n.slice(0, 2).toUpperCase())}</i>${t?.id ? `<img src="https://sports.bzzoiro.com/img/team/${t.id}/" alt="${esc(n)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`; };
-const banner = (p, esc) => `<div class="mdn-h">${crest(p.home, esc)}<b>${esc(p.big[0])}<small>${esc(p.big[1])}</small></b>${crest(p.away, esc)}<em>${esc(p.home)} v ${esc(p.away)}</em></div>`;
+// signature: a thin coloured line and a small label that says what kind of story this is
+const sig = (p, esc) => {
+  const [label, color] = p.kind === 'review' ? ['Round Review', '#14532d'] : p.kind === 'trend' ? ['Trend', '#e0a800'] : p.type === 'shock' || p.type === 'stumble' ? ['Upset', '#b3202a'] : p.kind === 'result' ? ['Full Time', 'var(--ink)'] : ['Preview', '#14532d'];
+  return `<div style="border-top:3px solid ${color};padding-top:8px;margin-bottom:0;font-size:14px;font-weight:700">ZurePick · ${label}${p.league && p.kind !== 'trend' ? `<span style="font-weight:400;opacity:.7"> · ${esc(p.league)}</span>` : ''}</div>`;
+};
+const banner = (p, esc) => sig(p, esc) + (p.kind === 'trend' ? `<div class="mdn-h" style="border-top:0"><span></span><b>${esc(p.big[0])}<small>${esc(p.big[1])}</small></b><span></span><em>${esc(p.home)} leads the list</em></div>` : `<div class="mdn-h" style="border-top:0">${crest(p.home, esc)}<b>${esc(p.big[0])}<small>${esc(p.big[1])}</small></b>${crest(p.away, esc)}<em>${esc(p.home)} v ${esc(p.away)}</em></div>`);
 const card = (p, esc) => `<a class="mdn-r" href="note-${p.slug || p.date}.html"><span class="mdn-t">${crest(p.home, esc)}${crest(p.away, esc)}</span><span><small>${esc(p.league || 'Football')} · ${nice(p.date)}</small><strong>${esc(p.title)}</strong></span></a>`;
 function buildTeams(page, esc) {
   const by = new Map();
@@ -30,6 +35,7 @@ function buildTeams(page, esc) {
     body: `<input id="tq" class="tq" type="search" placeholder="Search for a team" aria-label="Search for a team">${[...by].sort().map(([k, l]) => `<div class="ztg"><h2>${esc(k)}</h2><div>${[...l].sort((a, b) => a[1].localeCompare(b[1])).map(([f, n]) => `<a href="${f}">${crest(n, esc)}<span>${esc(n)}</span></a>`).join('')}</div></div>`).join('')}<script>document.getElementById('tq').oninput=function(){var q=this.value.toLowerCase();document.querySelectorAll('.ztg').forEach(function(s){var n=0;s.querySelectorAll('a').forEach(function(a){var on=a.textContent.toLowerCase().indexOf(q)>-1;a.hidden=!on;n+=on});s.hidden=!n})}</script>` });
 }
 function links(p) {
+  if (p.kind === 'trend') return [['leagues.html', 'Browse the leagues'], ['football-predictions-today.html', 'Today’s predictions']];
   const l = p.links || { h: p.home, a: p.away, lg: p.league, d: '' }, out = [];
   const add = (f, t) => { if (fs.existsSync(f)) out.push([f, t]); };
   add(`prediction-${slug(l.h)}-vs-${slug(l.a)}-${l.d}.html`, `Prediction: ${l.h} v ${l.a}`);
