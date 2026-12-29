@@ -196,8 +196,8 @@
 <url><loc>https://zurepick.com/team-santa-clara.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-gil-vicente.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-arouca.html</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://zurepick.com/team-alverca.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-famalicao.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://zurepick.com/team-alverca.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-cd-nacional.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-moreirense.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/team-vitoria-sc.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -318,6 +318,7 @@
 <url><loc>https://zurepick.com/prediction-rc-lens-vs-le-havre-2026-12-05.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://zurepick.com/prediction-bristol-city-vs-stoke-city-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-bristol-city-vs-swansea-city-2026-12-05.html</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://zurepick.com/prediction-everton-vs-manchester-city-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-birmingham-city-vs-cardiff-city-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-getafe-vs-valencia-2026-12-06.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-middlesbrough-vs-derby-county-2026-12-05.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -338,7 +339,6 @@
 <url><loc>https://zurepick.com/prediction-middlesbrough-vs-portsmouth-2026-12-19.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-wolverhampton-vs-southampton-2026-12-05.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-millwall-vs-sheffield-united-2026-12-08.html</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://zurepick.com/prediction-everton-vs-manchester-city-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-inter-vs-torino-2026-12-13.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-osasuna-vs-elche-2026-12-06.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-pec-zwolle-vs-excelsior-2026-12-12.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -377,11 +377,11 @@
 <url><loc>https://zurepick.com/prediction-deportivo-alaves-vs-espanyol-2026-12-04.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-torino-vs-cagliari-2026-12-20.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-tottenham-hotspur-vs-fulham-2026-12-03.html</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://zurepick.com/prediction-casa-pia-vs-famalicao-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-hull-city-vs-leeds-united-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-juventus-vs-monza-2026-12-14.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-charlton-athletic-vs-birmingham-city-2026-12-05.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-fiorentina-vs-bologna-2026-12-20.html</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://zurepick.com/prediction-casa-pia-vs-famalicao-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-norwich-city-vs-charlton-athletic-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-fulham-vs-arsenal-2026-12-30.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-cd-nacional-vs-moreirense-2026-12-20.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -390,8 +390,8 @@
 <url><loc>https://zurepick.com/prediction-como-vs-bologna-2026-12-12.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-portsmouth-vs-watford-2026-12-26.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-southampton-vs-burnley-2026-12-09.html</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://zurepick.com/prediction-cagliari-vs-venezia-2026-12-12.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-wrexham-vs-blackburn-rovers-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://zurepick.com/prediction-cagliari-vs-venezia-2026-12-12.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://zurepick.com/prediction-watford-vs-wolverhampton-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-millwall-vs-portsmouth-2026-12-29.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://zurepick.com/prediction-fc-augsburg-vs-sc-paderborn-07-2026-12-19.html</loc><lastmod>2026-12-26</lastmod></url>
