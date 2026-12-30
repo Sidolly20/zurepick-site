@@ -5,7 +5,7 @@
     "minModules": 3,
     "maxPages": 400
   },
-  "considered": 957,
+  "considered": 958,
   "indexed": [
     "prediction-1-fsv-mainz-05-vs-1-fc-koln-2026-12-19.html",
     "prediction-fc-bayern-munchen-vs-sv-werder-bremen-2026-12-18.html",
@@ -194,12 +194,12 @@
     "prediction-juventus-vs-monza-2026-12-14.html",
     "prediction-charlton-athletic-vs-birmingham-city-2026-12-05.html",
     "prediction-fiorentina-vs-bologna-2026-12-20.html",
+    "prediction-swansea-city-vs-charlton-athletic-2027-01-01.html",
     "prediction-burnley-vs-sheffield-united-2027-01-01.html",
     "prediction-fulham-vs-arsenal-2026-12-30.html",
     "prediction-cd-nacional-vs-moreirense-2026-12-20.html",
     "prediction-lecce-vs-sassuolo-2026-12-12.html",
     "prediction-ac-milan-vs-como-2026-12-19.html",
-    "prediction-swansea-city-vs-charlton-athletic-2027-01-01.html",
     "prediction-como-vs-bologna-2026-12-12.html",
     "prediction-portsmouth-vs-watford-2026-12-26.html",
     "prediction-southampton-vs-burnley-2026-12-09.html",
@@ -411,6 +411,6 @@
   "skipped": {
     "depth": 15,
     "evidence": 27,
-    "leagueIndexable": 17
+    "leagueIndexable": 18
   }
 }
