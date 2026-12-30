@@ -52,12 +52,12 @@
     "prediction-swansea-city-vs-preston-north-end-2026-12-19.html",
     "prediction-afc-ajax-vs-fc-utrecht-2026-12-06.html",
     "prediction-derby-county-vs-bristol-city-2026-12-09.html",
-    "prediction-bournemouth-vs-brighton-and-hove-albion-2026-12-02.html",
     "prediction-olympique-de-marseille-vs-ogc-nice-2026-12-06.html",
     "prediction-olympique-lyonnais-vs-olympique-de-marseille-2026-12-13.html",
     "prediction-fc-schalke-04-vs-borussia-m-gladbach-2026-12-20.html",
     "prediction-bristol-city-vs-stoke-city-2026-12-29.html",
     "prediction-birmingham-city-vs-cardiff-city-2026-12-29.html",
+    "prediction-bournemouth-vs-brighton-and-hove-albion-2026-12-02.html",
     "prediction-fc-barcelona-vs-atletico-madrid-2026-12-02.html",
     "prediction-west-bromwich-albion-vs-sheffield-united-2026-12-18.html",
     "prediction-gil-vicente-vs-fc-arouca-2026-12-28.html",
@@ -391,6 +391,7 @@
     "prediction-heart-of-midlothian-vs-aberdeen-2026-12-02.html",
     "prediction-lommel-sk-vs-raal-la-louviere-2026-12-19.html",
     "prediction-altrincham-fc-vs-barrow-afc-2026-12-28.html",
+    "prediction-dundee-united-vs-celtic-2026-12-30.html",
     "prediction-peterborough-united-vs-wycombe-wanderers-2026-12-26.html",
     "prediction-codm-meknes-vs-maghreb-fes-2026-12-26.html",
     "prediction-gateshead-vs-carlisle-united-2026-12-26.html",
@@ -405,8 +406,7 @@
     "prediction-leyton-orient-vs-leicester-city-2026-12-29.html",
     "prediction-sheffield-wednesday-vs-mansfield-town-2026-12-29.html",
     "prediction-stade-tunisien-vs-esperance-sportive-de-tunis-2026-12-13.html",
-    "prediction-tranmere-rovers-vs-accrington-stanley-2026-12-26.html",
-    "prediction-hornchurch-vs-boreham-wood-2026-12-28.html"
+    "prediction-tranmere-rovers-vs-accrington-stanley-2026-12-26.html"
   ],
   "skipped": {
     "depth": 17,
