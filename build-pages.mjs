@@ -161,6 +161,7 @@ import { SETTINGS } from './site-settings.mjs';
 import { SAFER, shortDay, weekendSpan, homeCopy, tomorrowCopy, oddsCopy, safeCopy, weekendCopy, marketCopy, jackpotCopy, howWePickCopy, singleCopy, SINGLE_VS_ACCA, SINGLE_FAQ, yesterdayCopy, howCopy, africanCopy } from './page-copy.mjs';
 import { buildNotes } from './notes.mjs';
 import { addMenu } from './newmenu.mjs';
+import { morePages } from './more-pages.mjs';
 import { homeNotes } from './notes-pages.mjs';
 GUIDES.push(...MORE, ...MORE2, ...NEW_GUIDES);
 for (const g of GUIDES) { const d = DEEP[g.slug] || DEEP2[g.slug]; if (d) { g.body += d.body; g.faq = [...(g.faq || []), ...d.faq]; } }
@@ -290,7 +291,7 @@ const footerHtml = () => `<footer class="site f2"><div class="w"><div class="fto
 <script>(function(){if(matchMedia('(max-width:899px)').matches)document.querySelectorAll('footer.f2 .fgp').forEach(function(d){d.open=false})})()</script>`;
 
 const FOOT = [
-  ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Strongest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'Slip builder'], ['how-to-use-slip-builder.html', 'Slip builder guide']]],
+  ['Predictions', [['live.html', 'Live scores & results'], ['index.html', 'Predictions today'], ['football-predictions-tomorrow.html', 'Predictions tomorrow'], ['football-predictions-weekend.html', 'Weekend predictions'], ['midweek-predictions.html', 'Midweek predictions'], ['late-night-games.html', 'Late night predictions'], ['football-winning-streaks.html', 'Winning streaks'], ['team-scoring-streaks.html', 'Scoring streaks'], ['corners-predictions.html', 'Corner predictions'], ['football-predictions-yesterday.html', 'Yesterday’s results'], ['safest-football-tips-today.html', 'Strongest tips today'], ['pick-of-the-day.html', 'Banker of the day'], ['jackpot-predictions.html', 'Jackpot predictions'], ['african-football-predictions.html', 'African football'], ['ai-betting-assistant.html', 'Slip builder'], ['how-to-use-slip-builder.html', 'Slip builder guide']]],
   ['Odds & tools', [['2-odds-predictions.html', '2 odds accumulator'], ['3-odds-predictions.html', '3 odds accumulator'], ['5-odds-predictions.html', '5 odds accumulator'], ['10-odds-predictions.html', '10 odds accumulator'], ['single-shot-predictions.html', 'Single bet prediction'], ['odds-converter.html', 'Odds converter'], ['accumulator-calculator.html', 'Accumulator calculator'], ['stake-size-calculator.html', 'Stake size calculator'], ['asian-handicap-calculator.html', 'Asian handicap calculator'], ['margin-remover-calculator.html', 'Margin remover'], ['kelly-staking-calculator.html', 'Kelly calculator'], ['tools.html', 'All odds tools']]],
   ['Guides & results', [['past-predictions.html', 'Past predictions'], ['guides.html', 'Betting guides'], ['match-day-notes.html', 'Match Day Notes'], ['notebook.html', 'The Notebook'], ['how-to-read-football-odds.html', 'How to read odds'], ['football-betting-glossary.html', 'Betting glossary'], ['are-sure-odds-real.html', 'Are sure odds real?'], ['single-bet-vs-accumulator.html', 'Single vs accumulator'], ['over-3-5-goals-explained.html', 'Over/Under 3.5 explained'], ['pick-of-the-day.html', 'Pick of the day record'], ['weekly-review.html', 'Weekly review'], ['archive.html', 'Results archive'], ['track-record.html', 'Track record']]],
   ['Markets', [...Object.values(MKT).map((x) => [x[0], x[1]]), ['draw-predictions.html', 'Draw Predictions'], ...SEL_LINKS]],
@@ -474,6 +475,9 @@ function weekendLeagues(ms) {
   page('football-predictions-weekend.html', { ...C, crumb: 'Weekend predictions', kp: kpFor(all, 'o'),
     body: `<div class="wk">${offs.map((o) => `<h2 class="dh">${nice(o)}</h2>${board(snapFor(o), 'o', { max: 100 })}`).join('')}</div><div class="prose">${C.text}${C.extra}${weekendLeagues(all)}</div>` });
 }
+
+// Midweek, late-night and streak pages
+await morePages({ page, board, snapFor, dstr, nice, TZ, RES, teamKey, esc, settled });
 
 // Slip switcher shown on every slip page so nobody gets stuck on 2 odds
 const SLIPNAV = (cur) => `<nav class="slipsw" aria-label="Choose a slip">${[['2', '2 odds', '2-odds-predictions.html'], ['3', '3 odds', '3-odds-predictions.html'], ['5', '5 odds', '5-odds-predictions.html'], ['10', '10 odds', '10-odds-predictions.html'], ['1', 'Single shot', 'single-shot-predictions.html']].map(([k, t, h]) => `<a href="${h}"${k == cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
