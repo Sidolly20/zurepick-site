@@ -1,3 +1,4 @@
+import { locks } from './slip-lock.mjs';
 // Shared by the build script (Node) and the browser (app.js): pure functions that turn match data into HTML.
 export const TZ = 'Africa/Lagos', DONE = ['FT', 'AET', 'PEN'], LIVE = ['1H', 'HT', '2H', 'ET', 'P', 'BT', 'LIVE'];
 export const PRIO = [39, 140, 135, 78, 61, 2, 3, 848, 88, 94, 45, 40, 179];
@@ -223,10 +224,29 @@ function slipCard(c, opt = {}, now = Date.now()) {
   const tag = (m) => { const d = day(Date.parse(m.d)); return c.tagAll ? new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(Date.parse(m.d)) : d == today ? '' : d == tomorrow ? 'Tmrw' : new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(Date.parse(m.d)); };
       const first = c.legs[0], last = c.legs[c.legs.length - 1], span = first && last ? (hm(first.m.d) == hm(last.m.d) ? hm(first.m.d) : hm(first.m.d) + ' – ' + hm(last.m.d)) : '';
       const note = c.chance >= 45 ? 'On the safer side for a slip this size.' : c.chance >= 25 ? 'A balanced slip: every extra game lowers the chance.' : 'A bold slip. It pays well but loses more often than it wins.';
-      return `<div class="cbx tk${opt.open ? ' open' : ''}"><div class="tk-top"><span class="tk-tag">${c.label || (c.short ? 'Best available' : c.target + '+ odds slip')}</span><span class="tk-k">${c.legs.length} games · ${c.spanText || span + ' WAT'}</span></div><div class="tk-main"><div class="tk-od"><small>Total odds</small><b>${c.od.toFixed(2)}</b></div><div class="tk-g"><small>Combined chance</small><b>${c.chanceText || c.chance + '%'}</b><i style="--w:${Math.max(c.chance, 1)}%"></i></div></div><p class="tk-note">${c.noteText || note}${c.minC < 65 ? ' Includes picks from ' + c.minC + '%.' : ''}</p><button type="button" class="tg" aria-expanded="${opt.open ? 'true' : 'false'}"><span class="t1">See ${c.legs.length} games ▾</span><span class="t2">Hide games ▴</span></button><div class="tk-legs">${c.legs.map((x, n) => `<div class="cl"><time>${tag(x.m) ? `<small>${tag(x.m)}</small>` : ''}${hm(x.m.d)}</time><div class="cm2"><b>${esc(x.m.h)} v ${esc(x.m.a)}</b><small>${esc(x.m.lg)}${opt.legNote ? opt.legNote(x) : ''}</small></div><span class="tag">${esc(MK[x.k].n[x.i])}</span><span class="mono">${x.od.toFixed(2)}</span><i class="lb" style="--w:${x.c}%" title="${x.c}% chance"></i></div>`).join('')}</div><div class="tk-foot">${opt.share ? `<a class="cb" href="https://wa.me/?text=${encodeURIComponent((c.shareName || c.target + ' odds slip') + ' (' + c.od.toFixed(2) + ')\n' + c.legs.map((x) => x.m.h + ' v ' + x.m.a + ' – ' + MK[x.k].n[x.i] + ' @' + x.od.toFixed(2)).join('\n') + '\nhttps://zurepick.com/')}" target="_blank" rel="noopener">Share this slip on WhatsApp</a>` : `<button type="button" class="cb" data-t="${c.target}">Add ${c.legs.length} games to slip</button>`}</div></div>`;
+      return `<div class="cbx tk${opt.open ? ' open' : ''}"><div class="tk-top"><span class="tk-tag">${c.label || (c.short ? 'Best available' : c.target + '+ odds slip')}</span><span class="tk-k">${c.legs.length} games · ${c.spanText || span + ' WAT'}</span></div><div class="tk-main"><div class="tk-od"><small>Total odds</small><b>${c.od.toFixed(2)}</b></div><div class="tk-g"><small>Combined chance</small><b>${c.chanceText || c.chance + '%'}</b><i style="--w:${Math.max(c.chance, 1)}%"></i></div></div><p class="tk-note">${c.noteText || note}${c.minC < 65 ? ' Includes picks from ' + c.minC + '%.' : ''}</p><button type="button" class="tg" aria-expanded="${opt.open ? 'true' : 'false'}"><span class="t1">See ${c.legs.length} games ▾</span><span class="t2">Hide games ▴</span></button><div class="tk-legs">${c.legs.map((x, n) => `<div class="cl"><time>${tag(x.m) ? `<small>${tag(x.m)}</small>` : ''}${hm(x.m.d)}</time><div class="cm2"><b>${esc(x.m.h)} v ${esc(x.m.a)}</b><small>${c.locked ? `<em class="ls">${legStatus(x, now)}</em> · ` : ''}${esc(x.m.lg)}${opt.legNote ? opt.legNote(x) : ''}</small></div><span class="tag">${esc(MK[x.k].n[x.i])}</span><span class="mono">${x.od.toFixed(2)}</span><i class="lb" style="--w:${x.c}%" title="${x.c}% chance"></i></div>`).join('')}</div><div class="tk-foot">${opt.share ? `<a class="cb" href="https://wa.me/?text=${encodeURIComponent((c.shareName || c.target + ' odds slip') + ' (' + c.od.toFixed(2) + ')\n' + c.legs.map((x) => x.m.h + ' v ' + x.m.a + ' – ' + MK[x.k].n[x.i] + ' @' + x.od.toFixed(2)).join('\n') + '\nhttps://zurepick.com/')}" target="_blank" rel="noopener">Share this slip on WhatsApp</a>` : `<button type="button" class="cb" data-t="${c.target}">Add ${c.legs.length} games to slip</button>`}</div></div>`;
 }
 // One source for slip contents: the slip pages and the home page tickets both read this.
 export function slipList(ms, now = Date.now(), only = 0) {
+  const list = liveSlips(ms, now, only), today = lagosDay(now), L = locks().days[today];
+  // Only today's slips are locked. Other days keep building from the games still to start.
+  if (!L || !ms.some((m) => lagosDay(Date.parse(m.d)) === today)) return list;
+  const byId = new Map(ms.map((m) => [String(m.id), m]));
+  return (only ? [only] : COMBOS.map((c) => c[0])).map((T) => {
+    const s = L.slips[T]; if (!s) return list.find((c) => c.target === T);
+    const legs = s.legs.map((x) => ({ ...x, m: byId.get(String(x.m.id)) || x.m }));
+    return { target: T, legs, od: s.od, chance: s.chance, minC: s.minC, short: s.od < T, locked: true };
+  }).filter(Boolean);
+}
+const lagosDay = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(t);
+export function legStatus(x, now = Date.now()) {
+  const s = state(x.m, now);
+  if (s.k === 'fin') return won(x.m, x.k, x) ? `Won ${s.big}` : `Lost ${s.big}`;
+  if (s.k === 'live') return `Live ${s.big}`;
+  if (s.k === 'pst') return 'Postponed';
+  return s.k === 'ko' ? 'Awaiting result' : 'Upcoming';
+}
+function liveSlips(ms, now, only) {
   return applyManualCombos(combos(ms, now, !only, only ? COMBOS_ALL : COMBOS), ms, now, { isOpen: (m, n) => state(m, n).k == 'ns', combos }).filter((c) => !only || c.target === only);
 }
 function comboHtmlInner(ms, now = Date.now(), opt = {}) {

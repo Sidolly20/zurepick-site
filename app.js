@@ -1,4 +1,6 @@
-import { bestPick, setPreviews, setCrests, settled, won, MK, TZ, board, comboHtml, combos, singleHtml, statsHtml, state, visible, fixturesByDay, leagueTest } from './render.js';
+import { setLocks } from './slip-lock.mjs';
+import { bestPick, setPreviews, setCrests, settled, won, MK, TZ, board, comboHtml, combos, singleHtml, statsHtml, state, visible, fixturesByDay, leagueTest, slipList } from './render.js';
+try { setLocks(await (await fetch('data/daily-slips.json', { cache: 'no-store' })).json()); } catch {}
 try { setCrests(await (await fetch('data/crests.json')).json()); } catch {}
 try { setPreviews(await (await fetch('data/previews.json')).json()); } catch {}
 const $ = (s) => document.querySelector(s), B = $('#board');
@@ -110,8 +112,8 @@ if (B) {
   // "Add games to slip" on a combo: adds every game of that combo (one pick per game)
   const top = $('#top'); if (top) top.onclick = (e) => {
     const tg = e.target.closest('.tg'); if (tg) { const bx = tg.closest('.cbx'); tg.setAttribute('aria-expanded', String(bx.classList.toggle('open'))); return; }
-    const b = e.target.closest('.cb'); if (!b) return; const c = combos(forDay(S.pool || S.data, +(($('#top') || {}).dataset?.off || 0))).find((x) => x.target == b.dataset.t); if (!c) return;
-    for (const x of c.legs) { const at = slip.findIndex((s) => s.id == x.m.id); if (at >= 0) slip.splice(at, 1); slip.push({ id: x.m.id, h: x.m.h, a: x.m.a, k: x.k, i: x.i, od: x.od, n: MK[x.k].n[x.i] }); }
+    const b = e.target.closest('.cb'); if (!b) return; const c = slipList(forDay(S.pool || S.data, +(($('#top') || {}).dataset?.off || 0))).find((x) => x.target == b.dataset.t); if (!c) return;
+    for (const x of c.legs.filter((l) => state(l.m).k === 'ns')) { const at = slip.findIndex((s) => s.id == x.m.id); if (at >= 0) slip.splice(at, 1); slip.push({ id: x.m.id, h: x.m.h, a: x.m.a, k: x.k, i: x.i, od: x.od, n: MK[x.k].n[x.i] }); }
     save(); mark(); b.textContent = 'Added ✓'; setTimeout(() => paint(), 1200);
   };
   $('#slipc').onclick = () => { slip = []; save(); mark(); };

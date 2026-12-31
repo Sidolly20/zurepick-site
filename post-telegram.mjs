@@ -1,7 +1,7 @@
 // Posts to your Telegram channel: today's slips (morning), a results recap (night) or the weekly summary (Monday).
 // Needs two secrets: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID. Without them it does nothing.
 import fs from 'node:fs';
-import { combos, pick, won, settled, MK, MIN, hm } from './render.js';
+import { combos, pick, won, settled, MK, MIN, hm, slipList } from './render.js';
 import { renderZpCard } from './zp-card.mjs';
 import path from 'node:path';
 import { broadcast, stripHtml } from './social.mjs';
@@ -80,7 +80,7 @@ const slipLines = (R) => [2, 3, 5].map((t) => [t, sum(R.filter((x) => x.target =
 const sum = (R) => ({ n: R.length, w: R.filter((x) => x.w).length, r: R.length ? Math.round((R.filter((x) => x.w).length / R.length) * 100) : 0 });
 
 if (MODE == 'slips') {
-  const cs = combos(load(day()), Date.now(), true).filter((c) => c.legs.length && [2, 3].includes(c.target));
+  const cs = slipList(load(day()), Date.now()).filter((c) => c.legs.length && [2, 3].includes(c.target));
   if (!cs.length) { console.log('Telegram: no slips to post yet'); process.exit(0); }
   const block = (c) => `<b>${c.target} odds slip · total ${c.od.toFixed(2)}</b> (${c.chance}% combined chance)\n` + c.legs.map((x) => `• ${hm(x.m.d)} ${h(x.m.h)} v ${h(x.m.a)}: ${h(MK[x.k].n[x.i])} @${x.od.toFixed(2)}`).join('\n');
   let sentAny = false;
