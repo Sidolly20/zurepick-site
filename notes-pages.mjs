@@ -13,7 +13,7 @@ function teams() { // name -> { id, lg }, from the saved match days
   }
   return ids;
 }
-const crest = (n, esc) => { const t = teams().get(n); return `<span class="cr"><i>${esc(n.slice(0, 2).toUpperCase())}</i>${t?.id ? `<img src="https://sports.bzzoiro.com/img/team/${t.id}/" alt="${esc(n)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`; };
+export const crest = (n, esc) => { const t = teams().get(n); return `<span class="cr"><i>${esc(n.slice(0, 2).toUpperCase())}</i>${t?.id ? `<img src="https://sports.bzzoiro.com/img/team/${t.id}/" alt="${esc(n)} badge" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>`; };
 // signature: a thin coloured line and a small label that says what kind of story this is
 const sig = (p, esc) => {
   const [label, color] = p.kind === 'review' ? ['Round Review', '#14532d'] : p.kind === 'trend' ? ['Trend', '#e0a800'] : p.type === 'shock' || p.type === 'stumble' ? ['Upset', '#b3202a'] : p.kind === 'result' ? ['Full Time', 'var(--ink)'] : ['Preview', '#14532d'];
