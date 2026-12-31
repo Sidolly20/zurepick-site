@@ -37,18 +37,20 @@ export async function morePages({ page, board, snapFor, dstr, nice, TZ, RES, tea
       r.push({ d, opp: teamKey(opp), f, c });
     }
   }
-  const run = (r, ok) => { let n = 0; while (n < r.length && ok(r[r.length - 1 - n])) n++; return n; };
+  // a gap of over 30 days means games are missing (or a season break), so the run stops there
+  const run = (r, ok) => { let n = 0; while (n < r.length && ok(r[r.length - 1 - n]) && (!n || Date.parse(r[r.length - n].d) - Date.parse(r[r.length - 1 - n].d) <= 30 * 864e5)) n++; return n; };
   const next = new Map(); // teams with a game still to play in the next four days
   for (const o of [0, 1, 2, 3]) for (const m of snapFor(o)) {
     if (settled(m) || Date.parse(m.d) < Date.now()) continue;
     for (const [t, vs] of [[m.h, m.a], [m.a, m.h]]) if (!next.has(teamKey(t))) next.set(teamKey(t), { t, vs, lg: m.lg, d: m.d });
   }
   const day = (d) => new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(d));
+  const streaks = (ok, min, soon) => [...next].filter(([, n]) => !soon || dstr(1) >= new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(n.d))).map(([k, n]) => {
+    const r = T[k] || [], fresh = r.length && Date.now() - Date.parse(r.at(-1).d) < 45 * 864e5;
+    return { ...n, n: fresh ? run(r, ok) : 0 };
+  }).filter((x) => x.n >= min).sort((a, b) => b.n - a.n || a.d.localeCompare(b.d)).slice(0, 15);
   const table = (title, ok, min, soon) => {
-    const rows = [...next].filter(([, n]) => !soon || dstr(1) >= new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(n.d))).map(([k, n]) => {
-      const r = T[k] || [], fresh = r.length && Date.now() - Date.parse(r.at(-1).d) < 45 * 864e5;
-      return { ...n, n: fresh ? run(r, ok) : 0 };
-    }).filter((x) => x.n >= min).sort((a, b) => b.n - a.n || a.d.localeCompare(b.d)).slice(0, 15);
+    const rows = streaks(ok, min, soon);
     return `<h2>${title}</h2>` + (rows.length
       ? `<div class="sc st"><table><thead><tr><th>Team</th><th>Run</th><th>Next game</th></tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.t)}<br><small>${esc(x.lg)}</small></td><td>${x.n}</td><td>${esc(x.vs)}<br><small>${day(x.d)}</small></td></tr>`).join('')}</tbody></table></div>`
       : `<p>No team playing ${soon ? 'today or tomorrow' : 'in the next four days'} has a run of ${min} or more.</p>`);
@@ -67,14 +69,38 @@ export async function morePages({ page, board, snapFor, dstr, nice, TZ, RES, tea
 
   // ---- corners ----
   const model = await cornerModel(teamKey);
+  const picks = []; // for the home page row
   const days = [0, 1, 2, 3].map((o) => {
     const rows = snapFor(o).filter((m) => !settled(m) && Date.parse(m.d) > Date.now()).map((m) => ({ m, c: model(m) })).filter((x) => x.c && x.c.o85 >= 0.6).sort((a, b) => b.c.o85 - a.c.o85);
+    picks.push(...rows);
     const pc = (p) => (p >= 0.6 ? `${Math.round(p * 100)}%` : '–');
     return rows.length ? `<h2>${nice(o)}</h2><div class="sc st"><table><thead><tr><th>Match</th><th>Over 8.5</th><th>Over 9.5</th></tr></thead><tbody>${rows.map(({ m, c }) => `<tr><td>${esc(m.h)} v ${esc(m.a)}<br><small>${esc(m.lg)} · expected ${c.total.toFixed(1)}</small></td><td>${pc(c.o85)}</td><td>${pc(c.o95)}</td></tr>`).join('')}</tbody></table></div>` : '';
   }).join('');
   page('corners-predictions.html', {
     title: 'Corner Predictions Today: Over 8.5 and Over 9.5 Corners', desc: 'Free Over 8.5 and Over 9.5 corner predictions for the Premier League, Championship, La Liga, Serie A, Bundesliga and Ligue 1.',
     h1: 'Corner <em>predictions</em>', lead: 'Over 8.5 and Over 9.5 corners for today and the next three days.', crumb: 'Corner predictions',
-    body: `<style>.st th,.st td{text-align:left}</style><div class="prose">${days || '<p>No match in our six covered leagues reaches 60% right now.</p>'}<h2>How these are worked out</h2><p>Model Estimate, not bookmaker odds. We use corners won and conceded in the home side’s last 10 home games and the away side’s last 10 away games, this season. Only chances of 60% or more are shown. <a href="corners-betting-explained.html">How corner betting works</a></p></div>`,
+    body: `<style>.st th,.st td{text-align:left}</style><div class="prose">${days || '<p>No match in our six covered leagues reaches 60% right now.</p>'}<h2>How these are worked out</h2><p>Model Estimate, not bookmaker odds. We start from the league’s average corners this season and adjust it a little for the home side’s last 10 home games and the away side’s last 10 away games. Corners are hard to predict, so treat these as a guide. Only chances of 60% or more are shown. <a href="corners-betting-explained.html">How corner betting works</a></p></div>`,
   });
+
+  // ---- home page rows (returned to build-pages.mjs; an empty row is left out) ----
+  const when = (d) => `${day(d)}, ${new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(d))}`;
+  const card = (href, top, name, big, label, foot) => `<a class="hr-c" href="${href}"><small>${esc(top)}</small><b class="hr-n">${esc(name)}</b><span class="hr-v">${big ? `<strong>${big}</strong> ` : ''}${label}</span><small>${esc(foot)}</small></a>`;
+  const row = (title, href, cards) => (cards.length ? `<section class="hr"><h2>${title}</h2><div class="hr-t" tabindex="0" role="group" aria-label="${title}">${cards.join('')}<a class="hr-c hr-all" href="${href}">See all</a></div></section>` : '');
+
+  const corners = picks.slice(0, 10).map(({ m, c }) => card('corners-predictions.html', m.lg, `${m.h} v ${m.a}`, `${Math.round(c.o85 * 100)}%`, `over 8.5 corners<br>${c.total.toFixed(1)} expected`, when(m.d)));
+
+  const best = new Map(); // one card per team: its longest scoring run
+  for (const [what, ok] of [['over 1.5 goals', (g) => g.f + g.c > 1], ['over 2.5 goals', (g) => g.f + g.c > 2], ['both teams scored', (g) => g.f > 0 && g.c > 0]])
+    for (const x of streaks(ok, 4, true)) if (!best.has(x.t) || best.get(x.t).n < x.n) best.set(x.t, { ...x, what });
+  const scoring = [...best.values()].sort((a, b) => b.n - a.n).slice(0, 10).map((x) => card('team-scoring-streaks.html', x.lg, x.t, x.n, `in a row<br>${x.what}`, `Next: ${x.vs}, ${day(x.d)}`));
+  const winning = streaks((g) => g.f > g.c, 3).slice(0, 10).map((x) => card('football-winning-streaks.html', x.lg, x.t, x.n, 'wins<br>in a row', `Next: ${x.vs}, ${day(x.d)}`));
+  const late = [...tonight, ...after].filter((m) => !settled(m) && Date.parse(m.d) > Date.now()).slice(0, 10).map((m) => card('late-night-games.html', m.lg, `${m.h} v ${m.a}`, '', 'Late kick-off', when(m.d)));
+
+  const rows = row('Corner picks', 'corners-predictions.html', corners) + row('Scoring streaks', 'team-scoring-streaks.html', scoring)
+    + row('Winning streaks', 'football-winning-streaks.html', winning) + row('Late-night games', 'late-night-games.html', late);
+  const css = '.hr{margin:28px 0;min-width:0}.hr h2{margin:0 0 10px}.hr-t{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}'
+    + '.hr-c{flex:0 0 min(72%,230px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}'
+    + '.hr-c small{color:var(--mut);font-size:12px}.hr-c small:last-child{margin-top:auto}.hr-n{font-size:15px;line-height:1.3}.hr-v{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.3}.hr-v strong{font-size:28px;color:var(--ac)}'
+    + '.hr-all{flex-basis:120px;justify-content:center;align-items:center;font-weight:700;color:var(--ac)}.hr-mid{margin:0 0 28px}';
+  return `<style>${css}</style>${rows}<p class="hr-mid"><a href="midweek-predictions.html">Midweek predictions</a></p>`;
 }

@@ -38,7 +38,10 @@ export async function cornerModel(teamKey) {
     const h = last(m.h, 0), a = last(m.a, 1);
     if (h.length < 5 || a.length < 5) return null;
     const avg = (g, i) => g.reduce((s, r) => s + r[i], 0) / g.length;
-    const total = (avg(h, 2) * avg(a, 2) + avg(a, 3) * avg(h, 3)) / 5;
+    // Stay close to the league average: tested on this season's results, team form alone overstated badly
+    const league = avg(rows, 2) + avg(rows, 3);
+    const form = (avg(h, 2) + avg(h, 3) + avg(a, 2) + avg(a, 3)) / 2;
+    const total = league + 0.3 * (form - league);
     return { total, o85: over(total, 9), o95: over(total, 10) };
   };
 }

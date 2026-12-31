@@ -446,10 +446,12 @@ const ticket = (n, ms, now) => {
 };
 const TICKETS = () => { const now = Date.now(); return `<nav class="slips" aria-label="Today’s slips">${[2, 3, 5, 10].map((n) => ticket(n, snapFor(0), now)).join('')}</nav>`; };
 const dayPage = (file, off, h1, lead, extra = {}) => page(file, { title: extra.title, desc: extra.desc, h1, lead, crumb: extra.crumb, canon: extra.canon, kp: kpFor(snapFor(off), 'o'), board: { k: 'mix', off, ms: snapFor(off) }, top: off >= 0, faq: extra.faq || faqCommon, copy: extra.copy, body: extra.body, art: extra.art, eyebrow: extra.eyebrow, cta: extra.cta, pre: (file === 'index.html' ? DBAR('Today') : '') + (off === -1 ? '<i class="sbd"></i>' : '') + (extra.pre || '') });
+// Midweek, late-night, streak and corner pages. Built before the home page because it shows rows from them.
+const HOMEROWS = await morePages({ page, board, snapFor, dstr, nice, TZ, RES, teamKey, esc, settled });
 {
   const C = homeCopy({ day: shortDay(short(0)), banker: PV.banker(), r60: rate('o', 30, 60, 70), r70: rate('o', 30, 70, 80) });
   dayPage('index.html', 0, C.h1, 'Welcome in. We love a good matchday, so here are our picks, with the wins and the losses left where you can see them.', { ...C, pre: `${CAP}${TICKETS()}<nav class="short" aria-label="Shortcuts">${[['predictions.html', 'Markets'], ['leagues.html', 'Leagues'], ['teams.html', 'Teams'], ['tools.html', 'Tools'], ['football-predictions-yesterday.html', 'Results'], ['live.html', 'Live']].filter(([h]) => h != 'predictions.html').map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav><div class="mx">${PV.radarAll()}</div>`,
-    body: `${PV.safe(8, { h2: 'Strongest tips today', sub: 'Chance 75%+ · odds 1.15+', more: true })}${homeNotes(esc)}<div class="mx">${PV.recordStrip()}${PV.leagueTiles()}</div>${PV.featured()}${C.body}` });
+    body: `${PV.safe(8, { h2: 'Strongest tips today', sub: 'Chance 75%+ · odds 1.15+', more: true })}${HOMEROWS}${homeNotes(esc)}<div class="mx">${PV.recordStrip()}${PV.leagueTiles()}</div>${PV.featured()}${C.body}` });
 }
 dayPage('football-predictions-today.html', 0, 'Football predictions <em>today</em>', 'Here’s what we fancy today, in kick-off order. Take your time and pick only what makes sense to you.', { canon: 'index.html', title: `Football Predictions Today (${short(0)}) | ZurePick`, desc: `Free football predictions for ${short(0)}: match tips, bookmaker odds and win chance for every game, plus today’s banker. Updated through the day.`, crumb: 'Predictions today' });
 {
@@ -475,9 +477,6 @@ function weekendLeagues(ms) {
   page('football-predictions-weekend.html', { ...C, crumb: 'Weekend predictions', kp: kpFor(all, 'o'),
     body: `<div class="wk">${offs.map((o) => `<h2 class="dh">${nice(o)}</h2>${board(snapFor(o), 'o', { max: 100 })}`).join('')}</div><div class="prose">${C.text}${C.extra}${weekendLeagues(all)}</div>` });
 }
-
-// Midweek, late-night and streak pages
-await morePages({ page, board, snapFor, dstr, nice, TZ, RES, teamKey, esc, settled });
 
 // Slip switcher shown on every slip page so nobody gets stuck on 2 odds
 const SLIPNAV = (cur) => `<nav class="slipsw" aria-label="Choose a slip">${[['2', '2 odds', '2-odds-predictions.html'], ['3', '3 odds', '3-odds-predictions.html'], ['5', '5 odds', '5-odds-predictions.html'], ['10', '10 odds', '10-odds-predictions.html'], ['1', 'Single shot', 'single-shot-predictions.html']].map(([k, t, h]) => `<a href="${h}"${k == cur ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
